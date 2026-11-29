@@ -132,7 +132,7 @@ details ul{padding-left:18px;margin:6px 0}
           <li><b>Hand pass:</b> your teammate is making a run nearer the cúl. Pass when his lane is <b>green</b>, never red. The camera zooms in on him and he can go for a <b>Point</b> (big target, the safe call) or a <b>Cúl</b> (small yellow target, and the keeper can still save it). Be quick, he's marked tight.</li>
           <li><b>Shooting:</b> a point from distance is harder than a point in close, but easier than a cúl.</li>
           <li><b>Loose balls:</b> <b>Lift it</b> is the safe pick-up, then you shoot or pass. <b>Flick & strike</b> is one tap: your hurler flicks it up and strikes it in one movement. Time it perfectly and it's over the bar; any later or earlier and it's wide or their ball.</li>
-          <li><b>Penalties:</b> get fouled as you win the ball cleanly and you're awarded a penalty from the 45. Pick a side, your hurler flicks it up, and you tap Strike at the top. Most go over for a point; a perfect strike with the keeper wrong-footed can be a cúl.</li>
+          <li><b>Penalties:</b> get fouled as you win the ball cleanly and you're awarded a penalty from the 45. Pick a side, your hurler flicks it up, and you tap Strike at the top. Points are the percentage play from there; a cúl is rare and needs a perfect strike with the keeper wrong-footed.</li>
           <li style="display:none"><b>Catch</b> is safe. Then strike before you're hooked: Point has the wide white target, <b>Cúl</b> the narrow yellow one.</li>
           <li><b>Hit</b> first time. Perfect timing can rattle the net; scrappy timing goes wide.</li>
           <li><b>Hand pass</b> keeps the move going and makes the targets bigger, but chains can be intercepted.</li>
@@ -375,12 +375,12 @@ function startPen(){M.phase='penaim';M.penOn=true;M.fl=null;seq(E.me,[['ready',2
  setButtons([{l:'\u25C0 Left',sub:'Clé',fn:()=>penAim(-1)},{l:'Middle',sub:'Lár',fn:()=>penAim(0)},{l:'Right \u25B6',sub:'Deis',fn:()=>penAim(1)}])}
 function penAim(side){if(M.phase!=='penaim')return;const now=performance.now();M.penSide=side;M.phase='fl';M.fk={t0:now,up:Math.max(440,580*DK().s),x:PX+.04,z:PZ};M.fk.peak=now+M.fk.up;clack();
  seq(E.me,[['hook',100],['ready',160],['back',360]]);setButtons([{l:'Strike!',sub:'Buail · at the top',pri:1,fn:()=>penStrike()}])}
-function penStrike(){if(M.phase!=='fl'||!M.penOn)return;const now=performance.now(),f=M.fk,dt=now-f.peak,ad=Math.abs(dt),w=DK().w,q=ad<=100*w?3:ad<=190*w?2:ad<=320*w?1:0;swing(E.me);
+function penStrike(){if(M.phase!=='fl'||!M.penOn)return;const now=performance.now(),f=M.fk,dt=now-f.peak,ad=Math.abs(dt),w=DK().w,q=ad<=70*w?3:ad<=200*w?2:ad<=340*w?1:0;swing(E.me);
  const from={x:f.x,z:f.z,h:fkH(now)},side=M.penSide,kside=[-1,0,1][wpick([1.2,.7,1.2])];let out,to;
  if(!q){out=dt<0?'wide':'point';}
- else if(q===1){out=Math.random()<.45?'point':'wide'}
- else if(q===2){out=Math.random()<.8?'point':'wide'}
- else{const same=kside===side,r=Math.random();out=r<(same?.15:.45)?'goal':r<(same?.5:.55)?'saved':'point'}
+ else if(q===1){out=Math.random()<.7?'point':'wide'}
+ else if(q===2){out=Math.random()<.92?'point':'wide'}
+ else{const same=kside===side,r=Math.random();out=r<(same?.06:.22)?'goal':r<(same?.4:.32)?'saved':'point'}
  if(out==='goal'||out==='saved')to={x:side*rnd(.28,.4)+(side===0?rnd(-.08,.08):0),z:1.02,h:rnd(.15,.6)};
  else if(out==='point')to={x:rnd(-.3,.3),z:1,h:rnd(1.3,2)};else to={x:(side||1)*rnd(.75,1.1),z:1,h:rnd(.5,1.6)};
  setTimeout(()=>{tok();shake(q===3?7:3);const p=P3(from.x,from.z,from.h);burst(p.X,p.Y,12,['#fffdf4','#3fae50','#c98f52']);seq(E.keep,[['dive',150],['idle',700]])},110);
@@ -439,7 +439,7 @@ function atkButtons(){
  else if(M.phase==='shot')setButtons([{l:'Shoot',sub:'Cúilín · stop it on white',pri:1,fn:()=>act('shoot')},{l:'Hand pass',sub:'when his lane is green',fn:()=>act('pass')}]);
  else{const g=M.ball&&M.ball.ground;setButtons(g?[{l:'Lift it',sub:'safe · then shoot or pass',pri:1,fn:()=>act('lift')},{l:'Flick & strike',sub:'one touch · hard · point',fn:()=>act('flick')}]:[{l:'Catch it',sub:'Gabh · first, always',pri:1,fn:()=>act('catch')}])}}
 function ballPos(b,now){const q=cl((now-b.t0)/b.D,0,1.3);return{x:lerp(b.src.x,b.dst.x,q),z:lerp(b.src.z,b.dst.z,q),h:Math.max(.03,lerp(b.src.h,b.dst.h,q)+b.peak*4*q*(1-q))}}
-const zones=()=>{const pw=M.closer?.5:.3,gw=M.closer?.13:0;return{p0:.5-pw/2,p1:.5+pw/2,g0:.5-gw/2,g1:.5+gw/2}};
+const zones=()=>{const pw=M.closer?.5:.28,gw=M.closer?.11:0;return{p0:.5-pw/2,p1:.5+pw/2,g0:.5-gw/2,g1:.5+gw/2}};
 function needle(now){return .5-.5*Math.cos((now-M.shotT0)*(.0042+M.n/(POSS*2)*.0015)*(M.closer?1:1.2)/DK().s)}
 function lost(t,sub){M.chain=0;flash(t,sub,false);groan();seq(E.me,[['slump',250]]);endPoss(false)}
 const swing=a=>seq(a,[['back',110],['strike',80],['follow',260],['idle',520]]);
@@ -494,7 +494,7 @@ function passFwd(now){thud();M.phase='passing';M.pass={t0:now,D:330,from:{...HAN
  setTimeout(()=>{M.closer=true;M.phase='shot';M.shotT0=performance.now();M.shotD=lerp(1650,1150,M.n/(POSS*2))*DK().s;seq(E.tm,[['catch',90],['hold',200]]);flash('IN CLOSE','Quick: he\u2019s marked tight',true);atkButtons()},330)}
 function passOn(){thud();M.chain++;flash('PASS ON','Free man · more time, bigger targets',true);M.phase='passing';sched(380,()=>nextBall(true))}
 function target(out){const side=Math.random()<.5?-1:1;return out==='point'?{x:rnd(-.35,.35),z:1,h:rnd(1.3,2.1)}:out==='goal'?{x:rnd(-.42,.42),z:1.02,h:rnd(.12,.6)}:out==='saved'?{x:rnd(-.3,.3),z:.985,h:.45}:{x:side*rnd(.75,1.25),z:1,h:rnd(.6,1.9)}}
-function shoot(out,from,sub,who,delay=0,to){const now=performance.now();M.fl={from:{...from},to:to||target(out),t0:now+delay,D:780,out,sub,who,peak:out==='goal'||out==='saved'?.3:.7};M.phase='flight';FX.trail=[];setButtons([{note:' '}])}
+function shoot(out,from,sub,who,delay=0,to){const now=performance.now();M.msg=null;M.fl={from:{...from},to:to||target(out),t0:now+delay,D:780,out,sub,who,peak:out==='goal'||out==='saved'?.3:.7};M.phase='flight';FX.trail=[];setButtons([{note:' '}])}
 function land(now){
  const f=M.fl,mine=f.who==='me',T=mine?M.my:M.th,score=f.out==='point'||f.out==='goal';
  if(score){if(f.out==='goal'){T.g++;if(mine){const p=P3(f.to.x,f.to.z,f.to.h);FX.ripple={X:p.X,Y:p.Y,t0:now}}shake(7)}else T.p++;
@@ -618,7 +618,7 @@ function drawMatch(now){
   ctx.fillStyle='#ff6b5e';ctx.fillRect(x0,y,w,13);ctx.fillStyle='#fff';ctx.fillRect(x0+w*z.p0,y,w*(z.p1-z.p0),13);if(z.g1>z.g0){ctx.fillStyle='#e8b931';ctx.fillRect(x0+w*z.g0,y,w*(z.g1-z.g0),13)}
   const nx=x0+w*nd;ctx.fillStyle='#fff';ctx.strokeStyle=OL;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(nx,y-1);ctx.lineTo(nx-8,y-14);ctx.lineTo(nx+8,y-14);ctx.closePath();ctx.fill();ctx.stroke();ctx.fillRect(nx-1.5,y-1,3,15);
   {const pr=pressure(now),lab=pr<.45?'FREE · shoot':pr<.75?'HE\u2019S CLOSING · pass or shoot':'HE\u2019S ON YOU · hand pass!',pc=pr<.45?'#3fd16a':pr<.75?'#e8b931':'#ff6b5e';ctx.fillStyle='rgba(255,255,255,.2)';ctx.fillRect(x0,y+17,w,5);ctx.fillStyle=pc;ctx.fillRect(x0,y+17,w*pr,5);txt(lab,W/2,y-29,14,pc,'Barlow');}}
- drawParts();board(now);{const live=['shot','incoming','fl','penaim','passing','defend','flightwait'].includes(M.phase);msgDraw(M.msg,now,live?VH-215:232,live)}drawPads(now);
+ drawParts();board(now);{const live=['shot','incoming','fl','penaim','passing','defend','flightwait'].includes(M.phase);msgDraw(M.msg,now,live?VH-215:M.fl&&(M.fl.out==='point'||M.fl.out==='goal')?VH*.66:232,live)}drawPads(now);
 }
 function flightPos(now){const f=M.fl,q=cl((now-f.t0)/f.D);return{x:lerp(f.from.x,f.to.x,q),z:lerp(f.from.z,f.to.z,q),h:lerp(f.from.h,f.to.h,q)+f.peak*4*q*(1-q)}}
 function board(now){
@@ -765,7 +765,7 @@ $('#install').addEventListener('click',async()=>{ev('clash-install-tap');
  if(ios)sheet('Cuir ar do scáileán baile · Add to your home screen','On iPhone or iPad, in Safari:','<ol class="steps"><li>Tap the <b>Share</b> button at the bottom of Safari (the square with an arrow).</li><li>Scroll down and tap <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>. Clash Hurling now opens like an app.</li></ol>');
  else sheet('Cuir ar do scáileán baile · Add to your home screen','On Android, in Chrome:','<ol class="steps"><li>Tap the <b>three dots</b> at the top right of Chrome.</li><li>Tap <b>Add to Home screen</b> or <b>Install app</b>.</li><li>Tap <b>Install</b>. Clash Hurling now opens like an app.</li></ol>')});
 if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
-const IDLE=mkA('idle');const CAM={z:1,c:{X:180,Y:300}};let HUDT=[1,0,0,1,0,0];const hud=()=>ctx.setTransform(...HUDT);
+const IDLE=mkA('idle');const CAM={z:1,c:{X:180,Y:300},t:{X:180,Y:300}};let HUDT=[1,0,0,1,0,0];const hud=()=>ctx.setTransform(...HUDT);
 function frame(now){
  let sx=0,sy=0;const se=now-FX.shakeT;if(se<260&&FX.shake){const k=FX.shake*(1-se/260);sx=rnd(-k,k);sy=rnd(-k,k)}
  const view=mode==='pens'||mode==='bonus'?'p':'m';
@@ -775,11 +775,15 @@ function frame(now){
   else if(M.penOn){tz=1.2;c=P3(0,.68,.3)}
   else if(M.phase==='fl'&&M.fk){tz=1.4;c=P3(M.fk.x*.7,M.fk.z+.12,.7)}
   else if(M.fl&&(M.fl.from.z>=.5||M.fl.vol)&&(M.phase==='flight'||M.phase==='result')){tz=CAM.z;c=CAM.c}}
- CAM.z=lerp(CAM.z,tz,.09);CAM.c={X:lerp(CAM.c.X,c.X,.09),Y:lerp(CAM.c.Y,c.Y,.09)};
- const k=dpr*scale,Z=CAM.z,DX=dpr*ox+k*CAM.c.X,DY=dpr*oy+k*CAM.c.Y,shx=sx*k,shy=sy*k;
+ let tt=null,lk=.09;
+ if(mode==='match'&&M.fl&&(M.fl.out==='point'||M.fl.out==='goal')&&(M.phase==='flight'||M.phase==='flightwait'||M.phase==='result')&&now<M.fl.t0+M.fl.D+1500){
+  const q=cl((now-M.fl.t0)/M.fl.D),bp=now<M.fl.t0?M.fl.from:q<1?flightPos(now):M.fl.to;tz=lerp(1.3,M.fl.out==='goal'?2:1.85,q);c=P3(bp.x,bp.z,bp.h);tt={X:W/2,Y:VH*.36};lk=.2}
+ CAM.z=lerp(CAM.z,tz,lk);CAM.c={X:lerp(CAM.c.X,c.X,lk),Y:lerp(CAM.c.Y,c.Y,lk)};
+ {const Z=CAM.z;let t=tt||CAM.c;t={X:cl(t.X,W-Z*(W-CAM.c.X),Z*CAM.c.X),Y:cl(t.Y,VH-Z*(VH-CAM.c.Y),Z*CAM.c.Y)};CAM.t={X:lerp(CAM.t.X,t.X,lk),Y:lerp(CAM.t.Y,t.Y,lk)}}
+ const k=dpr*scale,Z=CAM.z,DX=dpr*ox+k*CAM.c.X,DY=dpr*oy+k*CAM.c.Y,TX=dpr*ox+k*CAM.t.X,TY=dpr*oy+k*CAM.t.Y,shx=sx*k,shy=sy*k;
  ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#3fae50';ctx.fillRect(0,0,cv.width,cv.height);
- ctx.setTransform(Z,0,0,Z,DX*(1-Z)+shx,DY*(1-Z)+shy);ctx.drawImage(bgDraw(view),0,0);
- ctx.setTransform(k*Z,0,0,k*Z,Z*dpr*ox+DX*(1-Z)+shx,Z*dpr*oy+DY*(1-Z)+shy);
+ ctx.setTransform(Z,0,0,Z,TX-Z*DX+shx,TY-Z*DY+shy);ctx.drawImage(bgDraw(view),0,0);
+ ctx.setTransform(k*Z,0,0,k*Z,Z*dpr*ox+TX-Z*DX+shx,Z*dpr*oy+TY-Z*DY+shy);
  HUDT=[k,0,0,k,dpr*ox+shx,dpr*oy+shy];
  if(now-FX.excite<2400)crowd(150,view==='p'?74:96,now,true);
  try{if(mode==='bonus'){updBonus(now);drawBonus(now)}else if(mode==='match'){updMatch(now);drawMatch(now)}else if(mode==='pens'){updPens(now);drawPens(now)}
