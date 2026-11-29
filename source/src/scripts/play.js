@@ -48,8 +48,8 @@ export function challengeBox(score, out, label) {
   const d = document.createElement('div'); d.className = 'pg-chal';
   d.innerHTML = `<label>Your name for the challenge link <input maxlength="20" placeholder="First name" value="${esc(store.get('ch_name', ''))}"></label><div class="pg-btns"><button class="btn gold" data-a="ch">Challenge a mate</button><button class="btn ghost" data-a="sh">Share score</button></div>`;
   d.querySelector('input').addEventListener('input', e => { const v = e.target.value.trim(); v ? store.set('ch_name', v) : store.del ? store.del('ch_name') : store.set('ch_name', ''); });
-  d.addEventListener('click', e => { const a = e.target.closest('[data-a]'); if (!a) return; const n = d.querySelector('input').value.trim(); if (n) store.set('ch_name', n); if (a.dataset.a === 'ch') share(`I scored ${score}/${out} on ${label} at SportingBrain. Beat that.`, challengeUrl(n, score, out));
-    else share(`SportingBrain ${label}: ${score}/${out}. Can you beat it?`, challengeUrl(n, score, out)); });
+  d.addEventListener('click', e => { const a = e.target.closest('[data-a]'); if (!a) return; const n = d.querySelector('input').value.trim(); if (n) store.set('ch_name', n); const ga = IRISH() ? '\nFuair mé ' + score + '/' + out + '. An féidir leat é a shárú?' : ''; if (a.dataset.a === 'ch') share(`I scored ${score}/${out} on ${label} at SportingBrain${IRISH() ? ' Ireland' : ''}. Beat that.${ga}`, challengeUrl(n, score, out));
+    else share(`SportingBrain${IRISH() ? ' Ireland' : ''} ${label}: ${score}/${out}. Can you beat it?${ga}`, challengeUrl(n, score, out)); });
   d.appendChild(endNav());
   return d;
 }

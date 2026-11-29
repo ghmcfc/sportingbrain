@@ -39,7 +39,7 @@ const GUIDE = {"irish": true, "title": "How Irish Legends works", "intro": ["Iri
       else { if (!practice) markPlayed('ireland/legends');
         const grid = Array.from({ length: 5 }, (_, i) => S.won && i === S.shown - 1 ? '🟩' : i < (S.won ? S.shown - 1 : S.shown) ? '⬛' : '⬜').join('');
         box.insertAdjacentHTML('beforeend', `<p class="ie-grid">${grid}</p><div class="pg-btns"><button class="btn gold" id="lgS">Share</button><a class="btn ghost" href="?practice=1">Practice round</a><a class="btn ghost" href="brain.html">Next: The Irish Brain</a></div>`);
-        box.querySelector('#lgS').onclick = () => share(`SportingBrain Ireland · Irish Legends #${D}\n${grid} ${S.won ? `Got it in ${S.shown}` : 'Beaten today'}${countyTag()}`, challengeUrl('', pts, 5));
+        box.querySelector('#lgS').onclick = () => share(`SportingBrain Ireland · Irish Legends #${D}\nSportingBrain Éire · Laochra na hÉireann\n${grid} ${S.won ? `Got it in ${S.shown}` : 'Beaten today'}${countyTag()}\nAn féidir leat é a shárú? Can you beat it?`, challengeUrl('', pts, 5));
         box.appendChild(challengeBox(pts, 5, 'Irish Legends')); } }
     const save = () => { if (!practice) store.set(key, S); render(); };
     render();

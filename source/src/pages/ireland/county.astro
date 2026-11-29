@@ -40,7 +40,7 @@ const GUIDE = {"irish": true, "title": "How Name the County works", "intro": ["N
       else { if (!practice) markPlayed('ireland/county');
         const grid = Array.from({ length: 5 }, (_, i) => S.won && i === S.shown - 1 ? '🟩' : i < (S.won ? S.shown - 1 : S.shown) ? '⬛' : '⬜').join('');
         box.insertAdjacentHTML('beforeend', `<p class="ie-grid">${grid}</p><div class="pg-btns"><button class="btn gold" id="ncS">Share</button><a class="btn ghost" href="?practice=1">Practice round</a><a class="btn ghost" href="legends.html">Next: Irish Legends</a></div>`);
-        box.querySelector('#ncS').onclick = () => share(`SportingBrain Ireland · Name the County #${D}\n${grid} ${S.won ? `Got it in ${S.shown}` : 'Beaten today'}${countyTag()}`, challengeUrl('', pts, 5));
+        box.querySelector('#ncS').onclick = () => share(`SportingBrain Ireland · Name the County #${D}\nSportingBrain Éire · Ainmnigh an Contae\n${grid} ${S.won ? `Got it in ${S.shown}` : 'Beaten today'}${countyTag()}\nAn féidir leat é a shárú? Can you beat it?`, challengeUrl('', pts, 5));
         box.appendChild(challengeBox(pts, 5, 'Name the County')); } }
     const save = () => { if (!practice) store.set(key, S); render(); };
     render();
