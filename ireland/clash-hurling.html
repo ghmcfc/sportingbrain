@@ -6,9 +6,12 @@
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="alternate" hreflang="en-IE" href="https://sportingbrain.com/ireland/clash-hurling.html">
 <link rel="alternate" hreflang="x-default" href="https://sportingbrain.com/ireland/clash-hurling.html">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@500;600;700&family=Big+Shoulders+Display:wght@800;900&family=Uncial+Antiqua&display=swap" rel="stylesheet">
+
+<link rel="preload" href="/fonts/uncial-antiqua-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:'Uncial Antiqua';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/uncial-antiqua-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Uncial Antiqua';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/uncial-antiqua-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
 /* VOICE: bright, quick, cartoon sport for kids and big kids, Stick Cricket energy
    IDEA: a sunny championship Sunday, broadcast camera behind your hurler
    PICTURE: the stadium, outlined stick players and sliotar are the game itself
@@ -17,18 +20,18 @@
 :root{color-scheme:light;--ink:#0e2a1e;--mut:#4d6656;--line:rgba(10,51,34,.16);--a:#d0021b;--b:#fff}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:#0b3d2a;color:#fff;font:16px/1.45 Barlow,system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+body{margin:0;background:#0b3d2a;color:#fff;font:16px/1.45 'Uncial Antiqua',Georgia,serif;overflow:hidden;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 .app{position:relative;height:100dvh;max-width:520px;margin:0 auto;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
 .top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 10px;background:#0b3d2a}
-.mark{font:900 24px/1 'Big Shoulders Display',Anton,Impact,sans-serif;letter-spacing:.02em}
+.mark{font:24px/1 'Uncial Antiqua',Georgia,serif;letter-spacing:.02em}
 .mark b{font-weight:400;color:#9cc5ad}
 .icons{display:flex;gap:8px}
-.icon{min-width:44px;height:44px;padding:0 12px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:transparent;color:#fff;font:600 15px Barlow,sans-serif;cursor:pointer}
+.icon{min-width:44px;height:44px;padding:0 8px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:transparent;color:#fff;font:13px 'Uncial Antiqua',Georgia,serif;cursor:pointer}
 .stage{position:relative;flex:1}
 canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
 .ctl{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:10px;padding:12px 14px calc(env(safe-area-inset-bottom) + 44px);min-height:152px;background:#0b3d2a}
-.ctl button{height:70px;border-radius:18px;border:3px solid #08261a;font:900 24px/1 'Big Shoulders Display',Anton,Impact,sans-serif;letter-spacing:.03em;background:#fff;color:#0e2a1e;box-shadow:0 6px 0 #08261a;touch-action:manipulation;cursor:pointer}
-.ctl button small{display:block;font:700 12px Barlow,sans-serif;opacity:.65;margin-top:4px;letter-spacing:0}
+.ctl button{height:70px;border-radius:18px;border:3px solid #08261a;font:24px/1 'Uncial Antiqua',Georgia,serif;letter-spacing:.03em;background:#fff;color:#0e2a1e;box-shadow:0 6px 0 #08261a;touch-action:manipulation;cursor:pointer}
+.ctl button small{display:block;font:12px 'Uncial Antiqua',Georgia,serif;opacity:.65;margin-top:4px;letter-spacing:0}
 .ctl button.pri{background:#e8b931}
 .ctl button:active{transform:translateY(5px);box-shadow:0 1px 0 #08261a}
 .ctl .note{grid-column:1/-1;display:grid;place-items:center;height:70px;color:#a9c9b5;font-weight:700;text-align:center}
@@ -36,20 +39,20 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;displa
 .ov[hidden]{display:none}
 .ov>*{flex:none}
 .top{border-bottom:12px solid transparent;border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='12'%3E%3Cpath d='M0 6C7 -1 7 -1 14 6S21 13 28 6' fill='none' stroke='%23e8b931' stroke-width='2.2'/%3E%3Cpath d='M0 6C7 13 7 13 14 6S21 -1 28 6' fill='none' stroke='%230f7a47' stroke-width='2.2'/%3E%3C/svg%3E") 0 0 12 0 repeat;padding-bottom:6px}
-.mark{font:900 26px/1 'Big Shoulders Display',Anton,Impact,sans-serif;color:#e8b931;letter-spacing:.03em}.mark b{color:#cfe7d8;font-weight:800}
+.mark{font:26px/1 'Uncial Antiqua',Georgia,serif;color:#e8b931;letter-spacing:.03em}.mark b{color:#cfe7d8;font-weight:800}
 .big[hidden],.icon[hidden]{display:none}
 #over,.sheet{background:#fbf7ec}
 .row .big{font-size:23px}
-h1{font:900 clamp(72px,22vw,104px)/.86 'Big Shoulders Display',Anton,Impact,sans-serif;margin:6px 0 0;color:#0e2a1e;-webkit-text-stroke:0}
-h2{font:900 46px/1 'Big Shoulders Display',Anton,Impact,sans-serif;margin:24px 0 0}
+h1{font:clamp(72px,22vw,104px)/.86 'Uncial Antiqua',Georgia,serif;margin:6px 0 0;color:#0e2a1e;-webkit-text-stroke:0}
+h2{font:46px/1 'Uncial Antiqua',Georgia,serif;margin:24px 0 0}
 .sub{margin:0;color:var(--mut);font-weight:600;font-size:17px}
 .lbl{margin:8px 0 -4px;font-weight:700;font-size:14px;color:var(--mut)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px 6px 8px;border-radius:999px;border:2px solid var(--line);background:#fff;color:var(--ink);font:700 15px Barlow,sans-serif;cursor:pointer}
+.chip{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px 6px 8px;border-radius:999px;border:2px solid var(--line);background:#fff;color:var(--ink);font:15px 'Uncial Antiqua',Georgia,serif;cursor:pointer}
 .chip i{width:24px;height:24px;border-radius:50%;background:linear-gradient(90deg,var(--ca) 50%,var(--cb) 50%);border:2px solid #0e2a1e}
 .chip[aria-pressed=true]{background:#0e2a1e;color:#fff;border-color:#0e2a1e}
-.big{display:block;width:100%;text-align:left;min-height:76px;padding:14px 18px;border-radius:18px;border:3px solid #08261a;background:#fffdf6;color:#0e2a1e;font:900 28px/1 'Big Shoulders Display',Anton,Impact,sans-serif;cursor:pointer;box-shadow:0 6px 0 #08261a}
-.big small{display:block;font:600 15px Barlow,sans-serif;margin-top:7px;color:var(--mut)}
+.big{display:block;width:100%;text-align:left;min-height:76px;padding:14px 18px;border-radius:18px;border:3px solid #08261a;background:#fffdf6;color:#0e2a1e;font:28px/1 'Uncial Antiqua',Georgia,serif;cursor:pointer;box-shadow:0 6px 0 #08261a}
+.big small{display:block;font:15px 'Uncial Antiqua',Georgia,serif;margin-top:7px;color:var(--mut)}
 .big.pri{background:#e8b931}
 .big:active{transform:translateY(5px);box-shadow:0 1px 0 #08261a}
 button:focus-visible{outline:3px solid #0f7a47;outline-offset:3px}
@@ -58,7 +61,7 @@ details{border-top:1px solid var(--line);padding-top:10px}
 summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
 details p,details li{color:#2b4636;font-size:15px;max-width:62ch}
 details ul{padding-left:18px;margin:6px 0}
-.res{font:900 56px/1 'Big Shoulders Display',Anton,Impact,sans-serif;margin:0}
+.res{font:56px/1 'Uncial Antiqua',Georgia,serif;margin:0}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .gal{margin:6px 0 -8px;font:24px 'Uncial Antiqua',Georgia,serif;color:#a87a12}
 .big small i{display:block;font:16px/1.3 'Uncial Antiqua',Georgia,serif;font-style:normal;color:#a87a12;margin-bottom:3px}
@@ -68,16 +71,16 @@ details ul{padding-left:18px;margin:6px 0}
 .path li b small{display:block;font:13px 'Uncial Antiqua',Georgia,serif;color:#a87a12}
 .sheet{justify-content:center;background:#fbf7ec}
 .pick{display:flex;align-items:center;gap:10px}.pick i{flex:none;width:44px;height:44px;border-radius:50%;border:3px solid #0e2a1e;background:linear-gradient(90deg,var(--ca,#1a1a1a) 50%,var(--cb,#f2b705) 50%)}
-.pick select{flex:1;height:52px;border-radius:14px;border:3px solid #08261a;background:#fff;color:#0e2a1e;font:900 22px 'Big Shoulders Display',Anton,Impact,sans-serif;padding:0 12px}
-.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.seg button{height:48px;border-radius:14px;border:3px solid #08261a;background:#fff;color:#0e2a1e;font:900 19px 'Big Shoulders Display',Anton,Impact,sans-serif;cursor:pointer}.seg button[aria-pressed=true]{background:#0e2a1e;color:#fff}
-.path{list-style:none;margin:0;padding:0;display:grid;gap:8px}.path li{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:10px 14px;border-radius:14px;border:2px solid rgba(10,51,34,.18);font:600 15px Barlow,sans-serif}
-.path li b{font:900 18px 'Big Shoulders Display',Anton,Impact,sans-serif}.path li em{font-style:normal;font-weight:700;color:#4d6656}.path li.won{background:#e3f4e7;border-color:#3fd16a}.path li.now{background:#fbf0cf;border-color:#e8b931;border-width:3px}
+.pick select{flex:1;height:52px;border-radius:14px;border:3px solid #08261a;background:#fff;color:#0e2a1e;font:22px 'Uncial Antiqua',Georgia,serif;padding:0 12px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.seg button{height:48px;border-radius:14px;border:3px solid #08261a;background:#fff;color:#0e2a1e;font:19px 'Uncial Antiqua',Georgia,serif;cursor:pointer}.seg button[aria-pressed=true]{background:#0e2a1e;color:#fff}
+.path{list-style:none;margin:0;padding:0;display:grid;gap:8px}.path li{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:10px 14px;border-radius:14px;border:2px solid rgba(10,51,34,.18);font:15px 'Uncial Antiqua',Georgia,serif}
+.path li b{font:18px 'Uncial Antiqua',Georgia,serif}.path li em{font-style:normal;font-weight:700;color:#4d6656}.path li.won{background:#e3f4e7;border-color:#3fd16a}.path li.now{background:#fbf0cf;border-color:#e8b931;border-width:3px}
 .links{display:grid;gap:10px}
-.links a,.links button{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:16px;border:3px solid #08261a;background:#fff;color:#0e2a1e;font:900 22px/1 'Big Shoulders Display',Anton,Impact,sans-serif;text-decoration:none;box-shadow:0 5px 0 #08261a;cursor:pointer}
+.links a,.links button{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:16px;border:3px solid #08261a;background:#fff;color:#0e2a1e;font:22px/1 'Uncial Antiqua',Georgia,serif;text-decoration:none;box-shadow:0 5px 0 #08261a;cursor:pointer}
 .links .wa{background:#25d366}
-.steps{font:600 17px/1.5 Barlow,sans-serif;color:#0e2a1e;padding-left:22px;margin:0}
-.toast{position:absolute;left:50%;bottom:120px;transform:translateX(-50%);background:#0e2a1e;color:#fff;font:700 15px Barlow,sans-serif;padding:12px 18px;border-radius:12px;z-index:9;pointer-events:none}
-@media(max-width:420px){.mark b{display:none}.icon{padding:0 10px}}
+.steps{font:17px/1.5 'Uncial Antiqua',Georgia,serif;color:#0e2a1e;padding-left:22px;margin:0}
+.toast{position:absolute;left:50%;bottom:120px;transform:translateX(-50%);background:#0e2a1e;color:#fff;font:15px 'Uncial Antiqua',Georgia,serif;padding:12px 18px;border-radius:12px;z-index:9;pointer-events:none}
+@media(max-width:420px){.mark b{display:none}.icon{padding:0 6px}.mark{font-size:21px}.mark a{font-size:12px!important}}
 @media (prefers-reduced-motion:reduce){.ctl button:active,.big:active{transform:none}}
 </style><link rel="canonical" href="https://sportingbrain.com/ireland/clash-hurling.html">
 <meta property="og:type" content="website">
@@ -104,7 +107,7 @@ details ul{padding-left:18px;margin:6px 0}
 <meta name="apple-mobile-web-app-title" content="Clash Hurling">
 </head><body>
 <div class="app" id="main">
-  <div class="top"><div class="mark"><a href="/ireland.html" style="color:#9cc5ad;text-decoration:none;font:600 14px Barlow,sans-serif;margin-right:8px">&larr; SportingBrain</a>CLASH <b>hurling</b></div><div class="icons"><button class="icon" id="shareTop">Share</button><button class="icon" id="snd" aria-pressed="false" aria-label="Sound on">Sound</button><button class="icon" id="menuBtn">Menu</button></div></div>
+  <div class="top"><div class="mark"><a href="/ireland.html" style="color:#9cc5ad;text-decoration:none;font:14px 'Uncial Antiqua',Georgia,serif;margin-right:8px">&larr; SportingBrain</a>CLASH <b>hurling</b></div><div class="icons"><button class="icon" id="shareTop">Share</button><button class="icon" id="snd" aria-pressed="false" aria-label="Sound on">Sound</button><button class="icon" id="menuBtn">Menu</button></div></div>
   <div class="stage"><canvas id="c" aria-label="Hurling game"></canvas>
     <div class="ov" id="menu">
       <p class="gal" lang="ga">Cluiche Iománaíochta</p>
@@ -191,9 +194,10 @@ function ell(x,y,rx,ry,r=0){ctx.beginPath();ctx.ellipse(x,y,rx,ry,r,0,Math.PI*2)
 function circ(x,y,r){ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill()}
 function rr(x,y,w,h,r){ctx.beginPath();ctx.roundRect?ctx.roundRect(x,y,w,h,r):ctx.rect(x,y,w,h)}
 function seg(a,b,c,d){ctx.beginPath();ctx.moveTo(a,b);ctx.lineTo(c,d);ctx.stroke()}
-function font(size,f='Anton'){ctx.font=(f==='Anton'?'900 ':f==='Uncial'?'':'700 ')+size+'px '+(f==='Anton'?"'Big Shoulders Display',Anton,Impact,sans-serif":f==='Uncial'?"'Uncial Antiqua',Georgia,serif":'Barlow,system-ui,sans-serif')}
-function txt(t,x,y,size,col,f='Anton',align='center'){font(size,f);ctx.textAlign=align;ctx.fillStyle=col;ctx.fillText(t,x,y)}
-function otxt(t,x,y,size,col,ol='#0e2a1e',lw=6,f='Anton'){font(size,f);ctx.textAlign='center';ctx.lineJoin='round';ctx.strokeStyle=ol;ctx.lineWidth=lw;ctx.strokeText(t,x,y);ctx.fillStyle=col;ctx.fillText(t,x,y)}
+function font(size){ctx.font=size+"px 'Uncial Antiqua',Georgia,serif"}
+function fit(t,size,max){font(size);const w=ctx.measureText(t).width;if(w>max){size=size*max/w;font(size)}return size}
+function txt(t,x,y,size,col,f='Anton',align='center',max=1e4){fit(t,size,max);ctx.textAlign=align;ctx.fillStyle=col;ctx.fillText(t,x,y)}
+function otxt(t,x,y,size,col,ol='#0e2a1e',lw=6,f='Anton',max=340){fit(t,size,max);ctx.textAlign='center';ctx.lineJoin='round';ctx.strokeStyle=ol;ctx.lineWidth=lw;ctx.strokeText(t,x,y);ctx.fillStyle=col;ctx.fillText(t,x,y)}
 function P3(x,z,h=0){const s=1-.6*z;return{X:W/2+x*165*s,Y:505-z*355-h*120*s,s}}
 function L3(a,b,c,d,h1=0,h2=0){const p=P3(a,b,h1),q=P3(c,d,h2);seg(p.X,p.Y,q.X,q.Y)}
 const ease=k=>k<.5?2*k*k:1-(-2*k+2)**2/2;
@@ -504,7 +508,7 @@ function flightPos(now){const f=M.fl,q=cl((now-f.t0)/f.D);return{x:lerp(f.from.x
 function board(now){
  ctx.fillStyle='#0e2a1e';rr(8,8,W-16,62,14);ctx.fill();
  [[C[me],M.my,26],[C[opp],M.th,52]].forEach(([c,t,y])=>{ctx.fillStyle=c.a;ctx.fillRect(18,y-10,9,15);ctx.fillStyle=c.b;ctx.fillRect(27,y-10,9,15);ctx.strokeStyle='#fff';ctx.lineWidth=1;ctx.strokeRect(18,y-10,18,15);
-  txt(c.s,44,y+4,18,'#fff','Anton','left');txt(sc(t),148,y+4,21,'#e8b931','Anton','right');txt('('+tot(t)+')',153,y+3,12,'#a9c9b5','Barlow','left')});
+  txt(c.s,42,y+4,17,'#fff','Anton','left',48);txt(sc(t),150,y+4,19,'#e8b931','Anton','right',56);txt('('+tot(t)+')',153,y+3,12,'#a9c9b5','Barlow','left')});
  for(let i=0;i<POSS*2;i++){const x=W-140+(i%6)*22,y=i<6?26:52,j=(i%6)*2+(i<6?0:1),l=M.log[j];
   if(l){ctx.fillStyle=l.good?'#3fd16a':'#ff6b5e';circ(x,y-3,7.5);txt(l.t==='att'?'A':'D',x,y+1,10,'#0e2a1e','Barlow')}
   else{ctx.strokeStyle=j===M.n?'#e8b931':'rgba(255,255,255,.3)';ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y-3,7,0,7);ctx.stroke();txt(j%2===0?'A':'D',x,y+1,9,j===M.n?'#e8b931':'rgba(255,255,255,.45)','Barlow')}}
@@ -574,7 +578,7 @@ function drawPens(now){
   const nx=x0+w*p;ctx.fillStyle='#fff';ctx.strokeStyle=OL;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(nx,y-1);ctx.lineTo(nx-8,y-14);ctx.lineTo(nx+8,y-14);ctx.closePath();ctx.fill();ctx.stroke();ctx.fillRect(nx-1.5,y-1,3,15)}
  drawParts();
  ctx.fillStyle='#0e2a1e';rr(8,8,W-16,62,14);ctx.fill();
- [[C[me],P.you,26],[C[opp],P.them,52]].forEach(([c,a,y])=>{ctx.fillStyle=c.a;ctx.fillRect(18,y-10,9,15);ctx.fillStyle=c.b;ctx.fillRect(27,y-10,9,15);ctx.strokeStyle='#fff';ctx.lineWidth=1;ctx.strokeRect(18,y-10,18,15);txt(c.s,44,y+4,18,'#fff','Anton','left');
+ [[C[me],P.you,26],[C[opp],P.them,52]].forEach(([c,a,y])=>{ctx.fillStyle=c.a;ctx.fillRect(18,y-10,9,15);ctx.fillStyle=c.b;ctx.fillRect(27,y-10,9,15);ctx.strokeStyle='#fff';ctx.lineWidth=1;ctx.strokeRect(18,y-10,18,15);txt(c.s,42,y+4,17,'#fff','Anton','left',48);
   const slots=Math.max(5,a.length),st=Math.max(0,slots-9);
   for(let i=st;i<slots;i++){const x=110+(i-st)*24;if(i<a.length){ctx.fillStyle=a[i]?'#3fd16a':'#ff6b5e';circ(x,y-3,8);txt(a[i]?'✓':'✕',x,y+1,11,'#0e2a1e','Barlow')}else{ctx.strokeStyle='rgba(255,255,255,.35)';ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y-3,7,0,7);ctx.stroke()}}});
  if(P.you.length>=5&&P.them.length>=5)otxt('SUDDEN DEATH',W/2,96,18,'#e8b931');
@@ -589,7 +593,7 @@ function drawPads(now){const bs=BTN.filter(b=>b.fn);
  bs.forEach((b,i)=>{const x=10+i*(w+g),pr=PRESS.i===i&&now-PRESS.t<140,dy=pr?4:0;
   ctx.fillStyle='rgba(10,51,34,.35)';rr(x,y+5,w,h,18);ctx.fill();
   ctx.fillStyle=pr?'#ffffff':b.pri?'rgba(232,185,49,.94)':'rgba(10,51,34,.72)';rr(x,y+dy,w,h,18);ctx.fill();ctx.strokeStyle=b.pri||pr?'#0e2a1e':'rgba(255,255,255,.8)';ctx.lineWidth=2.5;ctx.stroke();
-  const c=b.pri||pr?'#0e2a1e':'#fff';txt(b.l.toUpperCase(),x+w/2,y+dy+(b.sub?37:45),22,c);if(b.sub)txt(b.sub,x+w/2,y+dy+58,12.5,b.pri||pr?'#0e2a1e':'#d6eadc','Uncial')})}
+  const c=b.pri||pr?'#0e2a1e':'#fff';txt(b.l,x+w/2,y+dy+(b.sub?37:45),21,c,'Anton','center',w-14);if(b.sub)txt(b.sub,x+w/2,y+dy+58,12.5,b.pri||pr?'#0e2a1e':'#d6eadc','Uncial','center',w-10)})}
 cv.addEventListener('pointerdown',e=>{e.preventDefault();au();const r=cv.getBoundingClientRect(),x=(e.clientX-r.left-ox)/scale,y=(e.clientY-r.top-oy)/scale,now=performance.now();
  if(mode==='match'){const bs=BTN.filter(b=>b.fn);if(bs.length){const i=Math.min(bs.length-1,Math.max(0,Math.floor(x/W*bs.length)));PRESS={i,t:now};bs[i].fn()}return}
  if(mode!=='pens')return;if(P.phase==='power'){PRESS={i:0,t:now};}

@@ -132,3 +132,6 @@ body.dark .iec-tile{background:var(--paper)}
  .ie-top>.iec{grid-template-columns:minmax(0,1fr) 120px;align-content:center}
  .ie-top .ie-hero h1{font-size:clamp(2.4rem,4.2vw,3.6rem)}
  .ie-top .ie-hero p{font-size:1rem}}
+/* Uncial lettering for the Clash Hurling features */
+@font-face{font-family:'Uncial Antiqua';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/uncial-antiqua-latin-400-normal.woff2) format('woff2')}
+.iec,.iec h2,.iec p,.iec .ga,.iec .iec-btn,.iec-new,.iec-tile b{font-family:'Uncial Antiqua',Georgia,serif;font-weight:400}
