@@ -158,7 +158,7 @@ details ul{padding-left:18px;margin:6px 0}
       <div class="row"><button class="big pri" id="again">Play again</button><button class="big" id="toMenu">Menu<small lang="ga">Roghchlár</small></button></div>
     </div>
     <div class="ov pcard" id="pcard" hidden><p class="gal" lang="ga">Pionós!</p><h2>Penalty!</h2><p class="pcr" id="pcR"></p><p class="sub" id="pcW"></p>
-      <ol class="steps"><li>It's taken from the <b>20-metre line</b>. Pick your side: <b>left, middle or right</b>. Your hurler flicks the sliotar up with the hurley.</li><li>Watch the ring close on the ball and tap <b>Strike!</b> at the top.</li><li>Hit the peak and the keeper has little chance. A cúl is 3. Mistime it and it can sail over the bar for a point, or go wide.</li></ol>
+      <ol class="steps"><li>It's struck from <b>behind the 20-metre line</b>, so you're a good way out. Pick your side: <b>left, middle or right</b>. Your hurler flicks the sliotar up with the hurley.</li><li>Watch the ring close on the ball and tap <b>Strike!</b> at the top.</li><li>Hit the peak and the keeper has little chance. A cúl is 3. Mistime it and it can sail over the bar for a point, or go wide.</li></ol>
       <button class="big pri" id="pcGo">Take the penalty<small lang="ga">Tóg an pionós</small></button></div>
     <div class="ov sheet" id="sheet" hidden><h2 id="shT">Share</h2><p class="sub" id="shP"></p><div id="shL" class="links"></div><button class="big" id="shClose">Close</button></div>
   </div>
@@ -368,7 +368,7 @@ function foulPenalty(){const now=performance.now(),f=FOULS[Math.random()*FOULS.l
  sched(1100,()=>{M.phase='pencard';
   $('#pcR').textContent=f[0];$('#pcW').textContent=f[1];$('#pcard').hidden=false;setButtons([{note:'\u00a0'}])})}
 $('#pcGo').addEventListener('click',()=>{au();$('#pcard').hidden=true;startPen()});
-const PZ=.8,PX=0;
+const PZ=.5,PX=0;
 function fkH(now){const f=M.fk;return f.z===PZ?.08+1.15*Math.sin(Math.PI*cl((now-f.t0)/(f.up*2))):.12+1.1*Math.sin(Math.PI*cl((now-f.t0)/(f.up*2)))}
 function startPen(){M.phase='penaim';M.penOn=true;M.fl=null;seq(E.me,[['ready',200]]);seq(E.keep,[['ready',200]]);
  M.msg=null;
@@ -568,7 +568,7 @@ function drawMatch(now){
  goal3(now,{kx:M.kx,kk:keeperKit(att?C[opp]:C[me]),kp:poseOf(E.keep,now),flag:M.flag});
  const items=[];let bp=null,inHand=null;
  const add=(x,z,s,kk,an,o)=>items.push({z,f:()=>{const p=P3(x,z),ps=poseOf(an,now);an.hist=(an.hist||[]).concat(ps.hu).slice(-5);stick(p.X,p.Y,p.s*s,kk,ps,{...o,phu:an.hist[0]})}});
- if(att&&M.penOn){const pp=P3(PX,PZ),ps=poseOf(E.me,now);E.me.hist=(E.me.hist||[]).concat(ps.hu).slice(-5);stick(pp.X,pp.Y,pp.s*1.45,kit(C[me]),ps,{num:'11',phu:E.me.hist[0]});
+ if(att&&M.penOn){const pp=P3(PX,PZ),ps=poseOf(E.me,now);E.me.hist=(E.me.hist||[]).concat(ps.hu).slice(-5);stick(pp.X,pp.Y,pp.s*1.15,kit(C[me]),ps,{num:'11',phu:E.me.hist[0]});
   if(M.fl&&(M.phase==='flight'||M.phase==='result'&&now-M.fl.t0<M.fl.D+300))bp=now<M.fl.t0?M.fl.from:flightPos(now);
   else if(M.phase==='fl')bp={x:M.fk.x,z:M.fk.z,h:fkH(now)};else if(M.phase==='penaim'||M.phase==='pencard')bp={x:PX+.04,z:PZ,h:.05};
  }else if(att){
@@ -603,8 +603,8 @@ function drawMatch(now){
  const ring=(pt,T,D)=>{const t=P3(pt.x,pt.z,pt.h),k=(T-now)/D,r=13+70*Math.max(0,k),hot=Math.abs(now-T)<=65;
   ctx.lineWidth=5;ctx.strokeStyle=OL;ctx.beginPath();ctx.arc(t.X,t.Y,13,0,7);ctx.stroke();ctx.lineWidth=2.5;ctx.strokeStyle='#fff';ctx.beginPath();ctx.arc(t.X,t.Y,13,0,7);ctx.stroke();
   ctx.lineWidth=hot?8:6;ctx.strokeStyle=OL;ctx.beginPath();ctx.arc(t.X,t.Y,r,0,7);ctx.stroke();ctx.lineWidth=hot?5:3.5;ctx.strokeStyle=hot?'#e8b931':'#fff';ctx.beginPath();ctx.arc(t.X,t.Y,r,0,7);ctx.stroke()};
- if(M.phase==='fl'&&M.fk){const pk=M.fk.peak,k2=(pk-now)/M.fk.up,t=P3(M.fk.x,M.fk.z,M.fk.z===PZ?1.23:1.22),r=(11+55*Math.max(0,k2))*Math.max(.6,t.s),hot=Math.abs(now-pk)<=(M.penOn?100:55)*DK().w;ctx.lineWidth=hot?8:6;ctx.strokeStyle=OL;ctx.beginPath();ctx.arc(t.X,t.Y,r,0,7);ctx.stroke();ctx.lineWidth=hot?5:3.5;ctx.strokeStyle=hot?'#e8b931':'#fff';ctx.stroke();otxt('STRIKE AT THE TOP!',W/2,300,20,'#e8b931')}
- if(M.phase==='penaim')otxt('PICK YOUR SIDE',W/2,300,22,'#e8b931');
+ if(M.phase==='fl'&&M.fk){const pk=M.fk.peak,k2=(pk-now)/M.fk.up,t=P3(M.fk.x,M.fk.z,M.fk.z===PZ?1.23:1.22),r=(11+55*Math.max(0,k2))*Math.max(.6,t.s),hot=Math.abs(now-pk)<=(M.penOn?100:55)*DK().w;ctx.lineWidth=hot?8:6;ctx.strokeStyle=OL;ctx.beginPath();ctx.arc(t.X,t.Y,r,0,7);ctx.stroke();ctx.lineWidth=hot?5:3.5;ctx.strokeStyle=hot?'#e8b931':'#fff';ctx.stroke();otxt('STRIKE AT THE TOP!',W/2,M.penOn?430:300,20,'#e8b931')}
+ if(M.phase==='penaim')otxt('PICK YOUR SIDE',W/2,430,22,'#e8b931');
  if(M.phase==='incoming'&&now>=M.ball.t0){ring(M.ball.dst,M.ball.t0+M.ball.D,M.ball.D);if(M.ball.ground)otxt('LOOSE BALL · LIFT IT OR FLICK & STRIKE',W/2,318,20,'#e8b931')}
  if(M.phase==='defend'){const a=M.att,z=fz(a,now);
   if((a.st==='shoot'||a.st==='round')&&!a.tried)ring({x:a.fx,z,h:.9},a.T,a.D);
