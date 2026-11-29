@@ -109,7 +109,7 @@ body.dark .ie.uk{--ie-cream:#1b2433;--ie-g2:#F2A900}
 .uk-band-wrap:not(.wide){max-width:780px}
 
 /* Clash Hurling feature */
-.iec{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:10px;align-items:center;margin:0 0 18px;padding:22px 22px 20px;border-radius:6px;text-decoration:none;color:#fff;background:linear-gradient(135deg,#1e6bd6 0%,#0F1E36 70%);border:3px solid var(--ie-gold);box-shadow:0 6px 0 #0b1526;overflow:hidden}
+.iec{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:10px;align-items:center;margin:0 0 18px;padding:22px 22px 20px;border-radius:6px;text-decoration:none;color:#fff;background:linear-gradient(135deg,var(--ie-g2) 0%,var(--ie-g) 75%);border:3px solid var(--ie-gold);box-shadow:0 6px 0 #0b1526;overflow:hidden}
 .iec:hover,.iec:focus-visible{transform:translateY(-2px);box-shadow:0 8px 0 #0b1526}
 .iec-new{position:absolute;top:12px;right:-34px;transform:rotate(35deg);background:var(--ie-gold);color:var(--ie-ink);font:800 .8rem/1 var(--display);letter-spacing:.06em;text-transform:uppercase;padding:6px 40px}
 .iec .ga{font-family:var(--display);color:var(--ie-gold);font-weight:800;letter-spacing:.05em;margin:0}
