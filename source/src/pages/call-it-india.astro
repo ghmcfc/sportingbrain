@@ -1,10 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const ldFaq = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Call It: India?", "acceptedAnswer": {"@type": "Answer", "text": "A free daily cricket game. Every day you get one real over from an India match, men's or women's, ODI or T20I. You see the score, the batters and the bowler, then call every ball before it's bowled: dot, 1 to 3 runs, a boundary or a wicket. Then the over plays out ball by ball."}}, {"@type": "Question", "name": "Is it free? Is there any betting?", "acceptedAnswer": {"@type": "Answer", "text": "It's free, there's no sign-up, and there's no betting, no money and no prizes. It's a game of cricket knowledge, played for bragging rights."}}, {"@type": "Question", "name": "When does the new over come out?", "acceptedAnswer": {"@type": "Answer", "text": "At midnight UK time every day, which is 5:30am in India. Everyone gets the same over, so you can compare scores with friends."}}, {"@type": "Question", "name": "What are Legend Saturdays and Deep Cut Sundays?", "acceptedAnswer": {"@type": "Answer", "text": "Every Saturday the over is a famous one from India's history, the kind you might remember watching. Sundays are Deep Cuts: overs from further back, for serious fans. Weekdays are overs from India men's and women's ODIs and T20Is."}}, {"@type": "Question", "name": "Are the overs real?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Every ball is rebuilt from Cricsheet's ball-by-ball records of the actual match: the bowler, the batter, the runs, the extras and the dismissals."}}, {"@type": "Question", "name": "Can I play past overs?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Practice mode gives you a random India over any time, and past days stay playable from the archive link. Your daily streak only counts the over of the day."}}]};
 const ld = { '@context': 'https://schema.org', '@type': 'Game', name: 'Call It: India', url: 'https://sportingbrain.com/call-it-india.html', description: 'A daily cricket game: one real over from an India match, men\'s or women\'s. Call every ball before it is bowled, then watch it play out.', genre: 'Cricket prediction game', isAccessibleForFree: true, inLanguage: ['en', 'hi'], publisher: { '@type': 'Organization', name: 'SportingBrain', url: 'https://sportingbrain.com/' } };
 ---
-<Base title="Call It: India. One real India over a day. Call every ball | SportingBrain" description="One real over from an India match every day, men's and women's. Call every ball before it's bowled, then watch it play out. Legend overs on Saturdays." page="callitindia" wide>
+<Base title="Call It: India. One real India over a day. Call every ball | SportingBrain" description="One real over from an India match every day, men's and women's. Call every ball before it's bowled, then watch it play out. Legend overs on Saturdays." page="callitindia" image="https://sportingbrain.com/og-call-it-india.png" wide>
   <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <script type="application/ld+json" set:html={JSON.stringify(ldFaq)} />
   <section class="ci cii">
     <div class="ci-head"><span class="tag" style="background:var(--gold);color:#14254a">Call It: India <span id="iNum"></span></span>
       <h1>One real India over. Call every ball.</h1>
@@ -18,11 +20,31 @@ const ld = { '@context': 'https://schema.org', '@type': 'Game', name: 'Call It: 
     <div class="card ci-result" id="iResult" hidden></div>
     <canvas id="iCard" width="1080" height="1080" hidden></canvas>
     <p class="small">Every over is a real one, rebuilt from Cricsheet ball-by-ball data (Open Data Commons Attribution License). A new over every day at midnight UK time. <a href={`${base}call-it-india.html?practice=1`}>Practice mode</a> · <a href={`${base}call-it.html`}>Call It: Cricket finals</a></p>
+    <p class="small" id="iPast"></p>
     <details class="card cii-how"><summary>How to play</summary>
       <p>You see the score, the batters, the bowler and what's needed. For each legal ball, call one of four things: a dot ball, 1 to 3 runs, a boundary (4 or more), or a wicket. Byes and leg byes count as runs. A run-out counts as a wicket.</p>
       <p>Wides and no-balls don't need a call. They show up in the play-out and the ball is bowled again. Then the bonus: how many runs the over cost in total, extras included.</p>
       <p>One over a day, the same for everyone. Saturdays: a Legend over you might remember. Sundays: a Deep Cut from further back. Weekdays: overs from India men's and women's ODIs and T20Is.</p>
     </details>
+    <section class="card cii-about">
+      <h2>A daily cricket game for India fans</h2>
+      <p>Call It: India is a free daily cricket game built on real India matches. Most cricket quizzes ask what you remember. This asks you to read an over the way a captain does: the score, the target, who's on strike and who's bowling. Then you call each ball before it's bowled.</p>
+      <p>The overs come from India men's and women's ODIs and T20Is, from World Cup finals to bilateral series. Saturdays are Legend overs from India's most famous days. Sundays go further back. If you like Wordle-style daily games and you follow Team India, this is your daily over.</p>
+      <h2>Questions</h2>
+      <h3>What is Call It: India?</h3>
+      <p>A free daily cricket game. Every day you get one real over from an India match, men's or women's, ODI or T20I. You see the score, the batters and the bowler, then call every ball before it's bowled: dot, 1 to 3 runs, a boundary or a wicket. Then the over plays out ball by ball.</p>
+      <h3>Is it free? Is there any betting?</h3>
+      <p>It's free, there's no sign-up, and there's no betting, no money and no prizes. It's a game of cricket knowledge, played for bragging rights.</p>
+      <h3>When does the new over come out?</h3>
+      <p>At midnight UK time every day, which is 5:30am in India. Everyone gets the same over, so you can compare scores with friends.</p>
+      <h3>What are Legend Saturdays and Deep Cut Sundays?</h3>
+      <p>Every Saturday the over is a famous one from India's history, the kind you might remember watching. Sundays are Deep Cuts: overs from further back, for serious fans. Weekdays are overs from India men's and women's ODIs and T20Is.</p>
+      <h3>Are the overs real?</h3>
+      <p>Yes. Every ball is rebuilt from Cricsheet's ball-by-ball records of the actual match: the bowler, the batter, the runs, the extras and the dismissals.</p>
+      <h3>Can I play past overs?</h3>
+      <p>Yes. Practice mode gives you a random India over any time, and past days stay playable from the archive link. Your daily streak only counts the over of the day.</p>
+      <p>More cricket: <a href={`${base}call-it.html`}>Call It: Cricket</a> (great finals, frozen mid-match), <a href={`${base}replays.html`}>full ball-by-ball replays</a> and <a href={`${base}sports/cricket.html`}>how cricket works</a>.</p>
+    </section>
   </section>
   <style is:global>
     .cii-tier{font-weight:700;color:var(--muted);margin:6px 0 0}
@@ -38,6 +60,7 @@ const ld = { '@context': 'https://schema.org', '@type': 'Game', name: 'Call It: 
     .cii-head{background:#0F1E36;color:#fff;padding:14px 16px;margin:12px 0;border-left:6px solid #F2A900}
     .cii-head b{color:#F2A900;font-family:var(--display);font-size:1.15rem;display:block;margin-bottom:4px}
     .cii-feed li.x{opacity:.75}
+    .cii-about{margin-top:14px}.cii-about h2{margin:.6em 0 .3em}.cii-about h3{font-size:1.1rem;margin:1em 0 .2em}
     .cii-how summary{cursor:pointer;font-weight:800}
     .ci-feed .ok{color:#0B6E4F}.ci-feed .no{color:#C8102E}
   </style>
@@ -69,6 +92,8 @@ const ld = { '@context': 'https://schema.org', '@type': 'Game', name: 'Call It: 
       document.getElementById('iNum').textContent = practice ? (ad >= 1 ? '#' + dayNo + ' (archive)' : '· practice') : '#' + DAY;
       const tier = m.tier === 'legend' ? 'Legend Saturday: a famous India over. Do you remember how it went?' : m.tier === 'deep' ? 'Deep Cut Sunday: one from further back, for the obsessives.' : '';
       document.getElementById('iTier').textContent = practice ? 'Practice over. Your daily streak is untouched.' : tier;
+      const past = []; for (let d = DAY - 1; d >= Math.max(1, DAY - 14); d--) past.push(`<a href="?day=${d}">#${d}</a>`);
+      if (past.length) document.getElementById('iPast').innerHTML = 'Missed one? Past overs: ' + past.join(' · ');
       renderBoard(); renderCalls();
       if (saved) { if (saved.watched) { revealed = true; renderCalls(); reveal(); } else playOut(); }
     }
