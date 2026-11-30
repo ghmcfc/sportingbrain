@@ -23,6 +23,16 @@ jobs:
         run: python3 source/scripts/fetch_f1.py || echo "F1 feed failed, keeping yesterday's data"
       - uses: actions/setup-node@v4
         with: {node-version: '22'}
+      - name: Call It India - tools for the post images
+        run: |
+          (cd source && npm ci)
+          sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-core
+          pip install -q playwright && python -m playwright install --with-deps chromium
+      - name: Call It India - new India matches from Cricsheet (1st of each month)
+        run: |
+          if [ "$(date -u +%d)" = "01" ]; then python3 source/scripts/call_it_india/refresh.py || echo "Refresh failed, keeping the current schedule"; fi
+      - name: Call It India - today's post image and the feeds Zapier reads
+        run: python3 source/scripts/call_it_india/social.py || echo "Social feed failed, keeping yesterday's"
       - name: Rebuild the site (F1 pages stay off until permission)
         run: |
           cd source && npm ci && npx astro build && rm -rf dist/f1 && cp -r dist/. .. && touch ../.nojekyll && rm -rf ../f1
