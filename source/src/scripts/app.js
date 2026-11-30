@@ -1,3 +1,4 @@
+import { shareWithCard } from './sbcard.js';
 import '../data/data.js';
 import '../data/content.js';
 import { FLASHBACKS } from '../data/flashbacks.js';
@@ -77,7 +78,8 @@ function toast(msg){ let t=$('.toast'); if(!t){t=document.createElement('div');t
 async function share(text, raw){
   if(!raw && !KIDZ){ const c=store.get('colours',null), n=c&&c.badge&&c.picks&&c.picks[c.badge]; if(n && n!=='Somewhere else' && !/Playing for/.test(text)){ const i=text.indexOf('\n'); text = i<0 ? text+' · Playing for '+n : text.slice(0,i)+' · Playing for '+n+text.slice(i); } }
   const title=(String(text).split('\n')[0].replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/gu,'').replace(/\s+/g,' ').trim()||'SportingBrain')+': can you beat my score?';
-  try{ if(navigator.share){ await navigator.share({title,text}); return; } }catch(e){ return; }
+  const r=await shareWithCard(text,text,title); if(r!=='no') return;
+  try{ if(navigator.share){ await navigator.share({title,text}); return; } }catch(e){ if(!e||e.name==='AbortError') return; }
   try{ await navigator.clipboard.writeText(text); toast('Copied! Paste it in the group chat'); }catch(e){ prompt('Copy your score card:', text); }
 }
 function confetti(){

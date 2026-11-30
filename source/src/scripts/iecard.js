@@ -59,8 +59,9 @@ export const cardBlob = cv => new Promise(r => cv.toBlob(r, 'image/png'));
 
 // Share the image with the text where the phone supports it; otherwise copy the text and save the picture.
 export async function shareCard(cv, name, text, url) {
-  const full = url ? text + '\n' + url : text, blob = await cardBlob(cv);
-  const file = blob && new File([blob], name, { type: 'image/png' });
+  const full = url ? text + '\n' + url : text;
+  let file = null; try { const b64 = cv.toDataURL('image/png').split(',')[1], bin = atob(b64), u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i); file = new File([u8], name, { type: 'image/png' }); } catch (_) {}
+  const blob = file;
   if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
     try { await navigator.share({ files: [file], text: full, title: 'SportingBrain Ireland' }); return 'shared'; } catch (e) { if (e && e.name === 'AbortError') return 'cancel'; }
   }

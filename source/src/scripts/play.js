@@ -1,3 +1,4 @@
+import { shareWithCard } from './sbcard.js';
 // Shared helpers for the games pages.
 import { PLAY } from '../data/playlist.js';
 export const BASE = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
@@ -20,7 +21,8 @@ export async function share(text, url) {
   text = withBadgeLazy(text);
   const full = url ? text + '\n' + url : text;
   const title = subjectFor(text);
-  if (navigator.share) { try { await navigator.share({ title, text: full }); return; } catch (_) { return; } }
+  const r = await shareWithCard(text, full, title); if (r !== 'no') return;
+  if (navigator.share) { try { await navigator.share({ title, text: full }); return; } catch (e) { if (!e || e.name === 'AbortError') return; } }
   try { await navigator.clipboard.writeText(full); toast('Copied. Paste it anywhere.'); } catch (_) { prompt('Copy this:', full); }
 }
 // Your Colours badge, read straight from storage. On SportingBrain Ireland pages the badge is your GAA county,

@@ -6,7 +6,7 @@ import '../../styles/ireland.css';
 import GameGuide from '../../components/GameGuide.astro';
 const GUIDE = {"irish": true, "title": "How the Irish Brain works", "intro": ["The Irish Brain is a daily quiz on Irish sport: five questions, three Hard then two Expert, the same for everyone, new every day. Hurling and Gaelic football, rugby, the League of Ireland and the national teams, racing, boxing, golf and Olympic sport all turn up.", "The Brain plays first, so you know the score to beat before you start. Pick your county or club and it goes on every score you share, in its colours.", "Share your grid and whoever opens it gets the same five questions, with your score at the top."], "faq": [["How hard is it?", "Three Hard questions and two Expert. No easy ones."], ["What sports are covered?", "GAA (hurling, football, camogie and ladies football), rugby, soccer including the League of Ireland, racing, boxing, golf and Olympic sport."], ["Is it free?", "Yes. No sign-up and nothing to download."]], "links": [["ireland/county.html", "Name the County"], ["ireland/legends.html", "Irish Legends"], ["ireland/quiz.html", "Irish Pick a Sport"], ["daily.html", "Beat the Brain (UK)"]]};
 ---
-<Base image="https://sportingbrain.com/og-ireland.png" title="The Irish Brain: hard daily Irish sports quiz | SportingBrain" description="Five hard questions on Irish sport every day: GAA, rugby, football, racing, boxing, golf and more. Pick your county and share your score." page="iebrain">
+<Base title="The Irish Brain: hard daily Irish sports quiz | SportingBrain" description="Five hard questions on Irish sport every day: GAA, rugby, football, racing, boxing, golf and more. Pick your county and share your score." page="iebrain">
   <IeBand current="brain" />
   <div class="ie">
     <header class="ie-head"><p class="ga" lang="ga">Dúshlán an Lae</p><h1>The Irish Brain</h1><p>Five hard questions on Irish sport, new every day. Three Hard, then two Expert. Hurling and football, rugby, racing, boxing, the League of Ireland and the rest. No easy ones.</p></header>
@@ -71,7 +71,8 @@ const GUIDE = {"irish": true, "title": "How the Irish Brain works", "intro": ["T
         gaLine: gaV, enLine: enV, extra: !practice && st.n > 1 ? `Streak: ${st.n} days in a row` : '', county: irishPick(), url: 'sportingbrain.com/ireland' });
       cardP.then(cv => { const im = box.querySelector('#cardImg'); if (im) im.src = cv.toDataURL('image/png'); });
       const fname = `irish-brain-${practice ? 'practice' : day}.png`;
-      box.querySelector('#shr').onclick = async () => { const cv = await cardP; const r = await shareCard(cv, fname, stext, challengeUrl('', sc, 5)); if (r === 'saved') { const t = document.createElement('p'); t.className = 'ie-note'; t.textContent = 'Score copied and your card saved. Post the picture with it.'; box.querySelector('#sav').after(t); } };
+      let cvReady = null; cardP.then(cv => cvReady = cv);
+      box.querySelector('#shr').onclick = async () => { const cv = cvReady || await cardP; const r = await shareCard(cv, fname, stext, challengeUrl('', sc, 5)); if (r === 'saved') { const t = document.createElement('p'); t.className = 'ie-note'; t.textContent = 'Score copied and your card saved. Post the picture with it.'; box.querySelector('#sav').after(t); } };
       box.querySelector('#sav').onclick = async () => { const cv = await cardP; saveCard(await cardBlob(cv), fname); };
       box.appendChild(challengeBox(sc, 5, 'The Irish Brain'));
     }

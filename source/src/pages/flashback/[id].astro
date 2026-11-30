@@ -15,7 +15,7 @@ const others = FLASHBACKS.filter(x => x.id !== f.id).slice(0, 3).map(o => ({ o, 
 const ph = photoFor(f.title + ' ' + f.standfirst + ' ' + (f.body || []).join(' '), f.sport, 0, f.venue);
 const ld = { '@context': 'https://schema.org', '@type': 'Article', headline: f.title, description: f.standfirst, about: f.sport, publisher: { '@type': 'Organization', name: 'SportingBrain' } };
 ---
-<Base title={`${f.title} | Flashback | SportingBrain`} description={f.standfirst} image={ph ? new URL(ph.src, Astro.site).href : undefined} type="article" wide>
+<Base title={`${f.title} | Flashback | SportingBrain`} description={f.standfirst} image={ph && !/\.svg$/.test(ph.src) ? new URL(ph.src, Astro.site).href : undefined} type="article" wide>
   <article class="fb">
     <header class="art-head">
       <span class="kick">Flashback · {f.sport} · {year}</span>
