@@ -20,7 +20,8 @@ const GUIDE = {"irish": true, "title": "How the Irish Brain works", "intro": ["T
   <script>
     import { IE_BANK } from '../../data/ireland.js';
     import { seeded, shuffle, esc, store, markPlayed, challengeBox, showChallenge, share, challengeUrl } from '../../scripts/play.js';
-    import { ieDay, countyTag, getCounty, colourBar } from '../../scripts/ireland.js';
+    import { ieDay, countyTag, getCounty, colourBar, irishPick } from '../../scripts/ireland.js';
+    import { drawCard, shareCard, cardBlob, saveCard } from '../../scripts/iecard.js';
     showChallenge(document.getElementById('vs'));
     const q = new URLSearchParams(location.search), today = ieDay(), practice = q.has('practice');
     const day = Math.min(today, Math.max(1, parseInt(q.get('day') || today, 10) || today));
@@ -59,10 +60,19 @@ const GUIDE = {"irish": true, "title": "How the Irish Brain works", "intro": ["T
       box.innerHTML = `<div class="ie-result"><p class="pg-step">${practice ? 'Practice round' : 'Irish Brain #' + day}</p><p class="pg-score">${sc}/5</p><p class="ie-grid" aria-label="${sc} right out of 5">${grid}</p>
         <p class="ie-brain">The Brain scored ${brain}. ${verdict}</p>
         ${!practice && st.n ? `<p class="ie-note">Streak: ${st.n} day${st.n === 1 ? '' : 's'} · Best: ${st.best}</p>` : ''}
-        <div class="pg-btns"><button class="btn gold" id="shr">Share my score</button><a class="btn ghost" href="?practice=1">Practice round</a><a class="btn ghost" href="county.html">Next: Name the County</a></div>
+        <figure class="ie-card"><img id="cardImg" alt="Your Irish Brain score card" width="1080" height="1350"></figure>
+        <div class="pg-btns"><button class="btn gold" id="shr">Share my score card</button><button class="btn ghost" id="sav">Save image</button><a class="btn ghost" href="?practice=1">Practice round</a><a class="btn ghost" href="county.html">Next: Name the County</a></div>
         <a class="iec iec-res" href="clash-hurling.html" data-track="iebrain-clash-result"><span class="iec-new">New</span><div class="iec-txt"><p class="ga" lang="ga">Anois</p><h2>Now play Clash Hurling</h2><p>Take your county into a two-minute match. Attack, defend, penalties if it's level.</p><span class="btn gold iec-btn">Play Clash Hurling</span></div></a>
         ${day > 1 && !practice ? `<p class="pg-step" style="margin-top:16px">Missed one? Play an earlier day</p><div class="ie-arch">${Array.from({ length: Math.min(14, today - 1) }, (_, k) => today - 1 - k).filter(d => d !== day).map(d => `<a href="?day=${d}">#${d}</a>`).join('')}</div>` : ''}</div>`;
-      box.querySelector('#shr').onclick = () => share(`SportingBrain Ireland · The Irish Brain #${day}\nSportingBrain Éire · Dúshlán an Lae\n${grid} ${sc}/5 (the Brain got ${brain})${countyTag()}\nAn féidir leat é a shárú? Can you beat it?`, challengeUrl('', sc, 5));
+      const stext = `SportingBrain Ireland · The Irish Brain #${day}\nSportingBrain Éire · Dúshlán an Lae\n${grid} ${sc}/5 (the Brain got ${brain})${countyTag()}\nAn féidir leat é a shárú? Can you beat it?`;
+      const gaV = sc === 5 ? 'Maith thú!' : sc > brain ? 'Bhuail tú an Inchinn!' : sc === brain ? 'Comhscór leis an Inchinn' : 'Bhuaigh an Inchinn inniu';
+      const enV = sc === 5 ? 'A perfect five' : sc > brain ? `You beat the Brain (${brain}/5)` : sc === brain ? `Level with the Brain (${brain}/5)` : `The Brain got ${brain}/5`;
+      const cardP = drawCard({ kicker: 'SportingBrain Éire · Ireland', title: 'The Irish Brain', sub: practice ? 'Practice round' : `Dúshlán an Lae · #${day}`, score: sc, out: 5, marks: S.ans, labels: ['Hard', 'Hard', 'Hard', 'Expert', 'Expert'],
+        gaLine: gaV, enLine: enV, extra: !practice && st.n > 1 ? `Streak: ${st.n} days in a row` : '', county: irishPick(), url: 'sportingbrain.com/ireland' });
+      cardP.then(cv => { const im = box.querySelector('#cardImg'); if (im) im.src = cv.toDataURL('image/png'); });
+      const fname = `irish-brain-${practice ? 'practice' : day}.png`;
+      box.querySelector('#shr').onclick = async () => { const cv = await cardP; const r = await shareCard(cv, fname, stext, challengeUrl('', sc, 5)); if (r === 'saved') { const t = document.createElement('p'); t.className = 'ie-note'; t.textContent = 'Score copied and your card saved. Post the picture with it.'; box.querySelector('#sav').after(t); } };
+      box.querySelector('#sav').onclick = async () => { const cv = await cardP; saveCard(await cardBlob(cv), fname); };
       box.appendChild(challengeBox(sc, 5, 'The Irish Brain'));
     }
     render();
