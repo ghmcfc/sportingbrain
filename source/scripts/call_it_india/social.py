@@ -94,7 +94,7 @@ def main(today=None):
         for day, n, d, tier, key in items:
             if platform == 'tiktok' and tier != 'legend': continue
             url = f"{SITE}/call-it-india.html?utm_source={platform}&utm_medium=social&utm_campaign={'legend-saturday' if tier == 'legend' else 'daily'}"
-            pub = datetime.datetime.combine(day, datetime.time(0, 30), tz)
+            pub = datetime.datetime.combine(day, datetime.time(13, 0), tz)  # the time Buffer should post it
             img = f"{SITE}/social/call-it-india/daily/{day}.jpg"
             out.append(f"""<item><title>Call It: India #{n}: {escape(d['bat'])} v {escape(d['bowl'])}, {d['date'][:4]}</title><link>{escape(url)}</link>
 <guid isPermaLink="false">call-it-india-{platform}-{day}</guid><pubDate>{format_datetime(pub)}</pubDate>
