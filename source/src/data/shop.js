@@ -118,7 +118,7 @@ export const PAGE_PICKS = {
   'pub-quiz': 'pubquiz',
   'sports-grid': 'football', 'the-grid': 'football', 'pick-your-xi': 'football', 'call-it-football': 'football', 'legends-xi': 'football',
   'ground-guesser': 'grounds', 'who-am-i': 'players', 'guess-the-player': 'players', 'name-them-all': 'players',
-  'is-it-a-foul': 'referee', 'call-it': 'cricket',
+  'is-it-a-foul': 'referee', 'call-it': 'cricket', 'call-it-india': 'cricket',
   'higher-or-lower': 'stats', 'stat-attack': 'stats', 'stats-detective': 'stats',
   'sports-day': 'family', advent: 'advent',
   read: 'books', flashback: 'books', stories: 'books', 'on-this-day': 'books', 'this-week': 'quiz', 'round-up': 'books', rewind: 'books', archive: 'books', sports: 'allsports', watch: 'books', replays: 'books', laughs: 'books',

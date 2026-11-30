@@ -15,7 +15,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
     </div>
     <div class="card ci-play" id="ciPlay" hidden aria-live="polite"></div>
     <div class="card ci-result" id="ciResult" hidden></div>
-    <p class="small">Matches rebuilt from Cricsheet ball-by-ball data (Open Data Commons Attribution License). A new Call It every day at midnight UK time. Want more? <a href={`${base}call-it.html?practice=1`}>Practice mode</a>.</p>
+    <p class="small">Matches rebuilt from Cricsheet ball-by-ball data (Open Data Commons Attribution License). A new Call It every day at midnight UK time. Want more? <a href={`${base}call-it.html?practice=1`}>Practice mode</a>. India fan? Try <a href={`${base}call-it-india.html`}>Call It: India</a>, one real India over a day.</p>
   </section>
   <script id="ciData" type="application/json" set:html={JSON.stringify(moments)} />
   <script>

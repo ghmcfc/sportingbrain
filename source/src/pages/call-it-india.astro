@@ -1,0 +1,170 @@
+---
+import Base from '../layouts/Base.astro';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const ld = { '@context': 'https://schema.org', '@type': 'Game', name: 'Call It: India', url: 'https://sportingbrain.com/call-it-india.html', description: 'A daily cricket game: one real over from an India match, men\'s or women\'s. Call every ball before it is bowled, then watch it play out.', genre: 'Cricket prediction game', isAccessibleForFree: true, inLanguage: ['en', 'hi'], publisher: { '@type': 'Organization', name: 'SportingBrain', url: 'https://sportingbrain.com/' } };
+---
+<Base title="Call It: India. One real India over a day. Call every ball | SportingBrain" description="One real over from an India match every day, men's and women's. Call every ball before it's bowled, then watch it play out. Legend overs on Saturdays." page="callitindia" wide>
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <section class="ci cii">
+    <div class="ci-head"><span class="tag" style="background:var(--gold);color:#14254a">Call It: India <span id="iNum"></span></span>
+      <h1>One real India over. Call every ball.</h1>
+      <p class="teaser">A real over from an India match, frozen before the first ball. Call each delivery, then watch it bowled. Saturdays are Legend overs, the famous ones. Sundays are Deep Cuts, for the obsessives. <span lang="hi">हर दिन भारत का एक असली ओवर। हर गेंद का अंदाज़ा लगाइए।</span></p>
+      <p class="cii-tier" id="iTier"></p></div>
+    <div class="ci-grid">
+      <div class="card ci-board" id="iBoard" aria-live="polite"><p>Loading today's over…</p></div>
+      <div class="card ci-calls" id="iCalls"></div>
+    </div>
+    <div class="card ci-play" id="iPlay" hidden aria-live="polite"></div>
+    <div class="card ci-result" id="iResult" hidden></div>
+    <canvas id="iCard" width="1080" height="1080" hidden></canvas>
+    <p class="small">Every over is a real one, rebuilt from Cricsheet ball-by-ball data (Open Data Commons Attribution License). A new over every day at midnight UK time. <a href={`${base}call-it-india.html?practice=1`}>Practice mode</a> · <a href={`${base}call-it.html`}>Call It: Cricket finals</a></p>
+    <details class="card cii-how"><summary>How to play</summary>
+      <p>You see the score, the batters, the bowler and what's needed. For each legal ball, call one of four things: a dot ball, 1 to 3 runs, a boundary (4 or more), or a wicket. Byes and leg byes count as runs. A run-out counts as a wicket.</p>
+      <p>Wides and no-balls don't need a call. They show up in the play-out and the ball is bowled again. Then the bonus: how many runs the over cost in total, extras included.</p>
+      <p>One over a day, the same for everyone. Saturdays: a Legend over you might remember. Sundays: a Deep Cut from further back. Weekdays: overs from India men's and women's ODIs and T20Is.</p>
+    </details>
+  </section>
+  <style is:global>
+    .cii-tier{font-weight:700;color:var(--muted);margin:6px 0 0}
+    .cii-bowl{margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.18)}
+    .cii-next{margin-top:8px;color:#F2A900;font-weight:700}
+    .cii-row{display:grid;grid-template-columns:4.2em 1fr;gap:8px;align-items:center;margin:0 0 8px}
+    .cii-row b{font-family:var(--display);font-size:1.1rem}
+    .cii-row .ci-opts{grid-template-columns:repeat(4,1fr)!important}
+    .cii-row .ci-opt{padding:10px 4px;font-size:1rem}
+    .cii-row .ci-opt small{display:block;font-size:.72rem;opacity:.7;font-family:var(--serif);font-weight:400;margin-top:2px}
+    .cii-note{font-size:.9rem;color:var(--muted);margin:6px 0 12px}
+    .cii-grid{font-size:1.9rem;letter-spacing:.08em;margin:6px 0}
+    .cii-head{background:#0F1E36;color:#fff;padding:14px 16px;margin:12px 0;border-left:6px solid #F2A900}
+    .cii-head b{color:#F2A900;font-family:var(--display);font-size:1.15rem;display:block;margin-bottom:4px}
+    .cii-feed li.x{opacity:.75}
+    .cii-how summary{cursor:pointer;font-weight:800}
+    .ci-feed .ok{color:#0B6E4F}.ci-feed .no{color:#C8102E}
+  </style>
+  <script>
+    import { esc, store, toast, markPlayed, endNav, share, ukNow } from '../scripts/play.js';
+    const BASE = document.documentElement.dataset.base || '/';
+    const URLP = location.origin + BASE + 'call-it-india.html';
+    const u = ukNow(), DAY = Math.floor((Date.UTC(u.getFullYear(), u.getMonth(), u.getDate()) - Date.UTC(2026, 10, 30)) / 86400000) + 1;
+    const qp = new URLSearchParams(location.search);
+    const LABEL = ['Dot', '1–3', '4+', 'Wicket'], SUB = ['no run', 'runs', 'boundary', 'out'], GLY = ['•', '', '', 'W'];
+    const BONUS_Q = 'Bonus: how many runs will the over cost, extras included?';
+    let meta, m, practice = qp.has('practice'), dayNo = DAY, key, saved, picks = [], bonus, locked = false, revealed = false;
+    const ord = n => n + (n % 100 >= 11 && n % 100 <= 13 ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' }[n % 10] || 'th'));
+    const ovs = lg => `${Math.floor(lg / 6)}${lg % 6 ? '.' + lg % 6 : ''}`;
+    const fig = b => `${ovs(b[1])}-${b[2]}-${b[3]}`;
+    const fmtName = () => (m.g === 'female' ? 'Women\'s ' : 'Men\'s ') + (m.fmt === 'ODI' ? 'ODI' : 'T20I');
+    const when = () => new Date(m.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+    const glyph = b => b.c === 3 ? 'W' : b.t === 0 ? '•' : String(b.t);
+    async function load() {
+      meta = await (await fetch(BASE + 'data/call-it-india/meta.json')).json();
+      const ad = +qp.get('day');
+      if (ad >= 1 && ad <= Math.min(DAY, meta.days)) { practice = ad !== DAY; dayNo = ad; }
+      let file;
+      if (practice && !(ad >= 1)) file = 'p/' + (1 + Math.floor(Math.random() * meta.practice)) + '.json';
+      else file = 'd/' + (((dayNo - 1) % meta.days + meta.days) % meta.days + 1) + '.json';
+      m = await (await fetch(BASE + 'data/call-it-india/' + file)).json();
+      key = 'cii_' + dayNo; saved = practice ? null : store.get(key, null);
+      if (saved) { picks = saved.picks; bonus = saved.bonus; locked = true; }
+      document.getElementById('iNum').textContent = practice ? (ad >= 1 ? '#' + dayNo + ' (archive)' : '· practice') : '#' + DAY;
+      const tier = m.tier === 'legend' ? 'Legend Saturday: a famous India over. Do you remember how it went?' : m.tier === 'deep' ? 'Deep Cut Sunday: one from further back, for the obsessives.' : '';
+      document.getElementById('iTier').textContent = practice ? 'Practice over. Your daily streak is untouched.' : tier;
+      renderBoard(); renderCalls();
+      if (saved) { if (saved.watched) { revealed = true; renderCalls(); reveal(); } else playOut(); }
+    }
+    function renderBoard() {
+      const s = m.start, n = m.need, c = m.crease;
+      document.getElementById('iBoard').innerHTML = `
+        <div class="small">${esc(m.event)} · ${esc(fmtName())} · ${esc(when())}<br>${esc(m.venue || '')}${m.city && !(m.venue || '').includes(m.city) ? ', ' + esc(m.city) : ''}</div>
+        <div class="ci-team">${esc(m.bat)} <span>batting ${m.inn === 2 ? 'second' : 'first'}, v ${esc(m.bowl)}</span></div>
+        <div class="ci-score">${s[0]}/${s[1]} <small>after ${ovs(s[2])} overs</small></div>
+        ${n ? `<div class="ci-need">Need ${n[0]} from ${n[1]} ball${n[1] === 1 ? '' : 's'}</div>` : ''}
+        <div class="ci-bat">${c.map((p, i) => `<div><b>${esc(p[0])}</b> ${p[1]} <small style="color:#A9B6CB">(${p[2]})</small>${i === 0 ? ' <small>on strike</small>' : ''}</div>`).join('')}</div>
+        <div class="cii-bowl">Bowling: <b>${esc(m.bowler[0])}</b> ${m.bowler[1] ? `<small style="color:#A9B6CB">${m.bowler[3]} for ${m.bowler[2]} from ${ovs(m.bowler[1])} over${m.bowler[1] === 6 ? "" : "s"} so far</small>` : '<small style="color:#A9B6CB">first over of the spell</small>'}</div>
+        <div class="cii-next">Coming up: ${esc(m.ovl)} of ${m.maxo}</div>`;
+    }
+    function renderCalls() {
+      const el = document.getElementById('iCalls'), N = m.calls.length;
+      el.innerHTML = `<p class="pg-step">${N === 6 ? 'Call all six balls' : `Call all ${N} legal balls`}</p>` +
+        m.calls.map((a, i) => `<div class="cii-row"><b>Ball ${i + 1}</b><div class="ci-opts">${LABEL.map((l, k) => `<button class="ci-opt ${picks[i] === k ? 'on' : ''} ${revealed ? (k === a ? 'right' : picks[i] === k ? 'wrong' : '') : ''}" data-b="${i}" data-k="${k}" ${locked ? 'disabled' : ''} aria-label="Ball ${i + 1}: ${SUB[k]}">${l}<small>${SUB[k]}</small></button>`).join('')}</div></div>`).join('') +
+        `<fieldset class="ci-q"><legend>${BONUS_Q}</legend><div class="ci-opts">${m.bonus.opts.map((o, k) => `<button class="ci-opt ${bonus === k ? 'on' : ''} ${revealed ? (k === m.bonus.a ? 'right' : bonus === k ? 'wrong' : '') : ''}" data-x="${k}" ${locked ? 'disabled' : ''}>${esc(o)}</button>`).join('')}</div></fieldset>
+        <p class="cii-note">Wides and no-balls don't need a call. They're shown as they happen.</p>` +
+        (locked ? '' : `<button class="btn gold wide" id="iLock" ${picks.filter(x => x !== undefined).length < N || bonus === undefined ? 'disabled' : ''}>Lock in my calls</button>`);
+    }
+    const say = b => { const xt = b.x === 'w' ? 'Wide' : b.x === 'n' ? 'No ball' : b.x === 'b' ? 'Byes' : b.x === 'lb' ? 'Leg byes' : '';
+      if (b.w) return (xt ? xt + '. ' : '') + '<b class="w">WICKET.</b> ' + esc(b.w);
+      if (b.x === 'w' || b.x === 'n') return `${xt}${b.t > 1 ? `, ${b.t} runs` : ''}${b.x === 'n' && b.r === 6 ? ' (hit for six)' : b.x === 'n' && b.r === 4 ? ' (hit for four)' : ''}. Bowled again`;
+      if (xt) return `${xt}, ${b.t}`;
+      return b.t === 4 ? '<b>FOUR</b>' : b.t === 6 ? '<b>SIX</b>' : b.t === 0 ? 'Dot ball' : b.t + ' run' + (b.t === 1 ? '' : 's'); };
+    let timer = null;
+    function playOut() {
+      const P = document.getElementById('iPlay'); P.hidden = false; let j = 0, li = 0; const feed = [];
+      function frame(done) {
+        const b = m.balls[j - 1], runs = j ? b.s : m.start[0], wk = j ? b.k : m.start[1], got = feed.filter(f => f[2] === true).length, tried = feed.filter(f => f[2] !== null).length;
+        P.innerHTML = `<p class="pg-step">${esc(m.bowler[0])} to bowl ${esc(m.ovl)}. Here it comes</p>
+          <div class="ci-live"><div class="ci-score">${runs}/${wk}</div><div>${esc(m.bat)} · <b>${got}</b> of ${tried} called right so far</div></div>
+          <ol class="ci-feed">${feed.slice().reverse().map(f => `<li class="${f[2] === null ? 'x' : ''}"><span>${f[0]}</span><div>${f[1]}${f[2] === null ? '' : f[2] ? ' <b class="ok">✅ you called it</b>' : ` <b class="no">❌ you said ${LABEL[f[3]]}</b>`}</div></li>`).join('')}</ol>
+          ${done ? '' : '<div class="pg-btns"><button class="btn ghost" id="iSkip">Skip to the end</button></div>'}`;
+        const sk = document.getElementById('iSkip'); if (sk) sk.onclick = () => { clearInterval(timer); while (j < m.balls.length) step(); finish(); };
+      }
+      function step() { const b = m.balls[j++]; let ok = null, p = null; if (b.c !== null && b.c !== undefined) { p = picks[li]; ok = p === b.c; li++; }
+        feed.push([b.l, esc(b.bw) + ' to ' + esc(b.bt) + ': ' + say(b), ok, p]); }
+      function finish() { frame(true); if (!practice) store.set(key, { picks, bonus, watched: true }); setTimeout(() => { revealed = true; renderCalls(); reveal(); document.getElementById('iResult').scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 600); }
+      frame(false);
+      timer = setInterval(() => { if (j >= m.balls.length) { clearInterval(timer); return finish(); } step(); frame(false); }, 900);
+    }
+    function score() { const marks = m.calls.map((a, i) => picks[i] === a); return { marks, n: marks.filter(Boolean).length, b: bonus === m.bonus.a }; }
+    function verdict(n, N) { const r = n / N; return r === 1 ? 'Called every ball. Remarkable.' : r >= .67 ? 'Sharp. You read that over well.' : r >= .34 ? 'Some right, some wrong. That\'s cricket.' : 'The over had other ideas.'; }
+    function gridText() { const s = score(); return s.marks.map(x => x ? '🟩' : '⬛').join('') + (s.b ? ' ➕✅' : ' ➕❌'); }
+    function shareText() { const s = score(), N = m.calls.length, y = m.date.slice(0, 4);
+      return `🏏 SportingBrain Call It: India ${practice ? '(practice)' : '#' + dayNo}\n${gridText()}  ${s.n}/${N}${s.b ? ' + bonus' : ''}\n${m.bat} v ${m.bowl}, ${y}\nआज का ओवर: मैंने ${N} में से ${s.n} गेंदें सही बताईं। क्या आप मुझे हरा सकते हैं?`; }
+    function reveal() {
+      const s = score(), N = m.calls.length, r = document.getElementById('iResult'); r.hidden = false; markPlayed('call-it-india');
+      const streak = store.get('cii_streak', 0);
+      r.innerHTML = `<p class="pg-step">Your result</p><div class="ci-verdict">${s.n}/${N}${s.b ? ' + bonus' : ''} <span>${verdict(s.n, N)}</span></div>
+        <div class="cii-grid" aria-label="Your calls, ball by ball">${gridText()}</div>
+        ${m.headline ? `<div class="cii-head"><b>What you just called</b>${esc(m.headline)}</div>` : ''}
+        <table class="ci-table"><thead><tr><th>Ball</th><th>You said</th><th>What happened</th><th></th></tr></thead><tbody>
+        ${m.balls.filter(b => b.c !== null && b.c !== undefined).map((b, i) => `<tr><td>${i + 1}</td><td>${LABEL[picks[i]]}</td><td>${b.w ? 'Wicket: ' + esc(b.w) : b.t === 0 ? 'Dot ball' : b.t + (b.x === 'b' ? ' bye' + (b.t > 1 ? 's' : '') : b.x === 'lb' ? ' leg bye' + (b.t > 1 ? 's' : '') : b.t === 1 ? ' run' : ' runs')}</td><td>${s.marks[i] ? '✅' : '❌'}</td></tr>`).join('')}
+        <tr><td>Bonus</td><td>${esc(m.bonus.opts[bonus])}</td><td>${m.bonus.tot} runs off the over</td><td>${s.b ? '✅' : '❌'}</td></tr></tbody></table>
+        <p>${esc(m.bat)} went from ${m.start[0]}/${m.start[1]} to ${m.end[0]}/${m.end[1]}. ${esc(m.result)}</p>
+        ${practice ? '' : `<p class="small">Call It: India streak: <b>${streak}</b> day${streak === 1 ? '' : 's'}. A new over at midnight UK time.</p>`}
+        <div class="pg-btns"><button class="btn gold" id="iShare">Share my result</button><button class="btn ghost" id="iText">Share as text</button><a class="btn ghost" href="?practice=1">Practice another over</a></div>`;
+      r.appendChild(endNav());
+      document.getElementById('iShare').onclick = shareImage;
+      document.getElementById('iText').onclick = () => share(shareText(), URLP);
+    }
+    function drawCard() {
+      const cv = document.getElementById('iCard'), g = cv.getContext('2d'), W = 1080, H = 1080, s = score(), N = m.calls.length, D = '"Big Shoulders Display", "Arial Narrow", sans-serif';
+      g.fillStyle = '#0F1E36'; g.fillRect(0, 0, W, H); g.fillStyle = '#F2A900'; g.fillRect(0, 0, W, 14);
+      g.fillStyle = '#F2A900'; g.font = `900 44px ${D}`; g.fillText('CALL IT: INDIA ' + (practice ? '· PRACTICE' : '#' + dayNo), 70, 110);
+      g.fillStyle = '#fff'; g.font = `900 92px ${D}`; g.fillText(`${s.n}/${N}${s.b ? ' + BONUS' : ''}`, 70, 230);
+      g.fillStyle = '#C9D2E0'; g.font = `800 40px ${D}`; g.fillText(`${m.bat} v ${m.bowl} · ${m.date.slice(0, 4)}`.toUpperCase().slice(0, 44), 70, 300);
+      g.font = `700 32px ${D}`; g.fillStyle = '#A9B6CB'; g.fillText(`${m.event}`.slice(0, 52), 70, 348); g.fillText(`${m.ovl.replace(/^the /, '')}`.toUpperCase(), 70, 392);
+      const legal = m.balls.filter(b => b.c !== null && b.c !== undefined), size = Math.min(130, (W - 140 - (N - 1) * 16) / N);
+      legal.forEach((b, i) => { const x = 70 + i * (size + 16), y = 470; g.fillStyle = s.marks[i] ? '#0B6E4F' : '#2A3A55'; g.fillRect(x, y, size, size);
+        g.fillStyle = b.c === 3 ? '#FF6B6B' : '#fff'; g.font = `900 ${size * .55}px ${D}`; g.textAlign = 'center'; g.fillText(glyph(b), x + size / 2, y + size * .68); g.textAlign = 'left'; });
+      g.fillStyle = '#C9D2E0'; g.font = `700 30px ${D}`; g.fillText('GREEN = CALLED IT   ·   WHAT WAS BOWLED IN EACH BOX', 70, 470 + size + 50);
+      g.fillStyle = '#fff'; g.font = `800 44px ${D}`; g.fillText('क्या आप मुझे हरा सकते हैं?', 70, 800);
+      g.fillStyle = '#C9D2E0'; g.font = `700 36px ${D}`; g.fillText('One real India over a day. Call every ball.', 70, 860);
+      g.fillStyle = '#F2A900'; g.fillRect(70, 960, 70, 46); g.fillStyle = '#0F1E36'; g.font = `900 32px ${D}`; g.fillText('SB', 84, 995);
+      g.fillStyle = '#fff'; g.font = `800 38px ${D}`; g.fillText('sportingbrain.com/call-it-india', 160, 996);
+      return cv;
+    }
+    async function shareImage() {
+      const cv = drawCard(), blob = await new Promise(r => cv.toBlob(r, 'image/png')), file = new File([blob], 'call-it-india.png', { type: 'image/png' });
+      const text = shareText() + '\n' + URLP;
+      if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], text, title: 'SportingBrain Call It: India' }); return; } catch (_) { return; } }
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'call-it-india.png'; a.click();
+      try { await navigator.clipboard.writeText(text); toast('Image saved and result copied. Paste them together anywhere.'); } catch (_) { share(shareText(), URLP); }
+    }
+    document.addEventListener('click', e => {
+      const b = e.target.closest('.ci-opt'); if (b && !locked && document.getElementById('iCalls').contains(b)) { if (b.dataset.x !== undefined) bonus = +b.dataset.x; else picks[+b.dataset.b] = +b.dataset.k; renderCalls(); }
+      if (e.target.id === 'iLock') { locked = true;
+        if (!practice) { const last = store.get('cii_last', 0); store.set('cii_streak', last === DAY ? store.get('cii_streak', 1) : last === DAY - 1 ? store.get('cii_streak', 0) + 1 : 1); store.set('cii_last', DAY); store.set(key, { picks, bonus, watched: false }); }
+        window.sbTrack && window.sbTrack('call-it-india-locked');
+        renderCalls(); playOut(); document.getElementById('iPlay').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+    load().catch(() => { document.getElementById('iBoard').innerHTML = '<p>Today\'s over didn\'t load. Check your connection and refresh.</p>'; });
+  </script>
+</Base>

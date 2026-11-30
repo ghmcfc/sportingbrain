@@ -59,7 +59,7 @@ const btbCard=(day,l,marks,brain)=>{ const sc=marks.filter(Boolean).length, st=s
 // "Keep playing" block for result screens: today's other daily games, unplayed first, with today's progress.
 function keepPlaying(except){
   const p=ukParts(), ud=Math.floor(Date.UTC(p.y,p.m-1,p.d)/86400000), dk=ukKey();
-  const done={connections:store.get('cx_'+ud,null)?.done,'who-am-i':store.get('wa_'+ud,null)?.done,'ground-guesser':!!store.get('gg3_'+ud,null),'call-it':!!store.get('ci_'+DAY,null),'call-it-football':!!store.get('fc_'+ud,null),daily:!!store.get('daily_'+dk,null)};
+  const done={connections:store.get('cx_'+ud,null)?.done,'who-am-i':store.get('wa_'+ud,null)?.done,'ground-guesser':!!store.get('gg3_'+ud,null),'call-it':!!store.get('ci_'+DAY,null),'call-it-india':!!store.get('cii_'+(DAY-7),null),'call-it-football':!!store.get('fc_'+ud,null),daily:!!store.get('daily_'+dk,null)};
   const ids=Object.keys(done), n=ids.filter(k=>done[k]).length;
   const list=ids.filter(k=>k!==except).map(k=>PLAY.find(g=>g[0]===k)).filter(Boolean).sort((a,b)=>(done[a[0]]?1:0)-(done[b[0]]?1:0)).slice(0,4);
   return `<section class="kp" aria-label="Keep playing"><div class="kp-head"><h3>Keep playing</h3><span>${n} of ${ids.length} daily games done today</span></div>
@@ -256,11 +256,11 @@ if(P==='home'){
   const more=FLASHBACKS.filter(f=>f.id!==fb.id).sort((a,b)=>((FLASHBACKS.indexOf(a)+DAY)%FLASHBACKS.length)-((FLASHBACKS.indexOf(b)+DAY)%FLASHBACKS.length)).slice(0,3);
   const yrOf=f=>(f.date||f.when).match(/\d{4}/)[0];
 
-  const POOL=['sports-grid','connections','who-am-i','ground-guesser','call-it','call-it-football','daily','name-them-all','weekly-expert','pub-quiz','is-it-a-foul','stat-attack','pick-your-xi','stats-detective','higher-or-lower','speed-round','true-or-false'];
+  const POOL=['sports-grid','connections','who-am-i','ground-guesser','call-it','call-it-india','call-it-football','daily','name-them-all','weekly-expert','pub-quiz','is-it-a-foul','stat-attack','pick-your-xi','stats-detective','higher-or-lower','speed-round','true-or-false'];
   const FIX=['connections','who-am-i','ground-guesser'];
   const rot=[]; // home mirrors SportingBrain Ireland: three daily games, everything else under All games
   const dk=ukKey(), ud=Math.floor(Date.UTC(p.y,p.m-1,p.d)/86400000);
-  const doneToday={connections:store.get('cx_'+ud,null)?.done,'who-am-i':store.get('wa_'+ud,null)?.done,'ground-guesser':!!store.get('gg3_'+ud,null),'call-it':!!store.get('ci_'+DAY,null),'call-it-football':!!store.get('fc_'+ud,null),daily:!!store.get('daily_'+dk,null)};
+  const doneToday={connections:store.get('cx_'+ud,null)?.done,'who-am-i':store.get('wa_'+ud,null)?.done,'ground-guesser':!!store.get('gg3_'+ud,null),'call-it':!!store.get('ci_'+DAY,null),'call-it-india':!!store.get('cii_'+(DAY-7),null),'call-it-football':!!store.get('fc_'+ud,null),daily:!!store.get('daily_'+dk,null)};
   const tile=sl=>{const g=PLAY.find(x=>x[0]===sl); if(!g) return ''; const d=doneToday[sl], daily=sl in doneToday;
     return `<a class="gt" href="${BASE}${sl}.html" style="--c:${g[4]}"><span class="gt-ic">${icon(sl,40)}</span><span class="gt-tx"><b>${esc(g[1])}</b><small>${esc(g[2])}</small>${daily?`<em class="${d?'done':'new'}">${d?'Played today':'New today'}</em>`:''}</span></a>`;};
   const W3=WEEK.stories.slice(0,4), lead=W3[0];

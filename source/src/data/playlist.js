@@ -1,6 +1,7 @@
 // Every game on the site, for the Play hub and the home page.
 // [slug, name, one line, group, colour]
 export const PLAY = [
+  ['call-it-india', 'Call It: India', 'One real India over a day, men\'s and women\'s. Call every ball before it\'s bowled.', 'daily', '#FF9933'],
   ['call-it', 'Call It: Cricket', 'A real over from a real final. Call the runs and wickets before the ball is bowled.', 'daily', '#F2A900'],
   ['laughs', 'Laugh of the Day', 'One hand-picked funny moment from sport, every day.', 'watch', '#F2A900'],
   ['call-it-football', 'Call It: Football', 'A moment from a great final. Who scores next, and how many more?', 'daily', '#C8102E'],

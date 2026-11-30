@@ -2,6 +2,7 @@
 // icon(slug) returns an <svg>; it inherits colour from the tile it sits on.
 const P = {
   'call-it': '<path d="M14 40V14M24 40V14M34 40V14M12 13h24"/><path d="M30 24l8 5-8 5z" fill="currentColor"/>',
+  'call-it-india': '<path d="M10 38L34 10"/><path d="M30 8l8 8-4 4-8-8z"/><circle cx="36" cy="36" r="5" fill="currentColor"/>',
   'call-it-football': '<circle cx="21" cy="25" r="13"/><path d="M21 17l6 4-2 7h-8l-2-7z"/><path d="M36 8v8h8"/><path d="M44 16a10 10 0 0 0-8-8"/>',
   'connections': '<rect x="6" y="6" width="16" height="16" rx="2"/><rect x="26" y="6" width="16" height="16" rx="2"/><rect x="6" y="26" width="16" height="16" rx="2"/><rect x="26" y="26" width="16" height="16" rx="2" fill="currentColor"/>',
   'who-am-i': '<circle cx="24" cy="16" r="8"/><path d="M8 42c2-9 8-14 16-14s14 5 16 14"/><path d="M21 13a3 3 0 1 1 4 3c-1 .6-1 1.4-1 2.5"/>',
