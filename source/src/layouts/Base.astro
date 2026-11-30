@@ -43,6 +43,7 @@ const crumbs = (() => { const parts = pathKey.replace(/\.html$/, '').split('/').
 const ogImage = image || new URL(base + 'og.png', Astro.site).href;
 const nav = [
   ['Brain', base, 'today'],
+  ['Games', `${base}play.html`, 'games'],
   ['Riddlink', `${base}riddlink.html`, 'riddlink'],
   ['Ireland', `${base}ireland.html`, 'ireland'],
   ['Shop', `${base}gift-guide.html`, 'shop'],
@@ -50,7 +51,7 @@ const nav = [
 ];
 const path = Astro.url.pathname.replace(base, '/').replace(/\.html$/, '');
 const section = /^\/kids/.test(path) ? 'kids' : /^\/ireland/.test(path) ? 'ireland' : /^\/gift-guide/.test(path) ? 'shop'
-  : (path === '/' || path === '/index' || /^\/(daily|who-am-i|ground-guesser|pick-a-sport)/.test(path)) ? 'today' : /^\/(about|credits|settings|offline)/.test(path) ? '' : 'more';
+  : (path === '/' || path === '/index' || /^\/(daily|who-am-i|ground-guesser|pick-a-sport)/.test(path)) ? 'today' : /^\/play$/.test(path) ? 'games' : /^\/(about|credits|settings|offline)/.test(path) ? '' : 'more';
 const isKids = /^\/kids/.test(path);
 const ukCur = (path === '/' || path === '/index') ? 'hub' : path === '/daily' ? 'brain' : path === '/who-am-i' ? 'whoami' : path === '/ground-guesser' ? 'grounds' : path === '/pick-a-sport' ? 'sports' : '';
 const giftPicks = (!noads && !isKids) ? picksFor(path) : null;

@@ -83,6 +83,17 @@ details ul{padding-left:18px;margin:6px 0}
 .toast{position:absolute;left:50%;bottom:120px;transform:translateX(-50%);background:#0e2a1e;color:#fff;font:15px 'Uncial Antiqua',Georgia,serif;padding:12px 18px;border-radius:12px;z-index:9;pointer-events:none}
 @media(max-width:420px){.mark b{display:none}.icon{padding:0 6px}.mark{font-size:21px}.mark a{font-size:12px!important}}
 @media (prefers-reduced-motion:reduce){.ctl button:active,.big:active{transform:none}}
+.more-ie{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.more-ie .lbl{margin:0}
+.more-ie .mlinks{display:flex;flex-wrap:wrap;gap:8px}
+.more-ie .mlinks a{flex:1 1 30%;min-width:100px;text-align:center;padding:10px 8px;border-radius:14px;border:2px solid #08261a;background:#fffdf6;color:#0e2a1e;font:600 15px/1.2 system-ui,sans-serif;text-decoration:none}
+.nlc{background:#0b3d2a;color:#fff;border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.nlc b{font-size:17px}.nlc p{margin:0;font-size:14px;color:#cfe5d8}
+.nlc .f{display:flex;gap:8px}.nlc input[type=email]{flex:1;min-width:0;padding:10px;border-radius:10px;border:0;font-size:16px}
+.nlc button{padding:10px 14px;border-radius:10px;border:0;background:#f2c200;color:#0b2a1c;font-weight:800;font-size:15px;cursor:pointer}
+.nlc small{font-size:12px;color:#9cc5ad}.nlc small a{color:#9cc5ad}.nlc .msg{font-size:14px;min-height:0}
+.nlc.in{display:none}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style><link rel="canonical" href="https://sportingbrain.com/ireland/clash-hurling.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SportingBrain Ireland">
@@ -151,6 +162,11 @@ details ul{padding-left:18px;margin:6px 0}
       <p class="sub" id="ovS"></p>
       <button class="big" id="shareRes">Share your result<small><i lang="ga">Roinn do thoradh</i>Challenge your mates to beat it</small></button>
       <div class="row"><button class="big pri" id="again">Play again</button><button class="big" id="toMenu">Menu<small lang="ga">Roghchlár</small></button></div>
+      <div class="more-ie"><p class="lbl">More from SportingBrain Ireland · <span lang="ga">Tuilleadh</span></p>
+        <div class="mlinks"><a href="/ireland/brain.html" data-ev="ie-more-brain">The Irish Brain</a><a href="/ireland/county.html" data-ev="ie-more-county">Name the County</a><a href="/ireland/legends.html" data-ev="ie-more-legends">Irish Legends</a></div></div>
+      <form class="nlc" id="nlc" novalidate><b>Get the Weekly Brain, free</b><p>Every Friday: the week's five hardest sports questions, plus an Irish section.</p>
+        <div class="f"><label class="vh" for="nlcE">Email address</label><input id="nlcE" type="email" name="EMAIL" autocomplete="email" placeholder="Your email address" required><input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" class="vh" aria-hidden="true"><button type="submit">Send it to me</button></div>
+        <p class="msg" role="status"></p><small>We'll email a link to confirm. Unsubscribe in one click. 13 or over only. <a href="/about.html">Privacy</a></small></form>
     </div>
     <div class="ov pcard" id="pcard" hidden><p class="gal" lang="ga">Poc saor!</p><h2>Free from the 45</h2><p class="pcr" id="pcR"></p><p class="sub" id="pcW"></p>
       <ol class="steps"><li>Struck from <b>the 45</b>, a long way out. Your hurler flicks the sliotar up with the hurley.</li><li>Watch the ring close on the ball and tap <b>Strike!</b> at the top.</li><li>From the 45 most frees go over for a point. Hit the peak and wrong-foot the keeper and it can be a cúl. Mistime it and it goes wide.</li></ol>
@@ -795,4 +811,13 @@ function frame(now){
 window.__t={get mode(){return mode},BN,M,flick,bonusStrike,startBonus,foulPenalty,act,pressure,laneOpen,needle,zones,penAim,penStrike,startPen,nextBall,atkButtons,counterStrike,won:(k,p)=>won(k,p)};resize();showMenu();requestAnimationFrame(frame);
 }
 </script>
+<script>(function(){var U="https://fd11700d.sibforms.com/serve/MUIFAJgc5cpazbaWaJl9ZiHpHSD-40XnqFF738oUI36WSx8rYGXYaeD9z6J4v_hluWowR4_0EjsO3rVU3FJuniGjsoSow49NsUtDmeLWB6imCGPl6PCBIjMG77DvLdc_taLVpH1CkquGbgmqOnbyojSMcv7szn-aQK3GYDiDFLkkvPr5cblu-FuTcBGcPr9wQRxj1Q8E0Y_imJZ4eg==";
+var f=document.getElementById('nlc');if(!f)return;var gc=function(n){try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:'event/'+n,title:n,event:true})}catch(e){}};
+try{if(localStorage.getItem('sb_nl')==='1')f.classList.add('in')}catch(e){}
+document.querySelectorAll('.more-ie a[data-ev]').forEach(function(a){a.addEventListener('click',function(){gc(a.dataset.ev)})});
+f.addEventListener('submit',function(e){e.preventDefault();var m=f.querySelector('.msg'),i=f.querySelector('input[type=email]'),b=f.querySelector('button'),v=(i.value||'').trim();
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){m.textContent='Please enter a full email address, like name@example.com.';i.focus();return;}
+var hp=f.querySelector('[name=email_address_check]');if(hp&&hp.value)return;b.disabled=true;b.textContent='Joining';
+var d=new URLSearchParams();d.append('EMAIL',v);d.append('email_address_check','');d.append('locale','en');
+fetch(U+'&isAjax=1',{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:d.toString()}).then(function(){m.textContent='Nearly there. Check your inbox and click the link to confirm. It may land in junk.';b.textContent='Done';try{localStorage.setItem('sb_nl','1')}catch(e){}gc('ie-clash-newsletter');}).catch(function(){b.disabled=false;b.textContent='Send it to me';m.innerHTML='That didn\'t go through. <a href="'+U+'" target="_blank" rel="noopener" style="color:#f2c200">Sign up here instead</a>.';});});})();</script>
 </body></html>
