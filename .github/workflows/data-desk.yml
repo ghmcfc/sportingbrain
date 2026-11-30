@@ -31,3 +31,5 @@ jobs:
           git config user.name "Continuity Projects"; git config user.email "gavin@continuityprojects.com"
           git add -A
           git diff --cached --quiet || (git commit -m "Data desk: nightly update" && git pull --rebase && git push)
+      - name: Tell Bing about changed pages
+        run: python3 source/scripts/indexnow.py HEAD~1..HEAD || true
