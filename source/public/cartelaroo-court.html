@@ -703,7 +703,7 @@ function vlabel(){$('vbtn').textContent=synth?(voiceOn?'Voices on':'Voices off')
 vlabel();
 $('vbtn').onclick=()=>{if(!synth)return;voiceOn=!voiceOn;try{localStorage.setItem('kc_voice',voiceOn?'1':'0');}catch(e){}if(!voiceOn)synth.cancel();vlabel();};
 const VOX=[{p:1.04,r:1.02},{p:0.96,r:0.98},{p:1,r:1.03},{p:0.96,r:0.97},{p:0.97,r:0.94},{p:1,r:1}];
-const spk=t=>t.replace(/£([\d.]+)bn/g,'$1 billion pounds').replace(/£([\d.]+)m/g,'$1 million pounds').replace(/"/g,'');
+const spk=t=>t.replace(/£([\d.]+)(bn|m) (debt|fine|legal bill)/g,(m,n,u,w)=>n+(u==='bn'?' billion':' million')+' pound '+w).replace(/£([\d.]+)bn/g,'$1 billion pounds').replace(/£([\d.]+)m/g,'$1 million pounds').replace(/"/g,'');
 let VLIST=[];
 function loadVoices(){const all=synth?synth.getVoices():[];const score=v=>(/natural|neural|enhanced|premium|online|siri/i.test(v.name)?6:0)+(/google/i.test(v.name)?2:0)+(v.localService===false?1:0)+(/en-GB/i.test(v.lang)?3:/^en/i.test(v.lang)?1:-9);
   VLIST=all.filter(v=>/^en/i.test(v.lang)).sort((x,y)=>score(y)-score(x));}
@@ -796,7 +796,7 @@ function verdict(last,o){
     wrap.appendChild(el('p','vt',t));vlog[vlog.length-1][4]=t.split('. ')[0].replace(/\.$/,'')+'.';
     const exc=pick(excuses),exn=o[0].replace(/^Exhibit \d+: /,'');
     const duo=el('div','duo');duo.appendChild(el('div','rival','Rival reaction: '+exc));wrap.appendChild(duo);
-    say(`Guilty. ${t}`);
+    say(`Charges ${ends[h]-n+1} to ${ends[h]}: guilty.`);
     duo.appendChild(postEl(pick(media),false));duo.appendChild(postEl(pick(posts),false));
     next.textContent=h===2?'Next charge (VAR Lottery bonus first) ›':'Next charge ›';
   }
@@ -934,13 +934,13 @@ function finish(){
   $('eText').textContent='Guilty of 114 charges, not guilty of 1. Your client is "surprised and disappointed" and will be "relentless". The kangaroos are already booking the next hearing.';
   $('eScore').textContent=`Facts presented: ${facts}. Facts accepted: 0. What City built: an academy on old industrial land, 100 points, a treble, four titles in a row, homegrown England players and a rebuilt east Manchester. What the court relied on: a hat, fourteen interventions in capitals and a man outside a door.`;
   const sl=$('sumList');sl.innerHTML='';
-  vlog.forEach(v=>{const li=el('li');li.append(el('b',null,`Charges ${v[0]} to ${v[1]}: `),`${v[3]}. City put forward ${lcx(v[2])}. `,el('i',null,v[4]+' '),el('b',null,'GUILTY.'));sl.appendChild(li);});
-  const li=el('li');li.append(el('b',null,'Charge 115: '),'Being a bit boring in 2010. Even the kangaroos had limits. ',el('b',null,'NOT GUILTY.'));li.lastChild.style.color='#1f9d55';sl.appendChild(li);
+  vlog.forEach(v=>{const li=el('li');li.append(el('b',null,`Charges ${v[0]} to ${v[1]}: `),`${v[3]}. `,el('b',null,'GUILTY.'));sl.appendChild(li);});
+  const li=el('li');li.append(el('b',null,'Charge 115: '),'Being a bit boring in 2010. ',el('b',null,'NOT GUILTY.'));li.lastChild.style.color='#1f9d55';sl.appendChild(li);
   $('end').classList.add('on');$('appeal').focus({preventScroll:true});
   setTimeout(()=>$('sumbox').scrollIntoView({behavior:'smooth',block:'start'}),250);
   if(voiceOn&&synth){synth.cancel();
     say(`Here's how trial ${trialN} went.`);
-    vlog.forEach(v=>say(`Charges ${v[0]} to ${v[1]}: ${v[3]}. ${v[4]} Guilty.`));
+    vlog.forEach(v=>say(`Charges ${v[0]} to ${v[1]}: ${v[3]}. Guilty.`));
     say(`Charge one hundred and fifteen: not guilty. ${facts} pieces of irrefutable evidence, none accepted. Final verdict: guilty of one hundred and fourteen. This sham is concluded.`);
     say('What City built: an academy on old industrial land, 100 points, a treble, four titles in a row, homegrown England players and a rebuilt east Manchester. What the court relied on: a hat, fourteen interventions in capitals, and a man outside a door.');}
 }
