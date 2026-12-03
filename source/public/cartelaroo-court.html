@@ -36,6 +36,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 Nunito,system-
 padding:max(8px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) 46px max(10px,env(safe-area-inset-left))}
 .big,h1,h2{font-family:"Bowlby One",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0}
 .top{grid-area:top;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+@media(max-width:700px){.sbhome{height:30px!important;padding:0 8px!important;font-size:12px!important}}
 .sbhome{flex:none;display:grid;place-items:center;padding:0 12px;height:34px;border-radius:9px;background:var(--navy);color:var(--gold);font-family:"Bowlby One",sans-serif;text-decoration:none;font-size:14px}
 .share a{text-decoration:none}
 .amz{list-style:none;padding:0;margin:8px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.amz a{display:block;background:var(--soft);border-radius:10px;padding:8px 10px;color:inherit;text-decoration:none;font-size:13px;font-weight:700;min-height:44px}.amz b{display:block;font-size:14px}
@@ -46,7 +47,7 @@ padding:max(8px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) 4
 .act{font:inherit;font-weight:800;font-size:13px;min-height:34px;padding:4px 12px;border-radius:9px;border:0;background:var(--navy);color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
 .act:hover{background:#2b4180}.act:focus-visible{outline:3px solid var(--gold);outline-offset:2px}.act[aria-pressed=false]{opacity:.65}
 .board{grid-area:board;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
-.stat.bill b{color:#ff8a8a}.stat.bump b{animation:bump .5s}@keyframes bump{50%{transform:scale(1.15)}}
+.stat.bill b{color:#ff8a8a}.stat .sm{display:none}.stat.bump b{animation:bump .5s}@keyframes bump{50%{transform:scale(1.15)}}
 .stat{background:var(--navy);color:#cfe6fa;border-radius:10px;padding:5px 10px;font-size:11px;font-weight:800;line-height:1.25}
 .stat b{display:block;font-family:"Bowlby One",sans-serif;font-weight:400;font-size:18px;color:var(--gold);white-space:nowrap}
 .side{grid-area:side;display:none}
@@ -103,6 +104,7 @@ background:linear-gradient(#fff,#eaf3fb);border:3px solid var(--navy);border-rad
 .btn.alt{background:#fff;color:var(--navy);box-shadow:0 4px 0 #9aa9c7}
 .overlay{position:fixed;inset:0;background:rgba(8,14,34,.86);display:none;place-items:center;padding:14px;z-index:5}
 .overlay.on{display:grid}
+#cardSheet,#shareSheet,#instSheet{z-index:8}
 .modal{background:var(--card);color:var(--ink);border-radius:20px;padding:20px;max-width:540px;width:100%;box-shadow:0 8px 0 var(--navy);max-height:90dvh;overflow:auto}
 .modal h2{font-size:clamp(24px,5vw,34px);color:var(--red);margin-bottom:8px}
 .modal p{margin:6px 0}
@@ -141,11 +143,14 @@ background:conic-gradient(var(--gold) 0 30deg,var(--red) 30deg 60deg,#fff 60deg 
 .fine{font-size:12px;opacity:.75}
 @media(max-width:700px){
  body{font-size:14px}.app{gap:6px}
- .board{grid-template-columns:repeat(3,minmax(0,1fr))}.stat{padding:4px 8px;font-size:10px}.stat b{font-size:15px}.act{font-size:12px;padding:4px 10px;min-height:32px}
+ .board{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.stat{padding:3px 6px;font-size:9.5px;border-radius:8px}.stat b{font-size:14px}.stat .lg{display:none}.stat .sm{display:inline}.stat.panic{display:none}
+ h1{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1 1 0;min-width:0}
+ .top{gap:6px}.acts{width:100%;flex-wrap:nowrap;overflow-x:auto}.act{font-size:12px;padding:3px 10px;min-height:30px;white-space:nowrap}
+ .slist li{padding:5px 8px;font-size:13px}.modal{padding:14px}.modal h2{font-size:22px}.act{font-size:12px;padding:4px 10px;min-height:32px}
  .hand{grid-template-columns:1fr;gap:8px;margin-top:8px}
  .obj{padding:8px 10px;font-size:14px}.obj em{font-size:12px;margin-top:2px}
 }
-@media(max-height:560px){.obj em{display:none}}
+@media(max-height:560px),(max-width:700px) and (max-height:780px){.obj em{display:none}.obj{padding:8px 10px}.obj::before{top:-8px;font-size:9px}}
 @media(min-width:1000px){
  .app{max-width:1400px;grid-template-columns:minmax(0,1.5fr) minmax(400px,1fr);grid-template-areas:'top top' 'stage panel' 'board panel' 'side panel';grid-template-rows:auto auto auto minmax(0,1fr);column-gap:14px}
  .stage{height:auto;aspect-ratio:900/400}
@@ -168,9 +173,9 @@ background:conic-gradient(var(--gold) 0 30deg,var(--red) 30deg 60deg,#fff 60deg 
 <div class="board">
   <div class="stat">Charges<b id="sCharge">0/115</b></div>
   <div class="stat">Guilty<b id="sGuilty">0</b></div>
-  <div class="stat">Evidence accepted<b id="sBrill">0 of 0</b></div>
-  <div class="stat bill">League legal bill<b id="sBill">£0.0m</b></div>
-  <div class="stat">Cartel panic<span class="meter"><i id="cartel"></i></span></div>
+  <div class="stat"><span class="lg">Evidence accepted</span><span class="sm">Evidence</span><b id="sBrill">0 of 0</b></div>
+  <div class="stat bill"><span class="lg">League legal bill</span><span class="sm">Legal bill</span><b id="sBill">£0.0m</b></div>
+  <div class="stat panic">Cartel panic<span class="meter"><i id="cartel"></i></span></div>
 </div>
 
 <div class="stage" id="stage">
@@ -805,51 +810,46 @@ const apCards=[
  ["Etihad sponsors far more than City","Real airline, real planes, real marketing budget, paying for plenty of sponsorships. City's deal is one line in it."],
  ["The money trail, start to finish","Etihad contract, Etihad invoice, Etihad payment, Etihad accounts. Every step on paper. Irrefutable."]
 ];
-const sancPool=[
- ['Every title since 2012 handed to whoever finished second.','You may keep the FA Cups, in a cupboard, facing the wall.'],
- ['Relegated to the Conference, then Sunday league, then the moon.','The moon reduced to low Earth orbit.'],
- ["Home games played under a rival's leaking roof.",'Wellies now provided free of charge.'],
- ['Banned from passing the ball more than nine times in a row.','Raised to ten, on Tuesdays only.'],
- ["Club badge redesigned by a red club's marketing team.",'Sky blue permitted, as one small dot.'],
- ['Apologise to the cartel in Comic Sans, by post, to a yacht.','Font changed to Arial. Still the yacht.'],
- ["Every new player must be bought from a 'heritage' club at ten times the price.",'Eight times the price.'],
- ['The Etihad renamed "The Stadium of 115".','Renamed "The Stadium of 114".'],
- ['All matches kick off at 7:45am on a Tuesday, away, in the rain.','Kick-off moved to 7:46am.'],
- ['Squad limited to eleven players, all of them goalkeepers.','One may be a left-back.'],
- ['Every goal must be reviewed by VAR for "vibes".','VAR may now take a lunch break mid-review.'],
- ['The trophy cabinet to be bricked up and turned into a rival club museum.','A small window left so you can see your trophies through it.'],
- ['Fans must sing in the key of the cartel.','Humming permitted.'],
- ['City must write "I will not be good at football" 115 times on the Etihad big screen.','114 times.']
-];
 const money=n=>n>=1000?'£'+(n/1000).toFixed(2)+'bn':'£'+n+'m';
-let lastSanc=[];
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+// every sanction: [id, ()=>[sanction, relief]]; relief picked from several variants
+const SANC=[
+ ['pts1',()=>{const p=pick([66,87,99,115,150,177,200,230,300]),y=R(2,6);return [`Points deduction: minus ${p} points, every season for ${y} seasons.`,pick([`Reduced to minus ${p-0.5}. Still ${y} seasons.`,`Now minus ${p-1}, but the seasons are longer.`,`Minus ${p-0.25}. The court calls it 'a gesture'.`])];}],
+ ['pts2',()=>{const p=pick([45,99,115,150,200]);return [`Minus ${p} points, applied backwards to every season since 2009.`,pick([`Only seasons ending in a number. Minus ${p-0.5}.`,`Backdated only to 2010. Minus ${p}.`,`Points now deducted in pencil.`])];}],
+ ['pts3',()=>{const p=R(20,60);return [`City start every season on minus ${p} points until "the cartel feels better".`,pick([`Minus ${p-1}. The cartel still does not feel better.`,`The cartel's feelings to be reviewed every 10 years.`,`Starting total unchanged. Cartel given a hug.`])];}],
+ ['fine1',()=>{const f=R(3,20)*50;return [`Fine: ${money(f)}, payable to "the game" (the cartel's group chat).`,pick([`Reduced to ${money(f-1)}. Payable by Friday, in coins.`,`${money(f)} still due, but may be paid in Panini stickers.`,`Reduced by £12. Card payments not accepted.`])];}],
+ ['fine2',()=>{const f=R(4,18)*50;return [`Fined ${money(f)}, split between every club that finished second.`,pick([`Reduced to ${money(f-1)}. Second place still delighted.`,`Third place may now claim a share. They are delighted too.`,`Amount unchanged. Envelope upgraded.`])];}],
+ ['fine3',()=>{const f=R(5,20)*50;return [`A ${money(f)} fine, plus interest at the cartel's "heritage rate".`,pick([`Interest waived. ${money(f-1)} still due.`,`Heritage rate cut from 400% to 399%.`,`Interest now payable in installments of humility.`])];}],
+ ['ban',()=>{const n=R(3,12);return [`Transfer ban: ${n} windows. Loans banned. Window shopping banned.`,pick([`Window shopping allowed. Still ${n} windows.`,`Reduced to ${n-1} windows and a skylight.`,`City may now sign one player, aged 41, from a heritage club.`])];}],
+ ['titles',()=>{const t=shuffle(['2012','2014','2018','2019','2021','2022','2023','2024']).slice(0,R(2,5)).sort().join(', ');return [`Stripped of the ${t} titles, all handed to whoever finished second.`,pick(['City may keep the medals, in a drawer, facing the wall.','The trophies may be visited on Sundays, supervised.','City keep the open-top bus. It has no top and no wheels.'])];}],
+ ['bill',()=>[`Pay the League's ${money(Math.max(1,Math.round(bill)))} legal bill, plus the cartel's lawyers.`,pick(["The cartel lawyers' biscuits removed from the bill.","Lawyers' taxi home now optional.","Bill unchanged, but sent second class."])]],
+ ['cap',()=>{const c=R(5,25)*1000;return [`Stadium capacity cut to ${c.toLocaleString('en-GB')}, all in the away end.`,pick([`Raised to ${(c+1).toLocaleString('en-GB')}. The extra seat faces a pillar.`,`Home fans allowed in, standing on one leg.`,`Capacity unchanged, but the away end gets cushions.`])];}],
+ ['wage',()=>{const w=R(20,60);return [`Wage cap: ${w}% of what the cartel pays its fourth-choice keeper.`,pick([`Raised to ${w+1}%. Bonuses in Panini stickers.`,`Now includes free parking at the training ground.`,`Unchanged, but payday moved to a Tuesday.`])];}],
+ ['acad',()=>{const y=R(3,10);return [`Academy closed for ${y} years. Local lads must join a heritage club.`,pick([`Reopened for under-7s only.`,`Closed for ${y-1} years. The goalposts may stay.`,`Kids may train, but only on the car park.`])];}],
+ ['goals',()=>{const g=R(5,20);return [`Every match starts with City ${g} goals down.`,pick([`Reduced to ${g-1} goals down.`,`Now ${g} goals down, but City may kick off.`,`Reduced to ${g-0.5} goals down. VAR still checking the half.`])];}],
+ ['away',()=>{const m=R(8,19);return [`${m} home games a season played at a rival ground, which leaks.`,pick([`Reduced to ${m-1}. Buckets provided.`,`Umbrellas now permitted in the away end.`,`Same number, but the roof gets a tarpaulin.`])];}],
+ ['europe',()=>{const e=R(2,6);return [`Banned from Europe for ${e} seasons, and from Benidorm.`,pick(['Benidorm reinstated.','Europe still banned, but City may look at it on a map.','Ban cut to the Isle of Man ferry only.'])];}],
+ ['badge',()=>["Club badge redesigned by a red club's marketing team.",pick(['Sky blue permitted, as one small dot.','City may choose the font. Comic Sans only.','The ship on the badge may stay, but must sink.'])]],
+ ['sorry',()=>['Apologise to the cartel in Comic Sans, by post, to a yacht.',pick(['Font changed to Arial. Still the yacht.','A smaller yacht.','Apology may now be sent by email, in capitals.'])]],
+ ['kick',()=>['Every match kicks off at 7:45am on a Tuesday, away, in the rain.',pick(['Kick-off moved to 7:46am.','The rain is now optional.','Tuesdays only in months with an R in them.'])]],
+ ['squad',()=>['Squad limited to eleven players, all of them goalkeepers.',pick(['One may be a left-back.','Two outfield players, both called Kevin.','Goalkeepers may wear outfield shirts.'])]],
+ ['vibes',()=>['Every City goal reviewed by VAR for "vibes".',pick(['VAR may now take a lunch break mid-review.','Vibes reviewed only in the second half.','Review capped at nine minutes. Plus lunch.'])]],
+ ['brick',()=>['Trophy cabinet bricked up and turned into a rival club museum.',pick(['A small window left so you can see your trophies.','The museum may charge a £1 entry fee, to City.','Bricks to be sky blue.'])]],
+ ['lines',()=>['City must write "I will not be good at football" 115 times on the big screen.',pick(['114 times.','Joined-up handwriting no longer required.','May be written in sky blue.'])]],
+ ['pass',()=>['Banned from passing the ball more than nine times in a row.',pick(['Raised to ten, on Tuesdays only.','Back passes now count as half.','Ten passes allowed, if one goes out for a throw.'])]],
+ ['sing',()=>['Fans must sing in the key of the cartel.',pick(['Humming permitted.','"Blue Moon" allowed, at half volume.','Clapping on the off-beat now legal.'])]],
+ ['rename',()=>['The Etihad renamed "The Stadium of 115".',pick(['Renamed "The Stadium of 114".','Renamed "The Etihad (Allegedly)".','Name unchanged. A small asterisk added.'])]],
+ ['tram',()=>['The Etihad Campus tram stop handed to a rival club.',pick(['City fans may still use it, but must stand.','Trams now run past without stopping, slowly, for effect.','The stop is renamed "Heritage Halt".'])]]
+];
+function deckTake(key,ids,n){let d=[];try{d=JSON.parse(localStorage.getItem(key)||'[]').filter(x=>ids.includes(x));}catch(e){}
+  const out=[];while(out.length<n){if(!d.length)d=shuffle(ids.filter(x=>!out.includes(x)));const x=d.shift();if(!out.includes(x))out.push(x);}
+  try{localStorage.setItem(key,JSON.stringify(d));}catch(e){}return out;}
 function makeSanctions(){
-  const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
-  const pts=pick([45,66,87,99,115,150,177,200,230,300]),yrs=R(2,6),fine=R(3,20)*50;
-  const pointsT=pick([
-    [`Points deduction: minus ${pts} points, every season for ${yrs} seasons.`,`Reduced to minus ${pts-0.5} points. Still ${yrs} seasons. Generous.`],
-    [`Minus ${pts} points, applied backwards to every season since 2009.`,`Now only applied to seasons ending in a number. Minus ${pts-0.5}.`],
-    [`City start every season on minus ${pts} points until "the cartel feels better".`,`Reduced to minus ${pts-1} points. The cartel still does not feel better.`]]);
-  const fineT=pick([
-    [`Fine: ${money(fine)}, payable to "the game" (the cartel's group chat).`,`Reduced to ${money(fine-1)}. Payable by Friday, in coins.`],
-    [`Fined ${money(fine)}, to be split between the clubs that finished second.`,`Reduced to ${money(fine-1)}. Second place still delighted.`],
-    [`A ${money(fine)} fine, plus interest at the cartel's own "heritage rate".`,`Interest waived. ${money(fine-1)} still due.`]]);
-  const extra=[
-    ()=>{const n=R(3,12);return [`Transfer ban: ${n} windows. Loans banned. Window shopping banned.`,`Window shopping allowed. Transfers still banned for ${n} windows.`];},
-    ()=>{const t=shuffle(['2012','2014','2018','2019','2021','2022','2023','2024']).slice(0,R(2,5)).sort().join(', ');return [`Stripped of the ${t} titles, all handed to whoever finished second.`,'City may keep the medals, in a drawer, facing the wall.'];},
-    ()=>[`Pay the League's ${money(Math.max(1,Math.round(bill)))} legal bill, plus the cartel's lawyers.`,"The cartel lawyers' biscuits removed from the bill."],
-    ()=>{const c=R(5,25)*1000;return [`Stadium capacity cut to ${c.toLocaleString('en-GB')}, all in the away end.`,`Raised to ${(c+1).toLocaleString('en-GB')}. The extra seat faces a pillar.`];},
-    ()=>{const w=R(20,60);return [`Wage cap: ${w}% of whatever the cartel pays its fourth-choice keeper.`,`Raised to ${w+1}%. Bonuses paid in Panini stickers.`];},
-    ()=>{const y=R(3,10);return [`Academy closed for ${y} years. Local lads must join a "heritage" club instead.`,`Reopened for under-7s only. Still ${y} years for everyone else.`];},
-    ()=>{const g=R(5,20);return [`Every match starts with City ${g} goals down.`,`Reduced to ${g-1} goals down. Kick-off delayed for VAR to check the maths.`];},
-    ()=>{const m=R(10,40);return [`${m} home games a season moved to a rival's ground, which leaks.`,`Reduced to ${m-1}. Buckets provided.`];},
-    ()=>{const e=R(2,6);return [`Banned from Europe for ${e} seasons, and from Benidorm.`,`Benidorm reinstated. Europe still banned for ${e} seasons.`];}
-  ];
-  const fresh=shuffle(extra.map((f,i)=>[i,f])).filter(x=>!lastSanc.includes('e'+x[0]));
-  const picks=(fresh.length>=4?fresh:shuffle(extra.map((f,i)=>[i,f]))).slice(0,innerWidth<700?3:4);
-  const sil=shuffle(sancPool.map((x,i)=>[i,x])).filter(x=>!lastSanc.includes('s'+x[0])).slice(0,innerWidth<700?1:2);
-  lastSanc=picks.map(x=>'e'+x[0]).concat(sil.map(x=>'s'+x[0]));
-  return shuffle([pointsT,fineT].concat(picks.map(x=>x[1]())).concat(sil.map(x=>x[1])));
+  const by=Object.fromEntries(SANC);
+  const pts=deckTake('kc_pts',['pts1','pts2','pts3'],1),fine=deckTake('kc_fine',['fine1','fine2','fine3'],1);
+  const rest=SANC.map(x=>x[0]).filter(x=>!/^(pts|fine)/.test(x));
+  const more=deckTake('kc_sanc',rest,innerWidth<700?4:5);
+  return shuffle(pts.concat(fine,more).map(id=>by[id]()));
 }
 function appealHearing(){
   phase='appeal';busy=false;st.classList.remove('show','stamped','bang');
@@ -903,13 +903,13 @@ function finish(){
   $('eText').textContent='Guilty of 114 charges, not guilty of 1. Your client is "surprised and disappointed" and will be "relentless". The kangaroos are already booking the next hearing.';
   $('eScore').textContent=`Facts presented: ${facts}. Facts accepted: 0. What City built: an academy on old industrial land, 100 points, a treble, four titles in a row, homegrown England players and a rebuilt east Manchester. What the court relied on: a hat, fourteen interventions in capitals and a man outside a door.`;
   const sl=$('sumList');sl.innerHTML='';
-  vlog.forEach(v=>{const li=el('li');li.append(el('b',null,`Charges ${v[0]} to ${v[1]}: guilty. `),`${v[3]}. City put forward ${lcx(v[2])}. `,el('i',null,v[4]));sl.appendChild(li);});
-  const li=el('li');li.append(el('b',null,'Charge 115: not guilty. '),'Even the kangaroos had limits.');sl.appendChild(li);
+  vlog.forEach(v=>{const li=el('li');li.append(el('b',null,`Charges ${v[0]} to ${v[1]}: `),`${v[3]}. City put forward ${lcx(v[2])}. `,el('i',null,v[4]+' '),el('b',null,'GUILTY.'));sl.appendChild(li);});
+  const li=el('li');li.append(el('b',null,'Charge 115: '),'Being a bit boring in 2010. Even the kangaroos had limits. ',el('b',null,'NOT GUILTY.'));li.lastChild.style.color='#1f9d55';sl.appendChild(li);
   $('end').classList.add('on');$('appeal').focus({preventScroll:true});
   setTimeout(()=>$('sumbox').scrollIntoView({behavior:'smooth',block:'start'}),250);
   if(voiceOn&&synth){synth.cancel();
     say(`Here's how trial ${trialN} went.`);
-    vlog.forEach(v=>say(`Charges ${v[0]} to ${v[1]}: ${v[3]}. Guilty. ${v[4]}`));
+    vlog.forEach(v=>say(`Charges ${v[0]} to ${v[1]}: ${v[3]}. ${v[4]} Guilty.`));
     say(`Charge one hundred and fifteen: not guilty. ${facts} pieces of irrefutable evidence, none accepted. Final verdict: guilty of one hundred and fourteen. This sham is concluded.`);
     say('What City built: an academy on old industrial land, 100 points, a treble, four titles in a row, homegrown England players and a rebuilt east Manchester. What the court relied on: a hat, fourteen interventions in capitals, and a man outside a door.');}
 }
@@ -944,8 +944,8 @@ function drawCard(){
   x.fillStyle='#f6c437';x.beginPath();x.roundRect?x.roundRect(240,y+90,600,150,20):x.rect(240,y+90,600,150);x.fill();
   txt('£1.15BN',y+190,'92px '+F,'#1c2c5b');txt('COMPENSATION',y+228,'800 28px '+N,'#1c2c5b');
   txt('Humble pie for the League, the cartel and the media.',y+310,'700 32px '+N,'#cfe6fa');
-  txt('Up the Fecking Blues',H-130,'60px '+F,'#6cabdd');
-  txt('Play free: sportingbrain.com/cartelaroo-court',H-62,'800 30px '+N,'#f6c437');
+  txt('Play free: sportingbrain.com/cartelaroo-court',H-150,'800 30px '+N,'#f6c437');
+  txt('Up the Fecking Blues',H-60,'64px '+F,'#6cabdd');
   return c;
 }
 $('cardBtn').onclick=()=>{if(/sportingbrain\.com$/.test(location.hostname))$('cardDl').hidden=false;const c=drawCard();const url=c.toDataURL('image/png');$('cardImg').src=url;$('cardDl').href=url;$('cardSheet').classList.add('on');
