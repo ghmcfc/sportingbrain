@@ -547,9 +547,12 @@ try{if(localStorage.getItem('kc_voice')==='0')voiceOn=false;}catch(e){}
 function vlabel(){$('vbtn').textContent=synth?(voiceOn?'Voices on':'Voices off'):'No voices';$('vbtn').setAttribute('aria-pressed',voiceOn);}
 vlabel();
 $('vbtn').onclick=()=>{if(!synth)return;voiceOn=!voiceOn;try{localStorage.setItem('kc_voice',voiceOn?'1':'0');}catch(e){}if(!voiceOn)synth.cancel();vlabel();};
-const VOX=[{p:1.9,r:1.25},{p:0.1,r:0.8},{p:1.3,r:1.45},{p:0.6,r:0.95}];
-function gbVoice(){const v=synth.getVoices();return v.find(x=>/en-GB/i.test(x.lang)&&/male|daniel|george|arthur/i.test(x.name))||v.find(x=>/en-GB/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang));}
-function say(text,k){if(!voiceOn||!synth)return;try{const u=new SpeechSynthesisUtterance(text);const v=gbVoice();if(v)u.voice=v;u.pitch=VOX[k].p;u.rate=Math.min(2,VOX[k].r/Math.max(speed,.5));synth.speak(u);}catch(e){}}
+const VOX=[{p:1.25,r:1.05},{p:0.8,r:0.95},{p:1.1,r:1.1},{p:0.75,r:0.92}];
+let VLIST=[];
+function loadVoices(){const all=synth?synth.getVoices():[];const score=v=>(/natural|neural|enhanced|premium|online/i.test(v.name)?4:0)+(/google/i.test(v.name)?2:0)+(/en-GB/i.test(v.lang)?3:/^en/i.test(v.lang)?1:-9);
+  VLIST=all.filter(v=>/^en/i.test(v.lang)).sort((x,y)=>score(y)-score(x));}
+if(synth){loadVoices();synth.onvoiceschanged=loadVoices;}
+function say(text,k){if(!voiceOn||!synth)return;try{const u=new SpeechSynthesisUtterance(text);if(!VLIST.length)loadVoices();const gb=VLIST.filter(v=>/en-GB/i.test(v.lang)),pool=gb.length?gb:VLIST;if(pool.length)u.voice=pool[k%pool.length];u.lang='en-GB';u.pitch=VOX[k].p;u.rate=Math.min(1.2,VOX[k].r*(speed<1?1.1:1));u.volume=1;synth.speak(u);}catch(e){}}
 function sayRulings(rs,verdictWord){if(!voiceOn||!synth)return;synth.cancel();rs.forEach((r,i)=>say(r[0]+'! '+r[1],i));say(verdictWord,3);}
 const ends=[25,50,75,100,114,115];
 const names=['Judge Hoppy','Judge Pouch','Judge Skippy'];
