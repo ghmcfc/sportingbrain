@@ -34,7 +34,7 @@ padding:max(8px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) 4
 .big,h1,h2{font-family:"Bowlby One",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0}
 .top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 h1{font-size:clamp(17px,2.4vw,24px);color:light-dark(var(--navy),#cfe6fa);margin-right:auto}
-.sbhome{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--navy);color:var(--gold);font-family:"Bowlby One",sans-serif;text-decoration:none;font-size:14px}
+.sbhome{flex:none;display:grid;place-items:center;padding:0 12px;height:34px;border-radius:9px;background:var(--navy);color:var(--gold);font-family:"Bowlby One",sans-serif;text-decoration:none;font-size:14px}
 .share a{text-decoration:none}
 .amz{list-style:none;padding:0;margin:8px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.amz a{display:block;background:var(--soft);border-radius:10px;padding:8px 10px;color:inherit;text-decoration:none;font-size:13px;font-weight:700;min-height:44px}.amz b{display:block;font-size:14px}
 .adbox{min-height:100px;margin:8px 0}.adbox span{font-size:11px;opacity:.6}
@@ -122,7 +122,7 @@ background:conic-gradient(var(--gold) 0 30deg,var(--red) 30deg 60deg,#fff 60deg 
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .ticker{position:fixed;left:0;right:0;bottom:0;height:38px;padding-bottom:env(safe-area-inset-bottom);background:var(--gold);color:#1c2c5b;display:flex;align-items:center;overflow:hidden;z-index:4;font-weight:900;font-size:14px}
 .ticker b{flex:none;background:var(--red);color:#fff;height:100%;display:grid;place-items:center;padding:0 12px;font-family:"Bowlby One",sans-serif;font-weight:400;z-index:1}
-.ticker div{white-space:nowrap;animation:roll 65s linear infinite;padding-left:100%}
+.ticker div{white-space:nowrap;animation:roll 38s linear infinite;padding-left:100%}
 @keyframes roll{to{transform:translateX(-100%)}}
 .fine{font-size:12px;opacity:.75}
 @media(max-width:700px){
@@ -138,7 +138,7 @@ background:conic-gradient(var(--gold) 0 30deg,var(--red) 30deg 60deg,#fff 60deg 
 <body>
 <div class="app">
 <div class="top">
-  <a class="sbhome" href="/" aria-label="SportingBrain home">SB</a><h1 id="title">Man City Cartelaroo Court</h1>
+  <a class="sbhome" href="/" aria-label="Back to SportingBrain">‹ Brain</a><h1 id="title">Man City Cartelaroo Court</h1>
   <div class="chips"><button class="chip vbtn" id="shareTop" type="button">Share</button><button class="chip vbtn" id="vbtn" type="button" aria-pressed="true">Voices on</button>
     <span class="chip">Charges <b id="sCharge">0/115</b></span>
     <span class="chip">Guilty <b id="sGuilty">0</b></span>
@@ -237,7 +237,7 @@ background:conic-gradient(var(--gold) 0 30deg,var(--red) 30deg 60deg,#fff 60deg 
   <p class="fine">The verdict is pre-ordained.</p>
   <p class="fine">Satire. Made-up charges, kangaroos and sanctions. Real world: an independent commission found City guilty of 114 of 115 charges in September 2026, and the club is appealing.</p>
   <div class="row" style="margin-top:12px"><button class="btn" id="go">Enter the court</button></div>
-  <div class="row share sh"><a class="btn alt" data-sh="x" target="_blank" rel="noopener">Share on X</a><a class="btn alt" data-sh="wa" target="_blank" rel="noopener">WhatsApp</a><a class="btn alt" data-sh="fb" target="_blank" rel="noopener">Facebook</a><button class="btn alt" type="button" data-sh="copy">Copy link</button></div>
+  <div class="row share sh"><a class="btn alt" data-sh="x" target="_blank" rel="noopener">Share on X</a><a class="btn alt" data-sh="wa" target="_blank" rel="noopener">WhatsApp</a><a class="btn alt" data-sh="fb" target="_blank" rel="noopener">Facebook</a><button class="btn alt" type="button" data-sh="copy">Copy link</button></div><div class="row" style="margin-top:10px"><a class="btn alt" href="/" data-goatcounter-click="kc-back-brain">Back to SportingBrain</a><a class="btn alt" href="/play.html" data-goatcounter-click="kc-more-games">More free games</a></div>
   <h3 style="margin:12px 0 0;font-size:15px">Picked for City fans</h3>
   <ul class="amz">
    <li><a href="https://www.amazon.co.uk/s?k=Manchester+City+history+book&amp;tag=gmh710f-21" target="_blank" rel="sponsored nofollow noopener" data-goatcounter-click="amz-kc-1"><b>City history books</b>The real evidence, bound.</a></li>
@@ -333,7 +333,7 @@ background:conic-gradient(var(--gold) 0 30deg,var(--red) 30deg 60deg,#fff 60deg 
    <li><a href="https://www.amazon.co.uk/s?k=Manchester+City+treble+book&amp;tag=gmh710f-21" target="_blank" rel="sponsored nofollow noopener" data-goatcounter-click="amz-kc-3"><b>The treble, in print</b>Exhibit 3, hardback.</a></li>
   </ul>
   <p class="fine">Affiliate links: as an Amazon Associate SportingBrain earns from qualifying purchases, at no extra cost to you.</p>
-  <div class="adbox" id="adbox"></div>
+  <div class="adbox" id="adbox"></div><div class="row" id="finBrain" style="margin-top:10px"><a class="btn alt" href="/" data-goatcounter-click="kc-back-brain">Back to SportingBrain</a><a class="btn alt" href="/play.html" data-goatcounter-click="kc-more-games">More free games</a></div>
   <div class="row"><button class="btn" id="again">Play again (faster)</button><button class="btn alt" id="copy">Copy my result</button><span id="copied" style="font-weight:900"></span></div>
 </div></div>
 <div class="ticker" aria-hidden="true"><b>BREAKING</b><div id="tick"></div></div>
