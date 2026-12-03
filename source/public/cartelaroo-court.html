@@ -612,6 +612,14 @@ function postEl(p,melt){const d=el('div','post'),b=el('b',null,p[0].replace(/_/g
   b.appendChild(el('span',null,'@'+p[0]));
   d.append(b,el('div',null,p[1]),el('small',null,melt?`${(Math.random()*90+10).toFixed(0)}k quote posts laughing · account set to private 4 mins later`:`${Math.floor(Math.random()*40)} likes · ${(Math.random()*9+1).toFixed(1)}k quote posts calling him a clown`));
   return d;}
+const PROPER=/^(City|Etihad|Etisalat|Phil|Club|East)\b/;
+const lcx=x=>PROPER.test(x)?x:x.charAt(0).toLowerCase()+x.slice(1);
+const RPH={IGNORED:'ignored it',UNRELIABLE:'called it unreliable',LIE:'called it a lie'};
+function rulText(tags){const p=tags.map(t=>RPH[t]||t.toLowerCase());return `One judge ${p[0]}, one ${p[1]}, and the third ${p[2]}.`;}
+function hearingLine(a,b,ex,tags){return pick([
+  `Charges ${a} to ${b}. The defence put forward ${lcx(ex)}. ${rulText(tags)} Guilty.`,
+  `On charges ${a} to ${b}, City relied on ${lcx(ex)}. ${rulText(tags)} Guilty, again.`,
+  `Charges ${a} to ${b}. City's evidence: ${lcx(ex)}. ${rulText(tags)} So, guilty.`]);}
 function hud(){
   $('sCharge').textContent=heard+'/115';$('sGuilty').textContent=guilty;
   $('sBrill').textContent='0 of '+facts;$('cartel').style.width=Math.min(100,cartel)+'%';
@@ -641,7 +649,7 @@ function object(btn,o,ap){
   setTimeout(()=>{
     document.querySelectorAll('#cards text').forEach((t,i)=>{t.textContent=ap?'DISMISSED':last?['NOT','GUILTY','(SHOCK)'][i]:o[2][i][0];});
     st.classList.add('show');facts++;
-    sayRulings(ap?apRulings:last?[['Not guilty','Even we could not stand that one up.']]:o[2],ap?pick(['Appeal dismissed. The sham continues.','Dismissed! This sham is now in extra time.']):last?'Not guilty. Even a sham has its limits.':pick(['Guilty! This sham is adjourned.','Guilty! Next sham, please.','Guilty! The sham has spoken.','Guilty! Sham concluded. Lunch.']));
+    sayRulings(ap?apRulings:last?[['Not guilty','Even we could not stand that one up.']]:o[2],ap?'Appeal dismissed.':last?'Not guilty.':pick(['Guilty!','Guilty. Next!','Guilty, obviously.']));
     setTimeout(()=>{
       $('stampT').textContent=ap?'DISMISSED':last?'NOT GUILTY':'GUILTY';
       $('stampT').setAttribute('fill',last?'#1f9d55':'#d7263d');$('stampT').setAttribute('font-size',ap?'48':last?'46':'62');
@@ -662,7 +670,7 @@ function verdict(last,o){
     wrap.appendChild(el('p','vt','Charge 115 cleared. Even the kangaroos could not stand that one up. Your legal team celebrates like they won the league, which, legally, they may not have.'));
     next.textContent='Final verdict';
   }else{
-    guilty+=n;cartel+=9+Math.random()*6;vlog.push([ends[h]-n+1,ends[h],o[0].replace(/^Exhibit \d+: /,''),o[2].map(r=>r[0]).join(', ')]);bill+=3+Math.random()*7;
+    guilty+=n;cartel+=9+Math.random()*6;vlog.push([ends[h]-n+1,ends[h],o[0].replace(/^Exhibit \d+: /,''),o[2].map(r=>r[0])]);bill+=3+Math.random()*7;
     vh.appendChild(el('span','lab',`+${n} charges · evidence refuted: ${o[0].replace(/^Exhibit \d+: /,'')}`));
     const ul=el('ul','rul');
     o[2].forEach((r,i)=>{const li=el('li');li.append(el('b',null,names[i]+': '+r[0]+'. '),r[1]);ul.appendChild(li);});
@@ -673,7 +681,7 @@ function verdict(last,o){
     wrap.appendChild(el('p','vt',t));
     const exc=pick(excuses),exn=o[0].replace(/^Exhibit \d+: /,'');
     const duo=el('div','duo');duo.appendChild(el('div','rival','Rival reaction: '+exc));wrap.appendChild(duo);
-    say(`Charges ${ends[h]-n+1} to ${ends[h]}. Evidence: ${exn}. Accepted: none.`,5);
+    say(hearingLine(ends[h]-n+1,ends[h],exn,o[2].map(r=>r[0])),5);
     duo.appendChild(postEl(pick(media),false));duo.appendChild(postEl(pick(posts),false));
     next.textContent=h===2?'Next charge (VAR Lottery bonus first) ›':'Next charge ›';
   }
@@ -790,14 +798,14 @@ function finish(){
   $('eText').textContent='Guilty of 114 charges, not guilty of 1. Your client is "surprised and disappointed" and will be "relentless". The kangaroos are already booking the next hearing.';
   $('eScore').textContent=`Facts presented: ${facts}. Facts accepted: 0. What City built: an academy on old industrial land, 100 points, a treble, four titles in a row, homegrown England players and a rebuilt east Manchester. What the court relied on: a hat, fourteen interventions in capitals and a man outside a door.`;
   const sl=$('sumList');sl.innerHTML='';
-  vlog.forEach(v=>{const li=el('li');li.append(`Charges ${v[0]} to ${v[1]}: `,el('b',null,'GUILTY'),`. Irrefutable evidence: ${v[2]}. Ruled: ${v[3]}.`);sl.appendChild(li);});
-  const li=el('li');li.append('Charge 115: ',el('b',null,'NOT GUILTY'),' (even the kangaroos had limits).');sl.appendChild(li);
+  vlog.forEach(v=>{const li=el('li');li.append(el('b',null,`Charges ${v[0]} to ${v[1]}: guilty. `),`City put forward ${lcx(v[2])}. ${rulText(v[3])}`);sl.appendChild(li);});
+  const li=el('li');li.append(el('b',null,'Charge 115: not guilty. '),'Even the kangaroos had limits.');sl.appendChild(li);
   $('end').classList.add('on');$('appeal').focus({preventScroll:true});
   setTimeout(()=>$('sumbox').scrollIntoView({behavior:'smooth',block:'start'}),250);
   if(voiceOn&&synth){synth.cancel();
-    say(`Trial ${trialN} summary. ${facts} pieces of irrefutable evidence. None accepted.`,5);
-    vlog.forEach(v=>say(`Charges ${v[0]} to ${v[1]}: guilty.`,5));
-    say('Charge one hundred and fifteen: not guilty. Final verdict: guilty of one hundred and fourteen. This sham is concluded.',3);}
+    say(`Here's how trial ${trialN} went.`,5);
+    vlog.forEach(v=>say(`Charges ${v[0]} to ${v[1]}: ${lcx(v[2])}. Thrown out. Guilty.`,5));
+    say(`Charge one hundred and fifteen: not guilty. ${facts} pieces of irrefutable evidence, none accepted. Final verdict: guilty of one hundred and fourteen. This sham is concluded.`,5);}
 }
 const pies=()=>[
  ['The League','ordered to pay City £1.15bn, plus its own £'+bill.toFixed(1)+'m legal bill. Asks if it can pay "for the good of the game". Told no.'],
