@@ -990,7 +990,7 @@ function wireShares(){document.querySelectorAll('[data-sh]').forEach(a=>{const k
     try{await navigator.clipboard.writeText(cap);}catch(e){}
     try{let blob;if(window.__finDone&&typeof drawCard==='function'){blob=await new Promise(r=>drawCard().toBlob(r,'image/png'));}else{blob=await (await fetch('/og/cartelaroo-court.png')).blob();}
       const f=new File([blob],'cartelaroo-court.png',{type:'image/png'});
-      if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Man City Cartelaroo Court',text:cap});return;}}catch(e){if(e&&e.name==='AbortError')return;}
+      if(navigator.canShare&&navigator.canShare({files:[f]})){a.textContent='Caption copied: paste it in Instagram';await navigator.share({files:[f]});setTimeout(()=>a.textContent='Instagram',4000);return;}}catch(e){if(e&&e.name==='AbortError')return;}
     a.textContent='Caption copied. Instagram posting works from your phone: open this page on your phone and tap Instagram.';setTimeout(()=>a.textContent='Instagram',5000);};
   if(k==='copy')a.onclick=()=>{try{navigator.clipboard.writeText('https://sportingbrain.com/cartelaroo-court.html').then(()=>{a.textContent='Copied';setTimeout(()=>a.textContent='Copy link',1500);});}catch(e){}};
   a.addEventListener('click',()=>{try{window.goatcounter&&goatcounter.count({path:'share-'+k,event:true});}catch(e){}});});}
