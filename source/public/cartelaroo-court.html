@@ -78,6 +78,7 @@ h1{font-size:clamp(17px,2.4vw,24px);color:light-dark(var(--navy),#cfe6fa);margin
 .pfoot:empty{display:none}
 .lab{font-weight:900;color:var(--red);font-size:13px}
 .charge h2{font-size:clamp(17px,2.4vw,23px);margin:2px 0 4px;text-wrap:balance}
+.tapread{cursor:pointer}
 .hint{margin:0;font-size:13px;opacity:.75;font-weight:700}
 .hand{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
 .obj{font:inherit;font-weight:900;font-size:15px;line-height:1.25;color:#0f1f45;text-align:left;cursor:pointer;min-height:44px;
@@ -710,7 +711,8 @@ function hud(){
   $('sBrill').textContent='0 of '+facts;$('cartel').style.width=Math.min(100,cartel)+'%';
   $('bill').textContent='LEAGUE LEGAL BILL: £'+bill.toFixed(1)+'m';
 }
-let curCharge='';
+let curCharge='',chargeLine='';
+function readCharge(){if(!voiceOn||!synth||!chargeLine)return;synth.cancel();setTimeout(()=>{synth.resume&&synth.resume();say(chargeLine);},150);}
 function hearing(){if(synth)synth.cancel();
   busy=false;st.classList.remove('show','stamped','bang');
   const from=heard+1,to=ends[h],last=to===115;
@@ -719,13 +721,14 @@ function hearing(){if(synth)synth.cancel();
   pb.innerHTML='';pf.innerHTML='';pb.scrollTop=0;
   const c=el('div','charge');
   c.append(el('div','lab',(last?'Charge 115 of 115':`Charges ${from} to ${to} · hearing ${h+1} of 6`)+` · Trial #${trialN}`),
-    el('h2',null,curCharge=(last?'Rule Z.1: Being a bit boring in 2010':cdeck.pop())),
+    el('h2','tapread',curCharge=(last?'Rule Z.1: Being a bit boring in 2010':cdeck.pop())),
     el('p','hint',last?'The final charge. The kangaroos look nervous.':'Present your irrefutable evidence, counsel. It is all true. None of it will matter.'));
-  pb.appendChild(c);
+  pb.appendChild(c);c.querySelector('.tapread').onclick=readCharge;c.querySelector('.tapread').title='Tap to hear the charge';
   const hand=el('div','hand');
   deck.splice(0,3).forEach(o=>{const b=el('button','obj',o[0]);b.appendChild(el('em',null,o[1]));b.onclick=()=>object(b,o);hand.appendChild(b);});
   pb.appendChild(hand);hud();
-  if(voiceOn&&synth){synth.cancel();say(last?`Final charge: ${curCharge.replace(/^Rule [^:]+:\s*/,'')}.`:`Charges ${from} to ${to}. The charge: ${curCharge.replace(/^Rule [^:]+:\s*/,'')}.`,5);}
+  chargeLine=last?`Final charge: ${curCharge.replace(/^Rule [^:]+:\s*/,'')}.`:`Charges ${from} to ${to}. The charge: ${curCharge.replace(/^Rule [^:]+:\s*/,'')}.`;
+  readCharge();
 }
 function object(btn,o,ap){
   if(busy)return;busy=true;
@@ -999,7 +1002,7 @@ $('copy').onclick=()=>{
   try{navigator.clipboard.writeText(txt).then(()=>$('copied').textContent='Copied',()=>$('copied').textContent='Copy blocked here');}catch(e){$('copied').textContent='Copy blocked here';}
 };
 function reset(){shownBill=0;if($('sBill'))$('sBill').textContent='£0.0m';vlog=[];phase='trial';trialN++;const pn=PANELS[(trialN-1)%PANELS.length];names=pn.map(n=>'Judge '+cap(n));$('sign').textContent=SIGNS[(trialN-1)%SIGNS.length];pn.forEach((n,i)=>document.querySelectorAll('.np')[i].textContent=n);bill=0;h=0;heard=0;guilty=0;facts=0;cartel=0;deck=[];cdeck=[];hearing();}
-$('go').onclick=()=>{$('intro').classList.remove('on');};
+$('go').onclick=()=>{$('intro').classList.remove('on');readCharge();};
 reset();
 }
 </script>
