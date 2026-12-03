@@ -676,7 +676,7 @@ function verdict(last,o){
     say(`Summary. Charges ${ends[h]-n+1} to ${ends[h]}: guilty. Irrefutable evidence: ${exn}. Refuted. ${t}`,1);
     say('Rival reaction. '+exc,2);
     duo.appendChild(postEl(pick(media),false));duo.appendChild(postEl(pick(posts),false));
-    next.textContent=h===2?'Next: appeal via the VAR Lottery ›':'Next: appeal ›';
+    next.textContent=h===2?'Next charge (VAR Lottery bonus first) ›':'Next charge ›';
   }
   pb.appendChild(wrap);pf.appendChild(next);hud();next.focus({preventScroll:true});
 }
