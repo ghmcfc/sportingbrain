@@ -592,12 +592,13 @@ try{if(localStorage.getItem('kc_voice')==='0')voiceOn=false;}catch(e){}
 function vlabel(){$('vbtn').textContent=synth?(voiceOn?'Voices on':'Voices off'):'No voices';$('vbtn').setAttribute('aria-pressed',voiceOn);}
 vlabel();
 $('vbtn').onclick=()=>{if(!synth)return;voiceOn=!voiceOn;try{localStorage.setItem('kc_voice',voiceOn?'1':'0');}catch(e){}if(!voiceOn)synth.cancel();vlabel();};
-const VOX=[{p:1.25,r:1.05},{p:0.8,r:0.95},{p:1.1,r:1.1},{p:0.75,r:0.92}];
+const VOX=[{p:1.25,r:1.05},{p:0.8,r:0.95},{p:1.1,r:1.1},{p:0.75,r:0.92},{p:0.9,r:0.86}];
+const spk=t=>t.replace(/£([\d.]+)bn/g,'$1 billion pounds').replace(/£([\d.]+)m/g,'$1 million pounds').replace(/"/g,'');
 let VLIST=[];
 function loadVoices(){const all=synth?synth.getVoices():[];const score=v=>(/natural|neural|enhanced|premium|online/i.test(v.name)?4:0)+(/google/i.test(v.name)?2:0)+(/en-GB/i.test(v.lang)?3:/^en/i.test(v.lang)?1:-9);
   VLIST=all.filter(v=>/^en/i.test(v.lang)).sort((x,y)=>score(y)-score(x));}
 if(synth){loadVoices();synth.onvoiceschanged=loadVoices;}
-function say(text,k){if(!voiceOn||!synth)return;try{const u=new SpeechSynthesisUtterance(text);if(!VLIST.length)loadVoices();const gb=VLIST.filter(v=>/en-GB/i.test(v.lang)),pool=gb.length?gb:VLIST;if(pool.length)u.voice=pool[k%pool.length];u.lang='en-GB';u.pitch=VOX[k].p;u.rate=Math.min(1.2,VOX[k].r*(speed<1?1.1:1));u.volume=1;synth.speak(u);}catch(e){}}
+function say(text,k){if(!voiceOn||!synth)return;try{const u=new SpeechSynthesisUtterance(spk(text));if(!VLIST.length)loadVoices();const gb=VLIST.filter(v=>/en-GB/i.test(v.lang)),pool=gb.length?gb:VLIST;if(pool.length)u.voice=pool[k%pool.length];u.lang='en-GB';u.pitch=VOX[k].p;u.rate=Math.min(1.2,VOX[k].r*(speed<1?1.1:1));u.volume=1;synth.speak(u);}catch(e){}}
 function sayRulings(rs,verdictWord){if(!voiceOn||!synth)return;synth.cancel();rs.forEach((r,i)=>say(r[0]+'! '+r[1],i));say(verdictWord,3);}
 const ends=[25,50,75,100,114,115];
 let names=['Judge Hoppy','Judge Pouch','Judge Skippy'],trialN=0;
@@ -766,6 +767,7 @@ function showSanctions(){
   $('sIntro').textContent=`Proportionate, says the League. The League's legal bill now stands at £${bill.toFixed(1)}m, paid by "the game".`;
   const ul=$('sList');ul.innerHTML='';sset.forEach(x=>ul.appendChild(el('li',null,x[0])));
   $('sBtn').textContent='Appeal the sanctions';$('sanc').classList.add('on');$('sBtn').focus();
+  if(voiceOn&&synth){synth.cancel();say('The sanctions. Proportionate, says the League.',3);sset.forEach((x,i)=>say(x[0],i%3));say('This sham is adjourned.',3);}
 }
 $('sBtn').onclick=()=>{
   if(sstep===0){
@@ -775,6 +777,7 @@ $('sBtn').onclick=()=>{
     const ul=$('sList');ul.innerHTML='';
     sset.forEach(x=>{const li=el('li');li.append(el('s',null,x[0]),el('ins',null,x[1]));ul.appendChild(li);});
     $('sBtn').textContent='Take it to the High Court';$('sBtn').focus();
+    if(voiceOn&&synth){synth.cancel();say('Sanctions appeal. Enormous leniency granted.',3);sset.forEach((x,i)=>say(x[1],i%3));say('You are welcome.',3);}
   }else{
     $('sanc').classList.remove('on');openFin();
   }
@@ -826,6 +829,11 @@ function openFin(){
   const ul=$('pie');ul.innerHTML='';
   shuffle(pies()).slice(0,innerWidth<700?4:6).forEach(p=>{const li=el('li');li.append(el('b',null,p[0]+': '),p[1]);ul.appendChild(li);});
   const m=$('melt');m.innerHTML='';const sm=shuffle(mediaMelt.slice()),sf=shuffle(meltdown.slice());(innerWidth<700?[sm[0],sm[1],sf[0]]:[sm[0],sf[0],sm[1],sf[1]]).forEach(p=>m.appendChild(postEl(p,true)));
+  if(voiceOn&&synth){synth.cancel();
+    say("Ahem. The High Court has ruled. Appeal allowed. Manchester City win. Comfortably. As we said all along.",4);
+    say("Compensation: one point one five billion pounds. Payable today. Not in instalments. Not for the good of the game.",4);
+    say("Etihad: an airline. Etisalat: a phone company. The evidence: irrefutable. Who knew? We did.",4);
+    say("The League, the cartel and the media will now each eat one slice of humble pie. Do enjoy it. Ha. Ha. Ha.",4);}
   $('copied').textContent='';$('fin').classList.add('on');$('again').focus();
 }
 $('again').onclick=()=>{
