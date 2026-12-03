@@ -663,18 +663,17 @@ function verdict(last,o){
     next.textContent='Final verdict';
   }else{
     guilty+=n;cartel+=9+Math.random()*6;vlog.push([ends[h]-n+1,ends[h],o[0].replace(/^Exhibit \d+: /,''),o[2].map(r=>r[0]).join(', ')]);bill+=3+Math.random()*7;
-    vh.appendChild(el('span','lab',`+${n} charges · irrefutable evidence refuted: ${o[0].replace(/^Exhibit \d+: /,'')}`));
+    vh.appendChild(el('span','lab',`+${n} charges · evidence refuted: ${o[0].replace(/^Exhibit \d+: /,'')}`));
     const ul=el('ul','rul');
     o[2].forEach((r,i)=>{const li=el('li');li.append(el('b',null,names[i]+': '+r[0]+'. '),r[1]);ul.appendChild(li);});
     wrap.appendChild(ul);
-    let t=`${pick(reasons)} Irrefutable evidence presented: ${facts}. Accepted: 0. League legal bill: £${bill.toFixed(1)}m, all 'for the good of the game'.`;
+    let t=pick(reasons).replace(/^Guilty\.\s*/,'');
     if(Math.random()<.5)t+=pick(extras);
     if(cartel>=100){t+=' Cartel panic maxed out: emergency meeting called on a yacht.';cartel=35;}
     wrap.appendChild(el('p','vt',t));
     const exc=pick(excuses),exn=o[0].replace(/^Exhibit \d+: /,'');
     const duo=el('div','duo');duo.appendChild(el('div','rival','Rival reaction: '+exc));wrap.appendChild(duo);
-    say(`Summary. Charges ${ends[h]-n+1} to ${ends[h]}: guilty. Irrefutable evidence: ${exn}. Refuted. ${t}`,5);
-    say('Rival reaction. '+exc,5);
+    say(`Charges ${ends[h]-n+1} to ${ends[h]}. Evidence: ${exn}. Accepted: none.`,5);
     duo.appendChild(postEl(pick(media),false));duo.appendChild(postEl(pick(posts),false));
     next.textContent=h===2?'Next charge (VAR Lottery bonus first) ›':'Next charge ›';
   }
@@ -770,7 +769,7 @@ function showSanctions(){
   $('sIntro').textContent=`Proportionate, says the League. The League's legal bill now stands at £${bill.toFixed(1)}m, paid by "the game".`;
   const ul=$('sList');ul.innerHTML='';sset.forEach(x=>ul.appendChild(el('li',null,x[0])));
   $('sBtn').textContent='Appeal the sanctions';$('sanc').classList.add('on');$('sBtn').focus({preventScroll:true});document.querySelector('#sanc .modal').scrollTop=0;
-  if(voiceOn&&synth){synth.cancel();say('The sanctions. Proportionate, says the League.',3);sset.forEach((x,i)=>say(x[0],i%3));say('This sham is adjourned.',3);}
+  if(voiceOn&&synth){synth.cancel();say('The sanctions.',3);sset.forEach((x,i)=>say(x[0],i%3));}
 }
 $('sBtn').onclick=()=>{
   if(sstep===0){
@@ -780,7 +779,7 @@ $('sBtn').onclick=()=>{
     const ul=$('sList');ul.innerHTML='';
     sset.forEach(x=>{const li=el('li');li.append(el('s',null,x[0]),el('ins',null,x[1]));ul.appendChild(li);});
     $('sBtn').textContent='Take it to the High Court';$('sBtn').focus({preventScroll:true});document.querySelector('#sanc .modal').scrollTop=0;
-    if(voiceOn&&synth){synth.cancel();say('Sanctions appeal. Enormous leniency granted.',3);sset.forEach((x,i)=>say(x[1],i%3));say('You are welcome.',3);}
+    if(voiceOn&&synth){synth.cancel();say('Enormous leniency granted.',3);sset.forEach((x,i)=>say(x[1],i%3));}
   }else{
     $('sanc').classList.remove('on');openFin();
   }
@@ -796,9 +795,9 @@ function finish(){
   $('end').classList.add('on');$('appeal').focus({preventScroll:true});
   setTimeout(()=>$('sumbox').scrollIntoView({behavior:'smooth',block:'start'}),250);
   if(voiceOn&&synth){synth.cancel();
-    say(`Trial number ${trialN}. ${vlog.length} hearings. One hundred and fifteen charges. ${facts} pieces of irrefutable evidence presented. None accepted.`,5);
-    vlog.forEach((v,i)=>say(`Charges ${v[0]} to ${v[1]}. ${v[2]}. Guilty.`,5));
-    say('Charge one hundred and fifteen. Not guilty. Final verdict: guilty of one hundred and fourteen. This sham is concluded.',3);}
+    say(`Trial ${trialN} summary. ${facts} pieces of irrefutable evidence. None accepted.`,5);
+    vlog.forEach(v=>say(`Charges ${v[0]} to ${v[1]}: guilty.`,5));
+    say('Charge one hundred and fifteen: not guilty. Final verdict: guilty of one hundred and fourteen. This sham is concluded.',3);}
 }
 const pies=()=>[
  ['The League','ordered to pay City £1.15bn, plus its own £'+bill.toFixed(1)+'m legal bill. Asks if it can pay "for the good of the game". Told no.'],
