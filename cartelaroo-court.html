@@ -569,6 +569,22 @@ const reasons=[
  "Guilty. Irrefutable evidence is, by definition, refuted in this court.",
  "Guilty. The irrefutable evidence arrived in a lovely box. The box was refuted.",
  "Guilty. The court has refuted the irrefutable, which it describes as 'a personal best'."
+,
+ "Guilty. The court found the defence too convincing, which is suspicious in itself.",
+ "Guilty. The cartel's lawyer nodded, so that's that.",
+ "Guilty. The verdict was agreed in the meeting room during your opening sentence.",
+ "Guilty. The court would like it noted that it did not read anything.",
+ "Guilty. A podcast with 400 listeners has been entered into evidence.",
+ "Guilty. The court consulted the Magic Hat, which said 'here we go'.",
+ "Guilty. The judges flipped a coin. It was guilty on both sides.",
+ "Guilty. Your evidence was true, and the court has never been so offended.",
+ "Guilty. The court checked the rulebook, then a red club's website, then the rulebook again, then went with the website.",
+ "Guilty. The broadcaster's man said so from outside, and the court heard him through the door.",
+ "Guilty. Facts noted. Facts ignored. Facts filed in the bin marked 'City'.",
+ "Guilty. The court has a train to catch and the cartel booked it.",
+ "Guilty. The kangaroos would like to thank their sponsors, who are definitely not connected to anyone.",
+ "Guilty. Any further evidence will be treated as an aggravating factor.",
+ "Guilty. The court admires your evidence and has framed it, upside down."
 ];
 const posts=[
  ["Heritage_Hank_1878","Haven't read a word of the ruling. Don't need to. Roan stood outside a building looking serious, that's enough for me. 115."],
@@ -763,8 +779,8 @@ function verdict(last,o){
     guilty+=n;cartel+=9+Math.random()*6;vlog.push([ends[h]-n+1,ends[h],o[0].replace(/^Exhibit \d+: /,''),curCharge.replace(/^Rule [^:]+:\s*/,''),'']);bill+=3+Math.random()*7;setTimeout(tickBill,50);
     vh.appendChild(el('span','lab',`+${n} charges · evidence refuted: ${o[0].replace(/^Exhibit \d+: /,'')}`));
 
-    let t=pick(reasons).replace(/^Guilty\.\s*/,'');
-    if(Math.random()<.5)t+=pick(extras);
+    let t=pick(o[2])[1]+' '+pick(reasons).replace(/^Guilty\.\s*/,'');
+    if(Math.random()<.3)t+=pick(extras);
     if(cartel>=100){t+=' Cartel panic maxed out: emergency meeting called on a yacht.';cartel=35;}
     wrap.appendChild(el('p','vt',t));vlog[vlog.length-1][4]=t.split('. ')[0].replace(/\.$/,'')+'.';
     const exc=pick(excuses),exn=o[0].replace(/^Exhibit \d+: /,'');
