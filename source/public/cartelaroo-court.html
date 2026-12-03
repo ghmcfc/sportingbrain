@@ -592,13 +592,13 @@ try{if(localStorage.getItem('kc_voice')==='0')voiceOn=false;}catch(e){}
 function vlabel(){$('vbtn').textContent=synth?(voiceOn?'Voices on':'Voices off'):'No voices';$('vbtn').setAttribute('aria-pressed',voiceOn);}
 vlabel();
 $('vbtn').onclick=()=>{if(!synth)return;voiceOn=!voiceOn;try{localStorage.setItem('kc_voice',voiceOn?'1':'0');}catch(e){}if(!voiceOn)synth.cancel();vlabel();};
-const VOX=[{p:1.25,r:1.05},{p:0.8,r:0.95},{p:1.1,r:1.1},{p:0.75,r:0.92},{p:0.9,r:0.86}];
+const VOX=[{p:1.25,r:1.05},{p:0.8,r:0.95},{p:1.1,r:1.1},{p:0.75,r:0.92},{p:0.9,r:0.86},{p:1,r:1}];
 const spk=t=>t.replace(/£([\d.]+)bn/g,'$1 billion pounds').replace(/£([\d.]+)m/g,'$1 million pounds').replace(/"/g,'');
 let VLIST=[];
 function loadVoices(){const all=synth?synth.getVoices():[];const score=v=>(/natural|neural|enhanced|premium|online/i.test(v.name)?4:0)+(/google/i.test(v.name)?2:0)+(/en-GB/i.test(v.lang)?3:/^en/i.test(v.lang)?1:-9);
   VLIST=all.filter(v=>/^en/i.test(v.lang)).sort((x,y)=>score(y)-score(x));}
 if(synth){loadVoices();synth.onvoiceschanged=loadVoices;}
-function say(text,k){if(!voiceOn||!synth)return;try{const u=new SpeechSynthesisUtterance(spk(text));if(!VLIST.length)loadVoices();const gb=VLIST.filter(v=>/en-GB/i.test(v.lang)),pool=gb.length?gb:VLIST;if(pool.length)u.voice=pool[k%pool.length];u.lang='en-GB';u.pitch=VOX[k].p;u.rate=Math.min(1.2,VOX[k].r*(speed<1?1.1:1));u.volume=1;synth.speak(u);}catch(e){}}
+function say(text,k){if(!voiceOn||!synth)return;try{const u=new SpeechSynthesisUtterance(spk(text));if(!VLIST.length)loadVoices();const gb=VLIST.filter(v=>/en-GB/i.test(v.lang)),pool=gb.length?gb:VLIST;if(pool.length)u.voice=k===5?pool[0]:pool[k%pool.length];u.lang='en-GB';u.pitch=VOX[k].p;u.rate=Math.min(1.2,VOX[k].r*(speed<1?1.1:1));u.volume=1;synth.speak(u);}catch(e){}}
 function sayRulings(rs,verdictWord){if(!voiceOn||!synth)return;synth.cancel();rs.forEach((r,i)=>say(r[0]+'! '+r[1],i));say(verdictWord,3);}
 const ends=[25,50,75,100,114,115];
 let names=['Judge Hoppy','Judge Pouch','Judge Skippy'],trialN=0;
@@ -673,8 +673,8 @@ function verdict(last,o){
     wrap.appendChild(el('p','vt',t));
     const exc=pick(excuses),exn=o[0].replace(/^Exhibit \d+: /,'');
     const duo=el('div','duo');duo.appendChild(el('div','rival','Rival reaction: '+exc));wrap.appendChild(duo);
-    say(`Summary. Charges ${ends[h]-n+1} to ${ends[h]}: guilty. Irrefutable evidence: ${exn}. Refuted. ${t}`,1);
-    say('Rival reaction. '+exc,2);
+    say(`Summary. Charges ${ends[h]-n+1} to ${ends[h]}: guilty. Irrefutable evidence: ${exn}. Refuted. ${t}`,5);
+    say('Rival reaction. '+exc,5);
     duo.appendChild(postEl(pick(media),false));duo.appendChild(postEl(pick(posts),false));
     next.textContent=h===2?'Next charge (VAR Lottery bonus first) ›':'Next charge ›';
   }
@@ -796,8 +796,8 @@ function finish(){
   $('end').classList.add('on');$('appeal').focus({preventScroll:true});
   setTimeout(()=>$('sumbox').scrollIntoView({behavior:'smooth',block:'start'}),250);
   if(voiceOn&&synth){synth.cancel();
-    say(`Trial number ${trialN}. ${vlog.length} hearings. One hundred and fifteen charges. ${facts} pieces of irrefutable evidence presented. None accepted.`,1);
-    vlog.forEach((v,i)=>say(`Charges ${v[0]} to ${v[1]}. ${v[2]}. Guilty.`,i%3));
+    say(`Trial number ${trialN}. ${vlog.length} hearings. One hundred and fifteen charges. ${facts} pieces of irrefutable evidence presented. None accepted.`,5);
+    vlog.forEach((v,i)=>say(`Charges ${v[0]} to ${v[1]}. ${v[2]}. Guilty.`,5));
     say('Charge one hundred and fifteen. Not guilty. Final verdict: guilty of one hundred and fourteen. This sham is concluded.',3);}
 }
 const pies=()=>[
