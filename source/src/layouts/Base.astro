@@ -46,7 +46,7 @@ const ogSlug = (pathKey.replace(/^\//, '').replace(/\.html$/, '') || 'index').re
 const ogCard = fs.existsSync(nodePath.join(process.cwd(), 'public', 'og', ogSlug + '.jpg')) ? new URL(base + 'og/' + ogSlug + '.jpg', Astro.site).href : null;
 const ogImage = ogCard || (image && !/\.svg$/.test(image) ? new URL(image, Astro.site).href : null) || new URL(base + 'og.png', Astro.site).href;
 const nav = [
-  ['Brain', base, 'today'],
+  ['SportingBrain', base, 'today'],
   ['Games', `${base}play.html`, 'games'],
   ['Riddlink', `${base}riddlink.html`, 'riddlink'],
   ['Ireland', `${base}ireland.html`, 'ireland'],

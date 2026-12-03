@@ -10,10 +10,13 @@
 <meta property="og:type" content="website"><meta property="og:site_name" content="SportingBrain">
 <meta property="og:title" content="Man City Cartelaroo Court">
 <meta property="og:description" content="Irrefutable evidence. Three kangaroo judges. 114 guilty verdicts. Then the High Court. A free satirical game.">
-<meta property="og:url" content="https://sportingbrain.com/cartelaroo-court.html"><meta property="og:image" content="https://sportingbrain.com/og/cartelaroo-court.png">
+<meta property="og:url" content="https://sportingbrain.com/cartelaroo-court.html"><meta property="og:image" content="https://sportingbrain.com/og/cartelaroo-court.png?v=2">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@_sportingbrain">
 <meta name="theme-color" content="#1c2c5b">
+<link rel="manifest" href="/cartelaroo-court.webmanifest">
+<link rel="apple-touch-icon" href="/cartelaroo-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Cartelaroo">
 <script data-goatcounter="https://sportingbrain.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
@@ -29,24 +32,32 @@
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 Nunito,system-ui,sans-serif;overflow:hidden}
-.app{height:100dvh;max-width:1100px;margin:0 auto;display:grid;grid-template-rows:auto auto minmax(0,1fr);gap:8px;
+.app{height:100dvh;max-width:1100px;margin:0 auto;display:grid;grid-template-areas:'top' 'board' 'stage' 'panel';grid-template-rows:auto auto auto minmax(0,1fr);gap:8px;
 padding:max(8px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) 46px max(10px,env(safe-area-inset-left))}
 .big,h1,h2{font-family:"Bowlby One",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0}
-.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-h1{font-size:clamp(17px,2.4vw,24px);color:light-dark(var(--navy),#cfe6fa);margin-right:auto}
+.top{grid-area:top;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .sbhome{flex:none;display:grid;place-items:center;padding:0 12px;height:34px;border-radius:9px;background:var(--navy);color:var(--gold);font-family:"Bowlby One",sans-serif;text-decoration:none;font-size:14px}
 .share a{text-decoration:none}
 .amz{list-style:none;padding:0;margin:8px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.amz a{display:block;background:var(--soft);border-radius:10px;padding:8px 10px;color:inherit;text-decoration:none;font-size:13px;font-weight:700;min-height:44px}.amz b{display:block;font-size:14px}
 .adbox{min-height:100px;margin:8px 0}.adbox span{font-size:11px;opacity:.6}
 @media(max-width:700px){.amz{grid-template-columns:1fr}}
 .sh{margin-top:10px}.sh .btn{font-size:14px;min-height:40px;padding:6px 14px}
-.chips{display:flex;gap:6px;flex-wrap:wrap}
+.acts{display:flex;gap:6px;flex-wrap:wrap}
+.act{font:inherit;font-weight:800;font-size:13px;min-height:34px;padding:4px 12px;border-radius:9px;border:0;background:var(--navy);color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.act:hover{background:#2b4180}.act:focus-visible{outline:3px solid var(--gold);outline-offset:2px}.act[aria-pressed=false]{opacity:.65}
+.board{grid-area:board;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.stat{background:var(--navy);color:#cfe6fa;border-radius:10px;padding:5px 10px;font-size:11px;font-weight:800;line-height:1.25}
+.stat b{display:block;font-family:"Bowlby One",sans-serif;font-weight:400;font-size:18px;color:var(--gold);white-space:nowrap}
+.side{grid-area:side;display:none}
+.panel{grid-area:panel}
+h1{font-size:clamp(17px,2.4vw,24px);color:light-dark(var(--navy),#cfe6fa);margin-right:auto}
+.promo{display:flex;gap:12px;align-items:center;background:var(--card);border:3px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px;color:inherit;text-decoration:none;box-shadow:0 4px 0 var(--navy)}.promo:hover{transform:translateY(-2px)}.promo img{border-radius:12px;flex:none}.promo b{display:block;font-size:16px}.promo span{font-size:13px;font-weight:700}.sideh{margin:10px 0 0;font-size:15px}.chips{display:flex;gap:6px;flex-wrap:wrap}
 .chip{background:var(--card);border:2px solid var(--line);border-radius:999px;padding:3px 10px;font-weight:800;font-size:13px;white-space:nowrap}
-.vbtn{font:inherit;font-weight:800;font-size:13px;color:var(--ink);cursor:pointer;min-height:32px}.vbtn[aria-pressed=false]{opacity:.6}
+
 .chip b{font-family:"Bowlby One",sans-serif;font-weight:400}
-.meter{display:inline-block;width:54px;height:9px;border-radius:9px;background:var(--soft);vertical-align:middle;overflow:hidden;margin-left:4px}
+.meter{display:block;width:100%;height:10px;border-radius:9px;background:rgba(255,255,255,.2);overflow:hidden;margin-top:6px}
 .meter i{display:block;height:100%;width:0;background:var(--red);transition:width .5s}
-.stage{position:relative;height:min(37dvh,calc((min(100vw,1100px) - 20px)/2.25));border-radius:16px;overflow:hidden;background:#14214a;box-shadow:0 5px 0 var(--navy)}
+.stage{grid-area:stage;position:relative;height:min(37dvh,calc((min(100vw,1100px) - 20px)/2.25));border-radius:16px;overflow:hidden;background:#14214a;box-shadow:0 5px 0 var(--navy)}
 .stage svg{position:absolute;inset:0;width:100%;height:100%}
 .hop{transform-box:fill-box;transform-origin:50% 100%}
 .hopping .hop{animation:hop var(--t,.45s) ease-in-out 2}
@@ -113,6 +124,8 @@ background:conic-gradient(var(--gold) 0 30deg,var(--red) 30deg 60deg,#fff 60deg 
 .slist{list-style:none;margin:8px 0;padding:0;display:grid;gap:6px}
 .slist li{background:var(--soft);border-left:5px solid var(--red);border-radius:8px;padding:7px 10px;font-weight:800;font-size:14px}
 .slist s{opacity:.55;font-weight:700}.slist ins{text-decoration:none;color:#1f9d55;display:block;font-weight:900}
+.utb{font-family:"Bowlby One",Impact,sans-serif;font-size:clamp(26px,6vw,40px);line-height:1.05;text-align:center;margin:16px 0 4px;color:#fff;background:linear-gradient(135deg,#6cabdd,#1c2c5b);border-radius:14px;padding:14px 10px;text-shadow:0 3px 0 rgba(0,0,0,.25)}
+.cardimg{display:block;width:100%;max-width:400px;margin:8px auto;border-radius:12px;box-shadow:0 6px 0 var(--navy)}
 .pie{margin:6px 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
 .pie li{background:var(--soft);border-left:5px solid #1f9d55;border-radius:8px;padding:6px 10px;font-size:14px}
 .pie b{color:#1f9d55}
@@ -127,24 +140,35 @@ background:conic-gradient(var(--gold) 0 30deg,var(--red) 30deg 60deg,#fff 60deg 
 .fine{font-size:12px;opacity:.75}
 @media(max-width:700px){
  body{font-size:14px}.app{gap:6px}
- .chip{font-size:12px;padding:2px 8px}.meter{width:40px}
+ .stat{padding:4px 8px;font-size:10px}.stat b{font-size:15px}.act{font-size:12px;padding:4px 10px;min-height:32px}
  .hand{grid-template-columns:1fr;gap:8px;margin-top:8px}
  .obj{padding:8px 10px;font-size:14px}.obj em{font-size:12px;margin-top:2px}
 }
 @media(max-height:560px){.obj em{display:none}}
+@media(min-width:1000px){
+ .app{max-width:1400px;grid-template-columns:minmax(0,1.5fr) minmax(400px,1fr);grid-template-areas:'top top' 'stage panel' 'board panel' 'side panel';grid-template-rows:auto auto auto minmax(0,1fr);column-gap:14px}
+ .stage{height:auto;aspect-ratio:900/400}
+ .side{display:block;overflow:auto;min-height:0}
+ .side:empty{display:none}
+ .hand{grid-template-columns:1fr}
+ .obj{min-height:0}
+ .duo{grid-template-columns:1fr}
+ h1{font-size:26px}
+}
 @media(prefers-reduced-motion:reduce){.hopping .hop,.ticker div,.bang #gavel{animation:none}.stamped #stamp{animation:none;opacity:.95}.wheel{transition:none}}
 </style>
 </head>
 <body>
 <div class="app">
 <div class="top">
-  <a class="sbhome" href="/" aria-label="Back to SportingBrain">‹ Brain</a><h1 id="title">Man City Cartelaroo Court</h1>
-  <div class="chips"><button class="chip vbtn" id="shareTop" type="button">Share</button><button class="chip vbtn" id="vbtn" type="button" aria-pressed="true">Voices on</button>
-    <span class="chip">Charges <b id="sCharge">0/115</b></span>
-    <span class="chip">Guilty <b id="sGuilty">0</b></span>
-    <span class="chip">Evidence accepted <b id="sBrill">0 of 0</b></span>
-    <span class="chip">Cartel panic<span class="meter"><i id="cartel"></i></span></span>
-  </div>
+  <a class="sbhome" href="/" aria-label="Back to SportingBrain">‹ SportingBrain</a><h1 id="title">Man City Cartelaroo Court</h1>
+  <div class="acts" id="acts"><button class="act" id="instBtn" type="button" hidden>Add to phone</button><button class="act" id="shareTop" type="button">Share</button><button class="act vbtn" id="vbtn" type="button" aria-pressed="true">Voices on</button></div>
+</div>
+<div class="board">
+  <div class="stat">Charges<b id="sCharge">0/115</b></div>
+  <div class="stat">Guilty<b id="sGuilty">0</b></div>
+  <div class="stat">Evidence accepted<b id="sBrill">0 of 0</b></div>
+  <div class="stat">Cartel panic<span class="meter"><i id="cartel"></i></span></div>
 </div>
 
 <div class="stage" id="stage">
@@ -227,6 +251,12 @@ background:conic-gradient(var(--gold) 0 30deg,var(--red) 30deg 60deg,#fff 60deg 
 </svg>
 </div>
 
+<div class="side" id="side"><a class="promo" href="/ireland/clash-hurling.html" data-goatcounter-click="kc-side-hurling"><img src="/ireland/clash-192.png" alt="" width="64" height="64"><span><b>Clash Hurling</b>Our free hurling game. Catch, strike, hook and block. Two-minute matches.</span></a><a class="promo" href="/play.html" data-goatcounter-click="kc-side-games"><img src="/assets/icon-192.png" alt="" width="64" height="64"><span><b>More free games on SportingBrain</b>Call It, Beat the Brain, Riddlink and more.</span></a><h3 class="sideh">Picked for City fans</h3><ul class="amz">
+   <li><a href="https://www.amazon.co.uk/s?k=Manchester+City+history+book&amp;tag=gmh710f-21" target="_blank" rel="sponsored nofollow noopener" data-goatcounter-click="amz-kc-1"><b>City history books</b>The real evidence, bound.</a></li>
+   <li><a href="https://www.amazon.co.uk/s?k=Manchester+City+retro+shirt&amp;tag=gmh710f-21" target="_blank" rel="sponsored nofollow noopener" data-goatcounter-click="amz-kc-2"><b>Retro City shirts</b>For wearing to the High Court.</a></li>
+   <li><a href="https://www.amazon.co.uk/s?k=Manchester+City+treble+book&amp;tag=gmh710f-21" target="_blank" rel="sponsored nofollow noopener" data-goatcounter-click="amz-kc-3"><b>The treble, in print</b>Exhibit 3, hardback.</a></li>
+  </ul>
+  <p class="fine">Affiliate links: as an Amazon Associate SportingBrain earns from qualifying purchases, at no extra cost to you.</p></div>
 <div class="panel" id="panel"><div class="pbody" id="pbody" aria-live="polite"></div><div class="pfoot" id="pfoot"></div></div>
 </div>
 
@@ -237,7 +267,7 @@ background:conic-gradient(var(--gold) 0 30deg,var(--red) 30deg 60deg,#fff 60deg 
   <p class="fine">The verdict is pre-ordained.</p>
   <p class="fine">Satire. Made-up charges, kangaroos and sanctions. Real world: an independent commission found City guilty of 114 of 115 charges in September 2026, and the club is appealing.</p>
   <div class="row" style="margin-top:12px"><button class="btn" id="go">Enter the court</button></div>
-  <div class="row share sh"><a class="btn alt" data-sh="x" target="_blank" rel="noopener">Share on X</a><a class="btn alt" data-sh="wa" target="_blank" rel="noopener">WhatsApp</a><a class="btn alt" data-sh="fb" target="_blank" rel="noopener">Facebook</a><button class="btn alt" type="button" data-sh="copy">Copy link</button></div><div class="row" style="margin-top:10px"><a class="btn alt" href="/" data-goatcounter-click="kc-back-brain">Back to SportingBrain</a><a class="btn alt" href="/play.html" data-goatcounter-click="kc-more-games">More free games</a></div>
+  <div class="row share sh"><a class="btn alt" data-sh="x" target="_blank" rel="noopener">Share on X</a><a class="btn alt" data-sh="wa" target="_blank" rel="noopener">WhatsApp</a><a class="btn alt" data-sh="fb" target="_blank" rel="noopener">Facebook</a><button class="btn alt" type="button" data-sh="copy">Copy link</button></div><div class="row" style="margin-top:10px"><a class="btn alt" href="/" data-goatcounter-click="kc-back-brain">Back to SportingBrain</a><a class="btn alt" href="/play.html" data-goatcounter-click="kc-more-games">More free games</a><a class="btn alt" href="/ireland/clash-hurling.html" data-goatcounter-click="kc-hurling">Play Clash Hurling</a></div>
   <h3 style="margin:12px 0 0;font-size:15px">Picked for City fans</h3>
   <ul class="amz">
    <li><a href="https://www.amazon.co.uk/s?k=Manchester+City+history+book&amp;tag=gmh710f-21" target="_blank" rel="sponsored nofollow noopener" data-goatcounter-click="amz-kc-1"><b>City history books</b>The real evidence, bound.</a></li>
@@ -247,7 +277,9 @@ background:conic-gradient(var(--gold) 0 30deg,var(--red) 30deg 60deg,#fff 60deg 
   <p class="fine">Affiliate links: as an Amazon Associate SportingBrain earns from qualifying purchases, at no extra cost to you.</p>
 </div></div>
 
+<div class="overlay" id="cardSheet"><div class="modal"><h2 style="color:var(--navy)">Your result card</h2><p class="fine" id="cardHint">Share it, or press and hold the image to save it.</p><img class="cardimg" id="cardImg" alt="Your Man City Cartelaroo Court result card"><div class="row" style="justify-content:center"><button class="btn" type="button" id="cardShare">Share card</button><a class="btn alt" id="cardDl" download="cartelaroo-court-result.png">Save image</a><button class="btn alt" type="button" id="cardClose">Close</button></div></div></div>
 <div class="overlay" id="shareSheet"><div class="modal"><h2 style="color:var(--navy)">Share the stitch-up</h2><p>Send it to every City fan you know, and one bitter rival.</p><div class="row share sh"><a class="btn alt" data-sh="x" target="_blank" rel="noopener">Share on X</a><a class="btn alt" data-sh="wa" target="_blank" rel="noopener">WhatsApp</a><a class="btn alt" data-sh="fb" target="_blank" rel="noopener">Facebook</a><button class="btn alt" type="button" data-sh="copy">Copy link</button></div><div class="row" style="margin-top:10px"><button class="btn" type="button" id="shClose">Back to court</button></div></div></div>
+<div class="overlay" id="instSheet"><div class="modal"><h2 style="color:var(--navy)">Add it to your phone</h2><p>On iPhone: tap the <b>Share</b> button at the bottom of Safari, then <b>Add to Home Screen</b>.</p><p>On Android: tap the <b>⋮</b> menu in Chrome, then <b>Add to Home screen</b> or <b>Install app</b>.</p><p class="fine">It opens full screen like an app. Free, no download store, no sign-up.</p><div class="row"><button class="btn" type="button" id="instClose">Got it</button></div></div></div>
 <div class="overlay" id="var"><div class="modal">
   <h2>Bonus round: VAR Lottery</h2>
   <p id="varQ"></p>
@@ -333,8 +365,9 @@ background:conic-gradient(var(--gold) 0 30deg,var(--red) 30deg 60deg,#fff 60deg 
    <li><a href="https://www.amazon.co.uk/s?k=Manchester+City+treble+book&amp;tag=gmh710f-21" target="_blank" rel="sponsored nofollow noopener" data-goatcounter-click="amz-kc-3"><b>The treble, in print</b>Exhibit 3, hardback.</a></li>
   </ul>
   <p class="fine">Affiliate links: as an Amazon Associate SportingBrain earns from qualifying purchases, at no extra cost to you.</p>
-  <div class="adbox" id="adbox"></div><div class="row" id="finBrain" style="margin-top:10px"><a class="btn alt" href="/" data-goatcounter-click="kc-back-brain">Back to SportingBrain</a><a class="btn alt" href="/play.html" data-goatcounter-click="kc-more-games">More free games</a></div>
-  <div class="row"><button class="btn" id="again">Play again (faster)</button><button class="btn alt" id="copy">Copy my result</button><span id="copied" style="font-weight:900"></span></div>
+  <div class="adbox" id="adbox"></div><div class="row" id="finBrain" style="margin-top:10px"><a class="btn alt" href="/" data-goatcounter-click="kc-back-brain">Back to SportingBrain</a><a class="btn alt" href="/play.html" data-goatcounter-click="kc-more-games">More free games</a><a class="btn alt" href="/ireland/clash-hurling.html" data-goatcounter-click="kc-hurling">Play Clash Hurling</a></div>
+  <div class="row"><button class="btn" id="cardBtn" type="button">Get my result card</button><button class="btn alt" id="again">Play again (faster)</button><button class="btn alt" id="copy">Copy my result</button><span id="copied" style="font-weight:900"></span></div>
+  <p class="utb">Up the Fecking Blues</p>
 </div></div>
 <div class="ticker" aria-hidden="true"><b>BREAKING</b><div id="tick"></div></div>
 
@@ -384,6 +417,27 @@ const charges=[
  "Rule P.9: Having a training ground with showers that work",
  "Rule M.2: Keeping the same manager long enough for him to learn the players' names",
  "Rule J.4: Making a pundit say 'I can't see past City' on air, causing him distress"
+,
+ "Rule K.7: Being called 'noisy neighbours', then getting louder",
+ "Rule A.9: Scoring 100 league goals in a season without a heritage licence",
+ "Rule B.2: Turning a stadium built for the Commonwealth Games into a fortress",
+ "Rule E.31: Signing a goal machine from Norway and then letting him score",
+ "Rule G.15: Beating a big red club in an FA Cup final, in front of the big red club",
+ "Rule I.9: Having a dressing room where nobody argues on a podcast",
+ "Rule J.12: Not sacking the manager for nearly a decade, which unsettles the industry",
+ "Rule L.20: Making '93:20' a time people still check on their phones",
+ "Rule P.14: Inventing the inverted full-back without filling in the paperwork",
+ "Rule Q.7: Possessing a balance sheet that doesn't need prayer",
+ "Rule R.2: Making other clubs' 'projects' look like school projects",
+ "Rule S.31: Using the words 'irrefutable evidence' without a pundit's permission",
+ "Rule T.8: Winning the league on the last day five times, which is greedy and dramatic",
+ "Rule U.1: Being proved right at CAS, which is unforgivable",
+ "Rule V.4: Leaving rumour accounts with nothing to post for weeks at a time",
+ "Rule W.9: A women's team winning the FA Cup three times while the court wasn't looking",
+ "Rule X.2: Having a youth team better than some rivals' first teams",
+ "Rule Y.6: Signing players who actually get better",
+ "Rule Z.3: Making grown pundits say 'you have to admire them' through gritted teeth",
+ "Rule Z.9: Being the reason a rival's chief executive needs a lie down"
 ];
 const objections=[
  ["Exhibit 1: The City Football Academy","Built on old industrial land in east Manchester. Pitches, a school, a youth stadium. Fact.",
@@ -435,6 +489,27 @@ const objections=[
   [["IGNORED","Trams are a commercial arrangement with the concept of travel."],["LIE","The court got the bus. The court saw no tram."],["UNRELIABLE","Built by a football club? Next you'll say they built a school. Oh."]]],
  ["Exhibit 24: The rules said 'fair value', and it was","Independent valuations, signed and filed.",
   [["UNRELIABLE","Fair value is whatever the cartel says it is, on the day."],["IGNORED","Independent valuers were not in the WhatsApp group."],["LIE","The value was fair. Fair is suspicious. See Exhibit 22."]]]
+,
+ ["Exhibit 25: The 2018-19 domestic treble","League, FA Cup and League Cup in one season. A first for an English men's team.",
+  [["IGNORED","Domestic? The court only recognises trophies won by heritage."],["LIE","Three trophies in one year is impossible. The cartel has tried."],["UNRELIABLE","The League Cup doesn't count. The court decided that in 2019, retrospectively."]]],
+ ["Exhibit 26: 36 Premier League goals in one season","A league record, 2022-23. Scored by a striker, not a spreadsheet.",
+  [["UNRELIABLE","Goals are a financial instrument. Under investigation."],["IGNORED","The court was watching a red club's highlights. They were short."],["LIE","Nobody scores 36. The court checked with a pundit who scored 4."]]],
+ ["Exhibit 27: Agüero, 93:20","The most famous goal in Premier League history. Scored by a footballer, not an accountant.",
+  [["IGNORED","The court has asked for that goal to be reviewed by VAR. It's still being reviewed."],["LIE","Stoppage time was a commercial arrangement with the clock."],["UNRELIABLE","Too dramatic. Real goals happen in the 60th minute."]]],
+ ["Exhibit 28: A stadium built for the 2002 Commonwealth Games","A public legacy, turned into a home and kept full ever since.",
+  [["IGNORED","Legacy is a heritage word. City may not use it."],["UNRELIABLE","Full stadiums are suspicious. Real clubs have empty seats and blame the owners."],["LIE","The Commonwealth Games were sponsored. By sport. Fishy."]]],
+ ["Exhibit 29: Rivals have outspent City on net transfers in recent seasons","The numbers are public. Look them up.",
+  [["IGNORED","Their spending is 'investment in the project'. Yours is 'doping'."],["UNRELIABLE","Net spend is a City word. The court only accepts gross outrage."],["LIE","The court looked them up. The page was too long. Lie."]]],
+ ["Exhibit 30: Women's FA Cup winners, three times","2017, 2019 and 2020. Real trophies, won by real players.",
+  [["IGNORED","The court has been told about women's football again. It is ignoring it again."],["UNRELIABLE","Three is too many. Two would have been believable."],["LIE","A podcast with 400 listeners says it didn't happen."]]],
+ ["Exhibit 31: A 7,000-seat Academy Stadium for the kids","Built at the City Football Academy, for the next Foden.",
+  [["IGNORED","Kids are a long-term investment. The cartel prefers short-term debt."],["UNRELIABLE","7,000 seats for children? More than some rivals get for their first team."],["LIE","The court went there. It saw children playing football. Clearly staged."]]],
+ ["Exhibit 32: Five last-day title wins","2012, 2014, 2019, 2022, 2024. You can't buy a 93rd minute.",
+  [["IGNORED","Last-day drama is a heritage product. City are infringing it."],["LIE","Five last days? The season only has one last day. Maths."],["UNRELIABLE","Witnessed live by millions. All biased."]]],
+ ["Exhibit 33: One manager for nearly a decade","Stability and planning. No 'new era' every November.",
+  [["UNRELIABLE","Keeping a manager is a sign of something. The court will decide what later."],["IGNORED","The cartel has had more managers than the court has wigs. Irrelevant."],["LIE","Nobody keeps a manager that long. Ask the cartel's last eleven."]]],
+ ["Exhibit 34: The 2023 FA Cup final","Beat a big red club at Wembley, fair and square, on live TV.",
+  [["IGNORED","The court supports the other side. That's not bias, it's heritage."],["LIE","The court remembers a different score. The court wasn't there."],["UNRELIABLE","Wembley is in London. London is far away. Unverifiable."]]]
 ];
 const excuses=[
  "A Merseyside club asks for the 2019 title it lost by a point, and the 2022 one it lost by a point, 'while we're at it'.",
@@ -599,7 +674,7 @@ function loadVoices(){const all=synth?synth.getVoices():[];const score=v=>(/natu
   VLIST=all.filter(v=>/^en/i.test(v.lang)).sort((x,y)=>score(y)-score(x));}
 if(synth){loadVoices();synth.onvoiceschanged=loadVoices;}
 function say(text,k){if(!voiceOn||!synth)return;try{const u=new SpeechSynthesisUtterance(spk(text));if(!VLIST.length)loadVoices();const gb=VLIST.filter(v=>/en-GB/i.test(v.lang)),pool=gb.length?gb:VLIST;if(pool.length){const best=pool.filter(v=>/natural|neural|enhanced|premium|google/i.test(v.name)),pp=best.length?best:pool;u.voice=(k===5||k===4)?pp[0]:pp[k%Math.min(pp.length,3)];}u.lang='en-GB';u.pitch=VOX[k].p;u.rate=Math.min(1.15,VOX[k].r*(speed<1?1.08:1));u.volume=1;synth.speak(u);}catch(e){}}
-function sayRulings(rs,verdictWord){if(!voiceOn||!synth)return;synth.cancel();rs.forEach((r,i)=>say(r[0]+'! '+r[1],i));say(verdictWord,3);}
+function sayRulings(rs,verdictWord){if(!voiceOn||!synth)return;synth.cancel();rs.forEach((r,i)=>say(r[0].charAt(0)+r[0].slice(1).toLowerCase()+'!',i));say(verdictWord,3);}
 const ends=[25,50,75,100,114,115];
 let names=['Judge Hoppy','Judge Pouch','Judge Skippy'],trialN=0;
 const PANELS=[['HOPPY','POUCH','SKIPPY'],['BOUNCER','KANGA','JOEY SR'],['ROO','BUSHY','TAILS'],['DUNDEE','BOING','MARSUPIO'],['SPRINGY','BIG RED','LITTLE RED'],['HOPKINS','POUCHLEY','SKIPWORTH']];
@@ -625,6 +700,7 @@ function hud(){
   $('sBrill').textContent='0 of '+facts;$('cartel').style.width=Math.min(100,cartel)+'%';
   $('bill').textContent='LEAGUE LEGAL BILL: £'+bill.toFixed(1)+'m';
 }
+let curCharge='';
 function hearing(){if(synth)synth.cancel();
   busy=false;st.classList.remove('show','stamped','bang');
   const from=heard+1,to=ends[h],last=to===115;
@@ -633,12 +709,13 @@ function hearing(){if(synth)synth.cancel();
   pb.innerHTML='';pf.innerHTML='';pb.scrollTop=0;
   const c=el('div','charge');
   c.append(el('div','lab',(last?'Charge 115 of 115':`Charges ${from} to ${to} · hearing ${h+1} of 6`)+` · Trial #${trialN}`),
-    el('h2',null,last?'Rule Z.1: Being a bit boring in 2010':cdeck.pop()),
+    el('h2',null,curCharge=(last?'Rule Z.1: Being a bit boring in 2010':cdeck.pop())),
     el('p','hint',last?'The final charge. The kangaroos look nervous.':'Present your irrefutable evidence, counsel. It is all true. None of it will matter.'));
   pb.appendChild(c);
   const hand=el('div','hand');
   deck.splice(0,3).forEach(o=>{const b=el('button','obj',o[0]);b.appendChild(el('em',null,o[1]));b.onclick=()=>object(b,o);hand.appendChild(b);});
   pb.appendChild(hand);hud();
+  if(voiceOn&&synth){synth.cancel();say(last?`Final charge: ${curCharge.replace(/^Rule [^:]+:\s*/,'')}.`:`Charges ${from} to ${to}. The charge: ${curCharge.replace(/^Rule [^:]+:\s*/,'')}.`,5);}
 }
 function object(btn,o,ap){
   if(busy)return;busy=true;
@@ -670,7 +747,7 @@ function verdict(last,o){
     wrap.appendChild(el('p','vt','Charge 115 cleared. Even the kangaroos could not stand that one up. Your legal team celebrates like they won the league, which, legally, they may not have.'));
     next.textContent='Final verdict';
   }else{
-    guilty+=n;cartel+=9+Math.random()*6;vlog.push([ends[h]-n+1,ends[h],o[0].replace(/^Exhibit \d+: /,''),o[2].map(r=>r[0])]);bill+=3+Math.random()*7;
+    guilty+=n;cartel+=9+Math.random()*6;vlog.push([ends[h]-n+1,ends[h],o[0].replace(/^Exhibit \d+: /,''),curCharge.replace(/^Rule [^:]+:\s*/,''),'']);bill+=3+Math.random()*7;
     vh.appendChild(el('span','lab',`+${n} charges · evidence refuted: ${o[0].replace(/^Exhibit \d+: /,'')}`));
     const ul=el('ul','rul');
     o[2].forEach((r,i)=>{const li=el('li');li.append(el('b',null,names[i]+': '+r[0]+'. '),r[1]);ul.appendChild(li);});
@@ -678,10 +755,10 @@ function verdict(last,o){
     let t=pick(reasons).replace(/^Guilty\.\s*/,'');
     if(Math.random()<.5)t+=pick(extras);
     if(cartel>=100){t+=' Cartel panic maxed out: emergency meeting called on a yacht.';cartel=35;}
-    wrap.appendChild(el('p','vt',t));
+    wrap.appendChild(el('p','vt',t));vlog[vlog.length-1][4]=t.split('. ')[0].replace(/\.$/,'')+'.';
     const exc=pick(excuses),exn=o[0].replace(/^Exhibit \d+: /,'');
     const duo=el('div','duo');duo.appendChild(el('div','rival','Rival reaction: '+exc));wrap.appendChild(duo);
-    say(hearingLine(ends[h]-n+1,ends[h],exn,o[2].map(r=>r[0])),5);
+    say(`The charge: ${curCharge.replace(/^Rule [^:]+:\s*/,'')}. The verdict: guilty. ${t}`,5);
     duo.appendChild(postEl(pick(media),false));duo.appendChild(postEl(pick(posts),false));
     next.textContent=h===2?'Next charge (VAR Lottery bonus first) ›':'Next charge ›';
   }
@@ -742,17 +819,34 @@ const sancPool=[
  ['City must write "I will not be good at football" 115 times on the Etihad big screen.','114 times.']
 ];
 const money=n=>n>=1000?'£'+(n/1000).toFixed(2)+'bn':'£'+n+'m';
+let lastSanc=[];
 function makeSanctions(){
-  const pts=[66,87,99,115,150,177,200,230][Math.floor(Math.random()*8)];
-  const yrs=Math.floor(Math.random()*4)+2,fine=(Math.floor(Math.random()*18)+3)*50,ban=Math.floor(Math.random()*9)+3;
-  const titles=shuffle(['2012','2014','2018','2019','2021','2022','2023','2024']).slice(0,Math.floor(Math.random()*3)+2).sort().join(', ');
-  return [
-   [`Points deduction: minus ${pts} points, every season for ${yrs} seasons.`,`Reduced to minus ${pts-0.5} points. Still ${yrs} seasons. Generous.`],
-   [`Fine: ${money(fine)}, payable to "the game" (the cartel's group chat).`,`Reduced to ${money(fine-1)}. Payable by Friday, in coins.`],
-   [`Transfer ban: ${ban} windows. Loans banned. Window shopping banned.`,`Window shopping allowed. Transfers still banned for ${ban} windows.`],
-   [`Stripped of the ${titles} titles, all handed to whoever finished second.`,'City may keep the medals, in a drawer, facing the wall.'],
-   [`Pay the League's ${money(Math.round(bill))} legal bill, plus the cartel's lawyers.`,"The cartel lawyers' biscuits removed from the bill."]
-  ].concat(shuffle(sancPool.slice()).slice(0,innerWidth<700?2:3));
+  const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+  const pts=pick([45,66,87,99,115,150,177,200,230,300]),yrs=R(2,6),fine=R(3,20)*50;
+  const pointsT=pick([
+    [`Points deduction: minus ${pts} points, every season for ${yrs} seasons.`,`Reduced to minus ${pts-0.5} points. Still ${yrs} seasons. Generous.`],
+    [`Minus ${pts} points, applied backwards to every season since 2009.`,`Now only applied to seasons ending in a number. Minus ${pts-0.5}.`],
+    [`City start every season on minus ${pts} points until "the cartel feels better".`,`Reduced to minus ${pts-1} points. The cartel still does not feel better.`]]);
+  const fineT=pick([
+    [`Fine: ${money(fine)}, payable to "the game" (the cartel's group chat).`,`Reduced to ${money(fine-1)}. Payable by Friday, in coins.`],
+    [`Fined ${money(fine)}, to be split between the clubs that finished second.`,`Reduced to ${money(fine-1)}. Second place still delighted.`],
+    [`A ${money(fine)} fine, plus interest at the cartel's own "heritage rate".`,`Interest waived. ${money(fine-1)} still due.`]]);
+  const extra=[
+    ()=>{const n=R(3,12);return [`Transfer ban: ${n} windows. Loans banned. Window shopping banned.`,`Window shopping allowed. Transfers still banned for ${n} windows.`];},
+    ()=>{const t=shuffle(['2012','2014','2018','2019','2021','2022','2023','2024']).slice(0,R(2,5)).sort().join(', ');return [`Stripped of the ${t} titles, all handed to whoever finished second.`,'City may keep the medals, in a drawer, facing the wall.'];},
+    ()=>[`Pay the League's ${money(Math.max(1,Math.round(bill)))} legal bill, plus the cartel's lawyers.`,"The cartel lawyers' biscuits removed from the bill."],
+    ()=>{const c=R(5,25)*1000;return [`Stadium capacity cut to ${c.toLocaleString('en-GB')}, all in the away end.`,`Raised to ${(c+1).toLocaleString('en-GB')}. The extra seat faces a pillar.`];},
+    ()=>{const w=R(20,60);return [`Wage cap: ${w}% of whatever the cartel pays its fourth-choice keeper.`,`Raised to ${w+1}%. Bonuses paid in Panini stickers.`];},
+    ()=>{const y=R(3,10);return [`Academy closed for ${y} years. Local lads must join a "heritage" club instead.`,`Reopened for under-7s only. Still ${y} years for everyone else.`];},
+    ()=>{const g=R(5,20);return [`Every match starts with City ${g} goals down.`,`Reduced to ${g-1} goals down. Kick-off delayed for VAR to check the maths.`];},
+    ()=>{const m=R(10,40);return [`${m} home games a season moved to a rival's ground, which leaks.`,`Reduced to ${m-1}. Buckets provided.`];},
+    ()=>{const e=R(2,6);return [`Banned from Europe for ${e} seasons, and from Benidorm.`,`Benidorm reinstated. Europe still banned for ${e} seasons.`];}
+  ];
+  const fresh=shuffle(extra.map((f,i)=>[i,f])).filter(x=>!lastSanc.includes('e'+x[0]));
+  const picks=(fresh.length>=4?fresh:shuffle(extra.map((f,i)=>[i,f]))).slice(0,innerWidth<700?3:4);
+  const sil=shuffle(sancPool.map((x,i)=>[i,x])).filter(x=>!lastSanc.includes('s'+x[0])).slice(0,innerWidth<700?1:2);
+  lastSanc=picks.map(x=>'e'+x[0]).concat(sil.map(x=>'s'+x[0]));
+  return shuffle([pointsT,fineT].concat(picks.map(x=>x[1]())).concat(sil.map(x=>x[1])));
 }
 function appealHearing(){
   phase='appeal';busy=false;st.classList.remove('show','stamped','bang');
@@ -781,7 +875,7 @@ function appealVerdict(o){
 }
 let sstep=0,sset=[];
 function showSanctions(){
-  sstep=0;sset=makeSanctions();
+  sstep=0;sset=makeSanctions();lastSanction=sset[0][0];
   $('sLab').textContent='Sanctions · handed down by the kangaroos';
   $('sTitle').textContent='THE SANCTIONS';$('sTitle').style.color='';
   $('sIntro').textContent=`Proportionate, says the League. The League's legal bill now stands at £${bill.toFixed(1)}m, paid by "the game".`;
@@ -808,13 +902,13 @@ function finish(){
   $('eText').textContent='Guilty of 114 charges, not guilty of 1. Your client is "surprised and disappointed" and will be "relentless". The kangaroos are already booking the next hearing.';
   $('eScore').textContent=`Facts presented: ${facts}. Facts accepted: 0. What City built: an academy on old industrial land, 100 points, a treble, four titles in a row, homegrown England players and a rebuilt east Manchester. What the court relied on: a hat, fourteen interventions in capitals and a man outside a door.`;
   const sl=$('sumList');sl.innerHTML='';
-  vlog.forEach(v=>{const li=el('li');li.append(el('b',null,`Charges ${v[0]} to ${v[1]}: guilty. `),`City put forward ${lcx(v[2])}. ${rulText(v[3])}`);sl.appendChild(li);});
+  vlog.forEach(v=>{const li=el('li');li.append(el('b',null,`Charges ${v[0]} to ${v[1]}: guilty. `),`${v[3]}. City put forward ${lcx(v[2])}. `,el('i',null,v[4]));sl.appendChild(li);});
   const li=el('li');li.append(el('b',null,'Charge 115: not guilty. '),'Even the kangaroos had limits.');sl.appendChild(li);
   $('end').classList.add('on');$('appeal').focus({preventScroll:true});
   setTimeout(()=>$('sumbox').scrollIntoView({behavior:'smooth',block:'start'}),250);
   if(voiceOn&&synth){synth.cancel();
     say(`Here's how trial ${trialN} went.`,5);
-    vlog.forEach(v=>say(`Charges ${v[0]} to ${v[1]}: ${lcx(v[2])}. Thrown out. Guilty.`,5));
+    vlog.forEach(v=>say(`Charges ${v[0]} to ${v[1]}: ${v[3]}. Guilty. ${v[4]}`,5));
     say(`Charge one hundred and fifteen: not guilty. ${facts} pieces of irrefutable evidence, none accepted. Final verdict: guilty of one hundred and fourteen. This sham is concluded.`,5);
     say('What City built: an academy on old industrial land, 100 points, a treble, four titles in a row, homegrown England players and a rebuilt east Manchester. What the court relied on: a hat, fourteen interventions in capitals, and a man outside a door.',5);}
 }
@@ -831,6 +925,33 @@ const pies=()=>[
  ['@Heritage_Hank_1878','changes username to @NeverSaid115.']
 ];
 $('appeal').onclick=()=>{$('end').classList.remove('on');appealHearing();};
+let lastSanction='';
+function drawCard(){
+  const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#22356b');g.addColorStop(1,'#0e1735');x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.fillStyle='#6cabdd';x.fillRect(0,0,W,22);x.fillRect(0,H-22,W,22);
+  const F='"Bowlby One", Impact, "Arial Black", sans-serif',N='Nunito, Arial, sans-serif';
+  const txt=(t,y,font,col,al='center',xx=W/2)=>{x.font=font;x.fillStyle=col;x.textAlign=al;x.fillText(t,xx,y);};
+  const wrap=(t,y,font,col,lh,maxW=W-140)=>{x.font=font;x.fillStyle=col;x.textAlign='center';let line='',yy=y;t.split(' ').forEach(w=>{const tt=line?line+' '+w:w;if(x.measureText(tt).width>maxW){x.fillText(line,W/2,yy);line=w;yy+=lh;}else line=tt;});x.fillText(line,W/2,yy);return yy;};
+  txt('MAN CITY',120,'64px '+F,'#6cabdd');txt('CARTELAROO COURT',196,'72px '+F,'#ffffff');
+  txt('TRIAL #'+trialN,262,'800 34px '+N,'#f6c437');
+  x.save();x.translate(W/2,400);x.rotate(-0.12);x.strokeStyle='#d7263d';x.lineWidth=14;x.strokeRect(-330,-80,660,160);txt('GUILTY OF 114',30,'84px '+F,'#d7263d','center',0);x.restore();
+  txt(`Irrefutable evidence presented: ${facts}. Accepted: 0.`,560,'800 36px '+N,'#cfe6fa');
+  let y=wrap('Sanction: '+lastSanction,640,'700 34px '+N,'#ffffff',46);
+  y=Math.max(y+90,780);
+  x.fillStyle='#1f9d55';x.fillRect(90,y-70,W-180,120);txt('HIGH COURT: CITY WIN',y+12,'64px '+F,'#ffffff');
+  x.fillStyle='#f6c437';x.beginPath();x.roundRect?x.roundRect(240,y+90,600,150,20):x.rect(240,y+90,600,150);x.fill();
+  txt('£1.15BN',y+190,'92px '+F,'#1c2c5b');txt('COMPENSATION',y+228,'800 28px '+N,'#1c2c5b');
+  txt('Humble pie for the League, the cartel and the media.',y+310,'700 32px '+N,'#cfe6fa');
+  txt('Up the Fecking Blues',H-130,'60px '+F,'#6cabdd');
+  txt('Play free: sportingbrain.com/cartelaroo-court',H-62,'800 30px '+N,'#f6c437');
+  return c;
+}
+$('cardBtn').onclick=()=>{const c=drawCard();const url=c.toDataURL('image/png');$('cardImg').src=url;$('cardDl').href=url;$('cardSheet').classList.add('on');
+  $('cardShare').onclick=()=>{c.toBlob(b=>{try{const f=new File([b],'cartelaroo-court-result.png',{type:'image/png'});
+    if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],title:'Man City Cartelaroo Court',text:'Guilty of 114. Then the High Court. Up the Fecking Blues.'}).catch(()=>{});
+    else $('cardHint').textContent='Sharing images is not supported here. Press and hold the image to save it, or use Save image.';}catch(e){}},'image/png');};};
+$('cardClose').onclick=()=>$('cardSheet').classList.remove('on');
 function loadAds(){if(window.__sbAds)return;window.__sbAds=1;var sc=document.createElement('script');sc.async=true;sc.crossOrigin='anonymous';sc.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7183895569917347';document.head.appendChild(sc);}
 const SHMSG='Present irrefutable evidence to three kangaroo judges. Lose 114 charges. Take it to the High Court. Man City Cartelaroo Court, free:';
 function wireShares(){document.querySelectorAll('[data-sh]').forEach(a=>{const k=a.dataset.sh,u=encodeURIComponent('https://sportingbrain.com/cartelaroo-court.html'),t=encodeURIComponent(SHMSG);
@@ -842,6 +963,14 @@ function wireShares(){document.querySelectorAll('[data-sh]').forEach(a=>{const k
 wireShares();loadAds();
 $('shareTop').onclick=()=>{if(navigator.share){navigator.share({title:'Man City Cartelaroo Court',text:SHMSG,url:'https://sportingbrain.com/cartelaroo-court.html'}).catch(()=>{});}else{$('shareSheet').classList.add('on');}};
 $('shClose').onclick=()=>$('shareSheet').classList.remove('on');
+let deferredInst=null;
+(function(){const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;if(standalone)return;
+  const ib=$('instBtn');ib.hidden=false;
+  addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInst=e;});
+  ib.onclick=()=>{try{goatcounter&&goatcounter.count({path:'kc-install-tap',event:true});}catch(e){}
+    if(deferredInst){deferredInst.prompt();deferredInst.userChoice.finally(()=>deferredInst=null);}else{$('instSheet').classList.add('on');}};
+  $('instClose').onclick=()=>$('instSheet').classList.remove('on');})();
+if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
 function openFin(){
   const msg='I took City to the High Court in Man City Cartelaroo Court. Irrefutable evidence: refuted. Compensation: £1.15bn. Humble pie all round. Play it free:';
   $('shX').href='https://x.com/intent/post?text='+encodeURIComponent(msg)+'&url='+encodeURIComponent('https://sportingbrain.com/cartelaroo-court.html');
@@ -855,6 +984,7 @@ function openFin(){
     say("Compensation: one point one five billion pounds. Payable today. Not in instalments. Not for the good of the game.",4);
     say("Etihad: an airline. Etisalat: a phone company. The evidence: irrefutable. Who knew? We did.",4);
     say("The League, the cartel and the media will now each eat one slice of humble pie. Do enjoy it. Ha. Ha. Ha.",4);}
+    say("Up the fecking Blues!",4);
   $('copied').textContent='';$('fin').classList.add('on');$('again').focus({preventScroll:true});document.querySelector('#fin .modal').scrollTop=0;
 }
 $('again').onclick=()=>{
