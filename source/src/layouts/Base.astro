@@ -11,8 +11,8 @@ import '../styles/editorial.css';
 import fBS900 from '@fontsource/big-shoulders-display/files/big-shoulders-display-latin-900-normal.woff2?url';
 import fBS800 from '@fontsource/big-shoulders-display/files/big-shoulders-display-latin-800-normal.woff2?url';
 import fSS from '@fontsource-variable/source-serif-4/files/source-serif-4-latin-opsz-normal.woff2?url';
-interface Props { title: string; description: string; page?: string; wide?: boolean; image?: string; type?: string; noindex?: boolean; noads?: boolean; }
-const { title, description, page = '', wide = false, image, type = 'website', noindex = false, noads = false } = Astro.props;
+interface Props { title: string; description: string; page?: string; wide?: boolean; image?: string; type?: string; noindex?: boolean; noads?: boolean; extraLd?: object[]; }
+const { title, description, page = '', wide = false, image, type = 'website', noindex = false, noads = false, extraLd = [] } = Astro.props;
 import ADS from '../data/ads.json';
 import AN from '../data/analytics.json';
 import { amz, picksFor } from '../data/shop.js';
@@ -94,7 +94,7 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Sport
 <link rel="manifest" href={`${base}manifest.webmanifest`}>
 <link rel="apple-touch-icon" href={`${base}assets/apple-touch-icon.png`}>
 <link rel="icon" href={`${base}assets/mark.svg`} type="image/svg+xml">
-<script type="application/ld+json" set:html={JSON.stringify(crumbs ? [...ld, crumbs] : ld)} />
+<script type="application/ld+json" set:html={JSON.stringify([...ld, ...(crumbs ? [crumbs] : []), ...extraLd])} />
 {adsOn && !isGamePage && <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADS.client}`} crossorigin="anonymous"></script>}
 {adsOn && isGamePage && <script is:inline define:vars={{ adClient: ADS.client }}>window.SB_loadAds=function(){if(window.__sbAds)return;window.__sbAds=1;var s=document.createElement('script');s.async=true;s.crossOrigin='anonymous';s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='+adClient;document.head.appendChild(s);};</script>}
 {adsOn && <script is:inline>window.SB_ADS=true;document.addEventListener('DOMContentLoaded',()=>setTimeout(()=>document.querySelectorAll('ins.adsbygoogle:not([data-adsbygoogle-status])').forEach(()=>{try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){}}),50));</script>}

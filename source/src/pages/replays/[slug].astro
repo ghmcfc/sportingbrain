@@ -15,9 +15,14 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 import { photoFor as _pf } from '../../scripts/photos.js';
 const _feedsAll = import.meta.glob('../../data/feeds/cricket/*.json', { eager: true });
 const _venue = sl => { const f = Object.entries(_feedsAll).find(([k]) => k.endsWith(`/${sl}.json`)); return f ? f[1].default.venue || '' : ''; };
+const COMP = { cwc: 'Cricket World Cup', wwc: "Women's Cricket World Cup", t20wc: 'T20 World Cup', wt20: "Women's T20 World Cup" };
+const [cp, yr] = r.slug.split('-');
+const teams = r.title.split(': ').pop();
+const seoTitle = `${yr} ${COMP[cp] || 'World Cup'} Final Replay: ${teams} | SportingBrain`;
+const seoDesc = `Replay the ${yr} ${COMP[cp] || 'World Cup'} final ball by ball. ${r.teaser}`;
 const MORE = REPLAYS.filter(x => x.slug !== r.slug).slice(0, 3).map(x => ({ x, v: _venue(x.slug), p: _pf(_venue(x.slug) + ' ' + x.title, 'Cricket', x.slug.length) }));
 ---
-<Base title={(r.title + ' | Replay').length <= 60 ? `${r.title} | Replay` : r.title} description={`${r.teaser} Replay every ball, with the live scoreboard, worm chart and every wicket.`} wide>
+<Base title={seoTitle} description={seoDesc} wide>
   <article class="replay">
     <span class="tag" style="background:#2E7D32">Cricket replay · ball by ball</span>
     <h1>{r.title}</h1>

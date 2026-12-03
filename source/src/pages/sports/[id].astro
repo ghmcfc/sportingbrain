@@ -8,17 +8,33 @@ const { g } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const credit = D.SB_CREDIT(g.name);
 const img = D.SB_PHOTO(g.name, 1600);
+// Search: people type "what is curling", so title and H1 answer that question directly.
+const keepCase = ['formula-1', 'american-football', 'gaelic-football'];
+const q = keepCase.includes(g.id) ? g.name : g.name.charAt(0).toLowerCase() + g.name.slice(1);
+const tc = g.name.replace(/\b[a-z]/g, c => c.toUpperCase());
+const seoTitle = `What Is ${tc}? Rules and Scoring Explained | SportingBrain`;
+const seoDesc = `What is ${q}? ${g.line} Rules, scoring and the greats, explained simply.`;
+const pageUrl = new URL(`${base}sports/${g.id}.html`, Astro.site).href;
+const extraLd = [
+  { '@context': 'https://schema.org', '@type': 'Article', headline: `What is ${q}? How ${q} works, rules and scoring`, description: g.line, mainEntityOfPage: pageUrl, author: { '@type': 'Organization', name: 'SportingBrain' }, publisher: { '@type': 'Organization', name: 'SportingBrain' }, ...(credit && img ? { image: new URL(img, Astro.site).href } : {}) },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
+    [`What is ${q}?`, `${g.line} ${g.how[0]}`],
+    [`How does scoring work in ${q}?`, g.scoring],
+    [`What formats of ${q} are there?`, g.formats.join(' ')],
+    [`When is ${q} on?`, g.events.map(e => `${e[0]}: ${e[1]}`).join(' ')],
+  ].map(([n, a]) => ({ '@type': 'Question', name: n, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+];
 const others = GUIDES.filter(x => x.id !== g.id).sort(() => 0).slice(0, 4);
 ---
-<Base title={`${g.name}: how it really works | SportingBrain`} description={`${g.line} Rules, scoring, what the experts watch for, the greats and the big events.`} image={credit && img ? new URL(img, Astro.site).href : undefined} type="article" wide>
+<Base title={seoTitle} description={seoDesc} extraLd={extraLd} image={credit && img ? new URL(img, Astro.site).href : undefined} type="article" wide>
   <article class="sg">
     <header class="fb-hero guide-hero" style={img ? `--hero:url('${img}')` : ''}>
       <span class="tag" style="background:var(--gold);color:#14254a">Sport guide</span>
-      <h1>{g.name}</h1><p class="fb-stand">{g.line}</p>
+      <h1>What is {q}?</h1><p class="fb-stand">{g.line}</p>
     </header>
     {credit && <p class="photo-credit">Photo: {credit.what}. <a href={credit.url} target="_blank" rel="noopener">{credit.by} / Wikimedia Commons</a></p>}
     <nav class="sg-tabs" aria-label="Sections">
-      <a href="#how">How it works</a><a href="#watch">What to watch for</a><a href="#greats">The greats</a><a href="#terms">Talk like an expert</a><a href="#when">When it's on</a><a href="#play">Get involved</a>
+      <a href="#how">How it works</a><a href="#faq">FAQs</a><a href="#watch">What to watch for</a><a href="#greats">The greats</a><a href="#terms">Talk like an expert</a><a href="#when">When it's on</a><a href="#play">Get involved</a>
     </nav>
     <div class="fb-grid">
       <div class="fb-body">
@@ -41,6 +57,15 @@ const others = GUIDES.filter(x => x.id !== g.id).sort(() => 0).slice(0, 4);
         <div class="card" style="margin-top:12px"><b>Think you know it?</b><p class="small">Try today's Beat the Brain on Expert.</p><a class="btn" href={`${base}daily.html?level=4`}>Play on Expert</a></div>
       </aside>
     </div>
+    <section class="sg-faq" id="faq">
+      <h2>{g.name}: quick answers</h2>
+      <div class="sg-terms">
+      <details class="card" open><summary>What is {q}?</summary><p>{g.line} {g.how[0]}</p></details>
+      <details class="card"><summary>How does scoring work in {q}?</summary><p>{g.scoring}</p></details>
+      <details class="card"><summary>What formats of {q} are there?</summary><p>{g.formats.join(' ')}</p></details>
+      <details class="card"><summary>When is {q} on?</summary><p>{g.events.map(e => `${e[0]}: ${e[1]}`).join(' ')}</p></details>
+      </div>
+    </section>
     <div class="sec"><h2>More guides</h2><a href={`${base}sports.html`}>All</a></div>
     <div class="next3">{others.map(x => <a href={`${base}sports/${x.id}.html`}>{x.name}</a>)}</div>
   </article>
