@@ -702,7 +702,7 @@ const ticker=[
 ];
 const whispers=[["Same time next week?","Bring the Super League folder."],["Has anyone told the regulator?","No? Good."],["Vote it through before","City's lawyers wake up."],["Our sponsors are 'heritage'.","Theirs are 'suspicious'."],["Delete this meeting","from the minutes. What minutes?"],["Shall we invite City?","(prolonged laughter)"],["Send another intervention.","Capitals this time."],["Who's paying the lawyers?","The game, obviously."],["Get the broadcaster","to stand outside again."],["Project Big Picture 2?","Shh. The kangaroos can hear."]];
 $('tick').textContent=shuffle(ticker.slice()).join('   ●   ');
-requestAnimationFrame(()=>{const tk=$('tick');const px=tk.scrollWidth||4000;tk.style.animationDuration=Math.max(20,Math.round(px/140))+'s';});
+requestAnimationFrame(()=>{const tk=$('tick');const px=tk.scrollWidth||4000;tk.style.animationDuration=Math.max(12,Math.round(px/260))+'s';});
 let wi=0;const wsp=document.querySelectorAll('#wh tspan');
 function whisper(){const w=whispers[wi++%whispers.length];wsp[0].textContent=w[0];wsp[1].textContent=w[1];}
 whisper();setInterval(whisper,4200);
