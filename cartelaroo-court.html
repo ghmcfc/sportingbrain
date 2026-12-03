@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Man City Cartelaroo Court | SportingBrain</title>
+<meta name="description" content="The free satirical game for City fans. Present irrefutable evidence to three kangaroo judges, lose 114 charges, appeal, then take it to the High Court. Free on your phone.">
+<link rel="canonical" href="https://sportingbrain.com/cartelaroo-court.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website"><meta property="og:site_name" content="SportingBrain">
+<meta property="og:title" content="Man City Cartelaroo Court">
+<meta property="og:description" content="Irrefutable evidence. Three kangaroo judges. 114 guilty verdicts. Then the High Court. A free satirical game.">
+<meta property="og:url" content="https://sportingbrain.com/cartelaroo-court.html"><meta property="og:image" content="https://sportingbrain.com/og/cartelaroo-court.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@_sportingbrain">
+<meta name="theme-color" content="#1c2c5b">
+<script data-goatcounter="https://sportingbrain.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tabloid courtroom farce, loud and grinning
+   IDEA: a rigged TV court show, one screen like a console game
+   PICTURE: navy panelled court, sky-blue drapes, three robed kangaroo judges, a public gallery, a slamming GUILTY stamp
+   COLOUR and TYPE: navy, sky blue, wood, scorecard gold, cartel red; Bowlby One + Nunito
+   LAYOUT: 100dvh grid - HUD strip, stage, action panel (scrolls inside only if needed), ticker */
+:root{color-scheme:light dark;--navy:#1c2c5b;--sky:#6cabdd;--gold:#f6c437;--red:#d7263d;
+--bg:light-dark(#dfeefa,#0b1430);--ink:light-dark(#0f1f45,#eef4fb);--card:light-dark(#fff,#16244a);--line:light-dark(#1c2c5b,#3c5594);--soft:light-dark(#eaf3fb,#1d2d5a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 Nunito,system-ui,sans-serif;overflow:hidden}
+.app{height:100dvh;max-width:1100px;margin:0 auto;display:grid;grid-template-rows:auto auto minmax(0,1fr);gap:8px;
+padding:max(8px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) 46px max(10px,env(safe-area-inset-left))}
+.big,h1,h2{font-family:"Bowlby One",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+h1{font-size:clamp(17px,2.4vw,24px);color:light-dark(var(--navy),#cfe6fa);margin-right:auto}
+.sbhome{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--navy);color:var(--gold);font-family:"Bowlby One",sans-serif;text-decoration:none;font-size:14px}
+.share a{text-decoration:none}
+.amz{list-style:none;padding:0;margin:8px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.amz a{display:block;background:var(--soft);border-radius:10px;padding:8px 10px;color:inherit;text-decoration:none;font-size:13px;font-weight:700;min-height:44px}.amz b{display:block;font-size:14px}
+.adbox{min-height:100px;margin:8px 0}.adbox span{font-size:11px;opacity:.6}
+@media(max-width:700px){.amz{grid-template-columns:1fr}}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{background:var(--card);border:2px solid var(--line);border-radius:999px;padding:3px 10px;font-weight:800;font-size:13px;white-space:nowrap}
+.vbtn{font:inherit;font-weight:800;font-size:13px;color:var(--ink);cursor:pointer;min-height:32px}.vbtn[aria-pressed=false]{opacity:.6}
+.chip b{font-family:"Bowlby One",sans-serif;font-weight:400}
+.meter{display:inline-block;width:54px;height:9px;border-radius:9px;background:var(--soft);vertical-align:middle;overflow:hidden;margin-left:4px}
+.meter i{display:block;height:100%;width:0;background:var(--red);transition:width .5s}
+.stage{position:relative;height:min(37dvh,calc((min(100vw,1100px) - 20px)/2.25));border-radius:16px;overflow:hidden;background:#14214a;box-shadow:0 5px 0 var(--navy)}
+.stage svg{position:absolute;inset:0;width:100%;height:100%}
+.hop{transform-box:fill-box;transform-origin:50% 100%}
+.hopping .hop{animation:hop var(--t,.45s) ease-in-out 2}
+.hopping .hop:nth-child(2){animation-delay:.08s}.hopping .hop:nth-child(3){animation-delay:.16s}
+@keyframes hop{0%,100%{transform:translateY(0)}45%{transform:translateY(-30px)}}
+.sc{opacity:0;transition:opacity .2s}.show .sc{opacity:1}
+#gavel{transform-box:fill-box;transform-origin:10% 50%}
+.bang #gavel{animation:bang .3s ease-in 2}
+@keyframes bang{50%{transform:rotate(-38deg)}}
+#stamp{opacity:0;transform-box:fill-box;transform-origin:center}
+.stamped #stamp{animation:stamp .35s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes stamp{0%{opacity:0;transform:scale(2.4) rotate(-14deg)}100%{opacity:.95;transform:scale(1) rotate(-10deg)}}
+.panel{background:var(--card);border:3px solid var(--line);border-radius:16px;box-shadow:0 5px 0 var(--navy);display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.pbody{overflow-y:auto;padding:12px 14px;flex:1;min-height:0}
+.pfoot{padding:10px 14px;border-top:2px solid var(--soft);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pfoot:empty{display:none}
+.lab{font-weight:900;color:var(--red);font-size:13px}
+.charge h2{font-size:clamp(17px,2.4vw,23px);margin:2px 0 4px;text-wrap:balance}
+.hint{margin:0;font-size:13px;opacity:.75;font-weight:700}
+.hand{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.obj{font:inherit;font-weight:900;font-size:15px;line-height:1.25;color:#0f1f45;text-align:left;cursor:pointer;min-height:44px;
+background:linear-gradient(#fff,#eaf3fb);border:3px solid var(--navy);border-radius:14px;padding:10px 12px;box-shadow:0 4px 0 var(--navy);transition:transform .12s;position:relative}
+.obj::before{content:"IRREFUTABLE EVIDENCE";position:absolute;top:-9px;right:10px;background:#1f9d55;color:#fff;font-size:10px;padding:1px 7px;border-radius:9px;letter-spacing:.02em}
+.obj:hover{transform:translateY(-3px)}.obj:focus-visible{outline:4px solid var(--gold);outline-offset:2px}
+.obj:disabled{opacity:.45;cursor:default;transform:none}
+.obj em{display:block;font-style:normal;font-weight:700;font-size:12.5px;opacity:.7;margin-top:4px}
+.vhead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.vhead .big{font-size:clamp(28px,5vw,40px);color:var(--red)}
+.ng .vhead .big{color:#1f9d55}
+.rul{list-style:none;margin:8px 0;padding:0;display:grid;gap:5px}
+.rul li{background:var(--soft);border-left:5px solid var(--red);border-radius:8px;padding:6px 10px;font-size:14px}
+.rul b{color:var(--red)}
+.vt{margin:6px 0;font-size:14px}
+.rival{background:var(--red);color:#fff;border-radius:10px;padding:8px 10px;font-weight:800;font-size:14px;margin:6px 0}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:start}.duo .rival{grid-column:1/-1}.duo>*{margin:0!important}
+@media(max-width:700px){.duo{grid-template-columns:1fr}}
+.post{background:#fff;color:#0f1419;border:1px solid #cfd9e6;border-radius:12px;padding:8px 10px;font-size:14px;margin-top:6px}
+.post b{font-size:13px}.post b span{font-weight:600;opacity:.6}
+.post small{display:block;margin-top:4px;opacity:.6;font-size:12px}
+.btn{font:inherit;font-weight:900;font-size:16px;min-height:44px;padding:8px 20px;border-radius:999px;border:0;cursor:pointer;background:var(--gold);color:#1a1a1a;box-shadow:0 4px 0 #a07c12}
+.btn:focus-visible{outline:4px solid var(--sky);outline-offset:3px}
+.btn.alt{background:#fff;color:var(--navy);box-shadow:0 4px 0 #9aa9c7}
+.overlay{position:fixed;inset:0;background:rgba(8,14,34,.86);display:none;place-items:center;padding:14px;z-index:5}
+.overlay.on{display:grid}
+.modal{background:var(--card);color:var(--ink);border-radius:20px;padding:20px;max-width:540px;width:100%;box-shadow:0 8px 0 var(--navy);max-height:90dvh;overflow:auto}
+.modal h2{font-size:clamp(24px,5vw,34px);color:var(--red);margin-bottom:8px}
+.modal p{margin:6px 0}
+.wheel{width:min(220px,58vw);aspect-ratio:1;border-radius:50%;margin:12px auto;border:7px solid var(--navy);
+background:conic-gradient(var(--gold) 0 30deg,var(--red) 30deg 60deg,#fff 60deg 90deg,var(--red) 90deg 120deg,#fff 120deg 150deg,var(--red) 150deg 180deg,#fff 180deg 210deg,var(--red) 210deg 240deg,#fff 240deg 270deg,var(--red) 270deg 300deg,#fff 300deg 330deg,var(--red) 330deg 360deg);transition:transform 3s cubic-bezier(.17,.67,.2,1)}
+.pin{width:0;height:0;border:14px solid transparent;border-top:22px solid var(--navy);margin:0 auto -12px;position:relative;z-index:2}
+.wres{text-align:center;font-family:"Bowlby One",sans-serif;font-size:21px;min-height:30px}
+.modal.wide{max-width:860px;padding:16px}
+.fscene{max-width:min(100%,calc(40dvh*800/340));margin:8px auto!important;border-radius:14px;overflow:hidden;border:3px solid var(--navy);margin:8px 0}
+.fscene svg{display:block;width:100%;height:auto}
+.plane{animation:fly 7s linear infinite}
+@keyframes fly{from{transform:translate(-160px,52px)}to{transform:translate(960px,40px)}}
+.waves{animation:blink 1s steps(2) infinite}@keyframes blink{50%{opacity:.2}}
+.lol use{transform-box:fill-box;transform-origin:50% 100%;animation:lol .5s ease-in-out infinite alternate}
+.lol use:nth-child(2){animation-delay:.15s}.lol use:nth-child(3){animation-delay:.3s}
+@keyframes lol{to{transform:translateY(-8px) rotate(3deg)}}
+.stack{transform-box:fill-box;transform-origin:50% 100%;animation:grow .9s cubic-bezier(.2,1.4,.4,1)}
+@keyframes grow{from{transform:scaleY(0)}to{transform:none}}
+.slist{list-style:none;margin:8px 0;padding:0;display:grid;gap:6px}
+.slist li{background:var(--soft);border-left:5px solid var(--red);border-radius:8px;padding:7px 10px;font-weight:800;font-size:14px}
+.slist s{opacity:.55;font-weight:700}.slist ins{text-decoration:none;color:#1f9d55;display:block;font-weight:900}
+.pie{margin:6px 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.pie li{background:var(--soft);border-left:5px solid #1f9d55;border-radius:8px;padding:6px 10px;font-size:14px}
+.pie b{color:#1f9d55}
+@media(max-width:700px){.pie{grid-template-columns:1fr}.modal.wide{padding:12px}}
+@media(prefers-reduced-motion:reduce){.plane,.waves,.lol use,.stack{animation:none}.plane{transform:translate(400px,46px)}}
+.sanction{background:var(--soft);border-radius:12px;padding:10px 12px;margin:10px 0;font-weight:800}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ticker{position:fixed;left:0;right:0;bottom:0;height:38px;padding-bottom:env(safe-area-inset-bottom);background:var(--red);color:#fff;display:flex;align-items:center;overflow:hidden;z-index:4;font-weight:900;font-size:14px}
+.ticker b{flex:none;background:#fff;color:var(--red);height:100%;display:grid;place-items:center;padding:0 12px;font-family:"Bowlby One",sans-serif;font-weight:400;z-index:1}
+.ticker div{white-space:nowrap;animation:roll 110s linear infinite;padding-left:100%}
+@keyframes roll{to{transform:translateX(-100%)}}
+.fine{font-size:12px;opacity:.75}
+@media(max-width:700px){
+ body{font-size:14px}.app{gap:6px}
+ .chip{font-size:12px;padding:2px 8px}.meter{width:40px}
+ .hand{grid-template-columns:1fr;gap:8px;margin-top:8px}
+ .obj{padding:8px 10px;font-size:14px}.obj em{font-size:12px;margin-top:2px}
+}
+@media(max-height:560px){.obj em{display:none}}
+@media(prefers-reduced-motion:reduce){.hopping .hop,.ticker div,.bang #gavel{animation:none}.stamped #stamp{animation:none;opacity:.95}.wheel{transition:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="top">
+  <a class="sbhome" href="/" aria-label="SportingBrain home">SB</a><h1 id="title">Man City Cartelaroo Court</h1>
+  <div class="chips"><button class="chip vbtn" id="vbtn" type="button" aria-pressed="true">Voices on</button>
+    <span class="chip">Charges <b id="sCharge">0/115</b></span>
+    <span class="chip">Guilty <b id="sGuilty">0</b></span>
+    <span class="chip">Evidence accepted <b id="sBrill">0 of 0</b></span>
+    <span class="chip">Cartel panic<span class="meter"><i id="cartel"></i></span></span>
+  </div>
+</div>
+
+<div class="stage" id="stage">
+<svg viewBox="0 0 900 400" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Three kangaroo judges in wigs and black robes behind a high bench, a secret meeting room window, and a public gallery">
+<defs>
+  <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22356b"/><stop offset="1" stop-color="#121d40"/></linearGradient>
+  <radialGradient id="spot" cx=".5" cy=".35" r=".55"><stop offset="0" stop-color="#fff6d6" stop-opacity=".35"/><stop offset="1" stop-color="#fff6d6" stop-opacity="0"/></radialGradient>
+  <linearGradient id="wd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a8703f"/><stop offset="1" stop-color="#5a3216"/></linearGradient>
+  <linearGradient id="drape" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4f8fc4"/><stop offset=".5" stop-color="#8cc6ee"/><stop offset="1" stop-color="#4f8fc4"/></linearGradient>
+  <radialGradient id="fur" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#e0a56a"/><stop offset="1" stop-color="#a86a35"/></radialGradient>
+  <symbol id="roo" viewBox="-90 -140 180 250">
+    <ellipse cx="-16" cy="-98" rx="10" ry="26" fill="#b5773f" transform="rotate(-16 -16 -98)"/>
+    <ellipse cx="16" cy="-98" rx="10" ry="26" fill="#b5773f" transform="rotate(16 16 -98)"/>
+    <ellipse cx="-16" cy="-98" rx="4" ry="16" fill="#f0b9a0" transform="rotate(-16 -16 -98)"/>
+    <ellipse cx="16" cy="-98" rx="4" ry="16" fill="#f0b9a0" transform="rotate(16 16 -98)"/>
+    <path d="M-56 110 Q-60 10 -30 -14 L30 -14 Q60 10 56 110Z" fill="#111827"/>
+    <path d="M-30 -14 Q-8 30 -4 110 L4 110 Q8 30 30 -14Z" fill="#1f2937"/>
+    <path d="M-10 -14 L-4 12 L4 12 L10 -14Z" fill="#fff"/>
+    <ellipse cx="0" cy="-56" rx="33" ry="29" fill="url(#fur)"/>
+    <ellipse cx="0" cy="-38" rx="20" ry="15" fill="#efcfa6"/>
+    <ellipse cx="0" cy="-46" rx="7.5" ry="5.5" fill="#2a1a10"/>
+    <ellipse cx="-12" cy="-63" rx="5.5" ry="6" fill="#fff"/><ellipse cx="12" cy="-63" rx="5.5" ry="6" fill="#fff"/>
+    <circle cx="-11" cy="-62" r="3.4" fill="#2a1a10"/><circle cx="13" cy="-62" r="3.4" fill="#2a1a10"/>
+    <path d="M-20 -73 L-5 -70 M20 -73 L5 -70" stroke="#5a3216" stroke-width="3" stroke-linecap="round"/>
+    <path d="M-9 -30 Q0 -26 9 -30" stroke="#2a1a10" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <path d="M-35 -72 Q-32 -102 0 -104 Q32 -102 35 -72 Q20 -88 0 -88 Q-20 -88 -35 -72Z" fill="#f4f1ea"/>
+    <g fill="#f4f1ea" stroke="#c9c1b0" stroke-width="1.5">
+      <circle cx="-38" cy="-66" r="8"/><circle cx="-40" cy="-52" r="8"/><circle cx="-39" cy="-38" r="8"/><circle cx="-37" cy="-24" r="7"/>
+      <circle cx="38" cy="-66" r="8"/><circle cx="40" cy="-52" r="8"/><circle cx="39" cy="-38" r="8"/><circle cx="37" cy="-24" r="7"/>
+    </g>
+  </symbol>
+  <symbol id="fan" viewBox="-30 -40 60 80"><circle cx="0" cy="-16" r="15" fill="#0b1226"/><path d="M-26 40 Q-26 2 0 2 Q26 2 26 40Z" fill="#0b1226"/><rect x="-16" y="4" width="32" height="7" rx="3" fill="#6cabdd"/></symbol>
+</defs>
+<rect x="-600" width="2100" height="400" fill="url(#wall)"/>
+<g fill="#2b4180" opacity=".5"><rect x="-260" y="90" width="150" height="150" rx="6"/><rect x="1010" y="90" width="150" height="150" rx="6"/></g>
+<g fill="#2b4180" opacity=".7"><rect x="120" y="90" width="150" height="150" rx="6"/><rect x="375" y="100" width="150" height="140" rx="6"/><rect x="630" y="90" width="150" height="150" rx="6"/></g>
+<path d="M0 0 H90 Q70 120 96 250 Q40 270 0 262Z" fill="url(#drape)"/>
+<path d="M900 0 H810 Q830 120 804 250 Q860 270 900 262Z" fill="url(#drape)"/>
+<rect x="-600" width="2100" height="20" fill="#4f8fc4"/>
+<rect x="-600" y="340" width="2100" height="60" fill="#0e1735"/>
+<rect width="900" height="400" fill="url(#spot)"/>
+<g id="meet">
+  <rect x="104" y="28" width="230" height="58" rx="6" fill="#0d1530" stroke="#f6c437" stroke-width="2"/>
+  <rect x="112" y="36" width="214" height="42" rx="4" fill="#3a1a22"/>
+  <g fill="#d7263d"><circle cx="140" cy="56" r="10"/><rect x="128" y="64" width="24" height="14" rx="5"/><circle cx="182" cy="54" r="10"/><rect x="170" y="62" width="24" height="16" rx="5"/><circle cx="224" cy="56" r="10"/><rect x="212" y="64" width="24" height="14" rx="5"/><circle cx="266" cy="54" r="10"/><rect x="254" y="62" width="24" height="16" rx="5"/></g>
+  <rect x="290" y="50" width="30" height="20" rx="2" fill="#f6c437"/><text x="305" y="63" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="7" fill="#1c2c5b">SUPER</text>
+  <text x="219" y="100" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="11" fill="#f6c437">PRIVATE MEETING · NO MINUTES</text>
+</g>
+<rect x="355" y="28" width="190" height="34" rx="6" fill="#f6c437"/>
+<text x="450" y="51" text-anchor="middle" fill="#1c2c5b" font-family="Bowlby One,sans-serif" font-size="15" id="sign">INDEPENDENT* COMMISSION</text>
+<text x="450" y="76" text-anchor="middle" fill="#cfe6fa" font-family="Nunito,sans-serif" font-weight="900" font-size="11">*independence sold separately</text>
+<g id="whisper">
+  <rect x="566" y="28" width="232" height="56" rx="10" fill="#fff" stroke="#f6c437" stroke-width="3"/>
+  <path d="M580 82 L566 98 L604 82Z" fill="#fff"/>
+  <text id="wh" x="682" y="51" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="13" fill="#1c2c5b"><tspan x="682"></tspan><tspan x="682" dy="17"></tspan></text>
+</g>
+<g id="judges">
+  <g class="hop"><use href="#roo" x="110" y="96" width="160" height="222"/></g>
+  <g class="hop"><use href="#roo" x="370" y="88" width="160" height="222"/></g>
+  <g class="hop"><use href="#roo" x="630" y="96" width="160" height="222"/></g>
+</g>
+<g id="cards">
+  <g class="sc"><rect x="110" y="104" width="160" height="40" rx="6" fill="#fff" stroke="#d7263d" stroke-width="4"/><text x="190" y="132" text-anchor="middle" font-family="Bowlby One,sans-serif" font-size="17" fill="#d7263d"></text></g>
+  <g class="sc"><rect x="370" y="96" width="160" height="40" rx="6" fill="#fff" stroke="#d7263d" stroke-width="4"/><text x="450" y="124" text-anchor="middle" font-family="Bowlby One,sans-serif" font-size="17" fill="#d7263d"></text></g>
+  <g class="sc"><rect x="630" y="104" width="160" height="40" rx="6" fill="#fff" stroke="#d7263d" stroke-width="4"/><text x="710" y="132" text-anchor="middle" font-family="Bowlby One,sans-serif" font-size="17" fill="#d7263d"></text></g>
+</g>
+<rect x="40" y="262" width="820" height="88" rx="6" fill="url(#wd)"/>
+<rect x="30" y="254" width="840" height="14" rx="4" fill="#c08550"/>
+<g fill="#4a2810" opacity=".5"><rect x="110" y="282" width="160" height="56" rx="5"/><rect x="370" y="282" width="160" height="56" rx="5"/><rect x="630" y="282" width="160" height="56" rx="5"/></g>
+<g font-family="Bowlby One,sans-serif" font-size="13" fill="#f6c437" text-anchor="middle"><text x="190" y="300" class="np">HOPPY</text><text x="450" y="300" class="np">POUCH</text><text x="710" y="300" class="np">SKIPPY</text></g>
+<text x="450" y="328" text-anchor="middle" fill="#fff" font-family="Bowlby One,sans-serif" font-size="17" id="bill">LEAGUE LEGAL BILL: £0.0m</text>
+<g id="gavel" transform="translate(556 240)"><rect x="0" y="-4" width="70" height="9" rx="4" fill="#3b2412"/><rect x="56" y="-16" width="26" height="32" rx="5" fill="#5c3417"/></g>
+<g>
+  <use href="#fan" x="20" y="340" width="60" height="80"/><use href="#fan" x="95" y="350" width="60" height="80"/><use href="#fan" x="170" y="338" width="60" height="80"/>
+  <use href="#fan" x="245" y="352" width="60" height="80"/><use href="#fan" x="320" y="342" width="60" height="80"/><use href="#fan" x="520" y="342" width="60" height="80"/>
+  <use href="#fan" x="595" y="352" width="60" height="80"/><use href="#fan" x="670" y="338" width="60" height="80"/><use href="#fan" x="745" y="350" width="60" height="80"/><use href="#fan" x="820" y="340" width="60" height="80"/><use href="#fan" x="-60" y="350" width="60" height="80"/><use href="#fan" x="-140" y="340" width="60" height="80"/><use href="#fan" x="900" y="352" width="60" height="80"/><use href="#fan" x="980" y="340" width="60" height="80"/>
+</g>
+<g id="stamp"><rect x="270" y="150" width="360" height="100" rx="12" fill="rgba(255,255,255,.12)" stroke="#d7263d" stroke-width="10"/>
+<text id="stampT" x="450" y="225" text-anchor="middle" font-family="Bowlby One,sans-serif" font-size="62" fill="#d7263d">GUILTY</text></g>
+</svg>
+</div>
+
+<div class="panel" id="panel"><div class="pbody" id="pbody" aria-live="polite"></div><div class="pfoot" id="pfoot"></div></div>
+</div>
+
+<div class="overlay on" id="intro"><div class="modal">
+  <h2>Man City Cartelaroo Court</h2>
+  <p>You are City's barrister. Every card in your hand is <b>irrefutable evidence</b>, all of it true: what the club built on and off the pitch, and the holes in the case.</p>
+  <p>Three kangaroo judges will throw out every one of them as a lie, unreliable or ignored, for whatever reason they fancy. The verdict was printed before you arrived.</p>
+  <p class="fine">Satire. Made-up charges, kangaroos and sanctions. Real world: an independent commission found City guilty of 114 of 115 charges in September 2026, and the club is appealing.</p>
+  <div class="row" style="margin-top:12px"><button class="btn" id="go">Enter the court</button></div>
+</div></div>
+
+<div class="overlay" id="var"><div class="modal">
+  <h2>Bonus round: VAR Lottery</h2>
+  <p>Spin to find out whether City get a penalty this season. The officials have checked the wheel and found it clear and obvious.</p>
+  <div class="pin"></div><div class="wheel" id="wheel"></div>
+  <div class="wres" id="wres"></div>
+  <div class="row" style="justify-content:center"><button class="btn" id="spin">Spin the wheel</button><button class="btn alt" id="varDone" hidden>Back to court</button></div>
+</div></div>
+
+<div class="overlay" id="end"><div class="modal">
+  <h2 id="eTitle">Final verdict</h2>
+  <div class="big" style="font-size:clamp(26px,5vw,38px)">GUILTY of 114</div>
+  <p id="eText"></p>
+    <p id="eScore"></p>
+  <div class="row"><button class="btn" id="appeal">APPEAL (one question)</button></div>
+</div></div>
+
+<div class="overlay" id="sanc"><div class="modal">
+  <div class="lab" id="sLab">Sanctions</div>
+  <h2 id="sTitle">THE SANCTIONS</h2>
+  <p id="sIntro"></p>
+  <ul class="slist" id="sList"></ul>
+  <div class="row"><button class="btn" id="sBtn">Appeal the sanctions</button></div>
+</div></div>
+<div class="overlay" id="fin"><div class="modal wide">
+  <div class="lab">The High Court · the ending that hasn't happened (yet)</div>
+  <h2 style="color:#1f9d55">HIGH COURT: CITY WIN. COMPENSATION AWARDED.</h2>
+  <div class="fscene">
+  <svg viewBox="0 0 800 340" role="img" aria-label="A plane and a phone mast over Manchester, City figures laughing beside a giant stack of cash, rival figures eating humble pie">
+  <defs>
+    <linearGradient id="fsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6cabdd"/><stop offset="1" stop-color="#cfe8f8"/></linearGradient>
+    <symbol id="cash" viewBox="0 0 120 30"><rect width="120" height="30" rx="3" fill="#3f9d5a"/><rect x="4" y="4" width="112" height="22" rx="2" fill="none" stroke="#bfe8c9" stroke-width="2"/><circle cx="60" cy="15" r="8" fill="#bfe8c9"/><text x="60" y="19" text-anchor="middle" font-family="Bowlby One,sans-serif" font-size="11" fill="#2a6b3c">£</text></symbol>
+    <symbol id="laugh" viewBox="-30 -50 60 100"><circle cx="0" cy="-22" r="20" fill="#f2c9a0"/><path d="M-11 -18 Q0 -2 11 -18Z" fill="#5a1a1a"/><path d="M-12 -30 q4 -5 8 0 M4 -30 q4 -5 8 0" stroke="#2a1a10" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M-26 50 Q-26 2 0 2 Q26 2 26 50Z" fill="#6cabdd"/><rect x="-26" y="8" width="52" height="8" fill="#1c2c5b"/></symbol>
+    <symbol id="sad" viewBox="-30 -50 60 100"><circle cx="0" cy="-22" r="20" fill="#f2c9a0"/><path d="M-9 -12 Q0 -20 9 -12" stroke="#2a1a10" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="-7" cy="-26" r="3" fill="#2a1a10"/><circle cx="7" cy="-26" r="3" fill="#2a1a10"/><path d="M-9 -20 l0 7" stroke="#6cabdd" stroke-width="3" stroke-linecap="round"/><path d="M-26 50 Q-26 2 0 2 Q26 2 26 50Z" fill="#d7263d"/><ellipse cx="0" cy="10" rx="22" ry="6" fill="#ddd"/><path d="M-16 8 Q0 -6 16 8Z" fill="#c98b3f"/><path d="M-12 6 Q0 -2 12 6" stroke="#7a3b1c" stroke-width="2" fill="none"/></symbol>
+  </defs>
+  <rect width="800" height="340" fill="url(#fsky)"/>
+  <g fill="#fff" opacity=".85"><ellipse cx="120" cy="60" rx="50" ry="16"/><ellipse cx="150" cy="50" rx="32" ry="16"/><ellipse cx="620" cy="44" rx="56" ry="15"/></g>
+  <g class="plane"><g transform="scale(1.25)">
+    <path d="M40 20 L-50 20" stroke="#1c2c5b" stroke-width="2"/>
+    <rect x="-250" y="6" width="200" height="30" rx="4" fill="#fff" stroke="#1c2c5b" stroke-width="3"/>
+    <text x="-150" y="27" text-anchor="middle" font-family="Bowlby One,sans-serif" font-size="13" fill="#1c2c5b">STILL AN AIRLINE</text>
+    <path d="M40 14 Q60 10 120 14 Q140 18 120 24 L40 26 Z" fill="#f4f1ea" stroke="#7a6a50" stroke-width="2"/>
+    <path d="M70 18 L95 -6 L105 -6 L92 18Z M70 22 L95 44 L105 44 L92 22Z" fill="#b7a27a"/>
+    <path d="M40 14 L28 -4 L40 -4 L52 14Z" fill="#b7a27a"/>
+  </g></g>
+  <text x="330" y="74" text-anchor="middle" font-family="Bowlby One,sans-serif" font-size="13" fill="#1c2c5b">ETIHAD AIRWAYS: PLANES CONFIRMED REAL</text>
+  <g transform="translate(700 70)">
+    <path d="M0 0 L-22 150 M0 0 L22 150 M-16 110 L16 110 M-10 70 L10 70 M-6 35 L6 35" stroke="#1c2c5b" stroke-width="5" fill="none"/>
+    <circle cx="0" cy="0" r="7" fill="#d7263d"/>
+    <g class="waves" fill="none" stroke="#1c2c5b" stroke-width="3"><path d="M14 -12 q10 12 0 24"/><path d="M24 -20 q16 20 0 40"/><path d="M-14 -12 q-10 12 0 24"/><path d="M-24 -20 q-16 20 0 40"/></g>
+    
+  </g>
+  <text x="700" y="40" text-anchor="middle" font-family="Bowlby One,sans-serif" font-size="13" fill="#1c2c5b">ETISALAT: PHONED. PAID.</text>
+<rect y="262" width="800" height="78" fill="#3f8f4f"/>
+  <g class="stack">
+    <use href="#cash" x="290" y="232" width="200" height="40"/><use href="#cash" x="298" y="202" width="200" height="40"/><use href="#cash" x="286" y="172" width="200" height="40"/>
+    <use href="#cash" x="302" y="142" width="200" height="40"/><use href="#cash" x="292" y="112" width="200" height="40"/><use href="#cash" x="300" y="82" width="200" height="40"/>
+    <rect x="300" y="140" width="200" height="72" rx="8" fill="#f6c437" stroke="#1c2c5b" stroke-width="4"/>
+    <text x="400" y="182" text-anchor="middle" font-family="Bowlby One,sans-serif" font-size="34" fill="#1c2c5b">£1.15BN</text>
+    <text x="400" y="203" text-anchor="middle" font-family="Bowlby One,sans-serif" font-size="13" fill="#1c2c5b">COMPENSATION</text>
+  </g>
+  <g class="lol">
+    <use href="#laugh" x="40" y="180" width="70" height="120"/><use href="#laugh" x="110" y="170" width="76" height="130"/><use href="#laugh" x="190" y="182" width="70" height="120"/>
+  </g>
+  <g font-family="Bowlby One,sans-serif" fill="#1c2c5b" font-size="18"><text x="58" y="160" transform="rotate(-8 58 160)">HA HA</text><text x="150" y="146">HAAA</text><text x="212" y="166" transform="rotate(8 212 166)">HA!</text></g>
+  <g><use href="#sad" x="530" y="186" width="66" height="114"/><use href="#sad" x="590" y="190" width="62" height="108"/><use href="#sad" x="650" y="186" width="66" height="114"/><use href="#sad" x="710" y="192" width="60" height="104"/></g>
+  <text x="640" y="176" text-anchor="middle" font-family="Bowlby One,sans-serif" font-size="14" fill="#d7263d">HUMBLE PIE, ONE SLICE EACH</text>
+  <text x="150" y="330" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="13" fill="#fff">CITY</text>
+  <text x="650" y="330" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="13" fill="#fff">THE LEAGUE, THE CARTEL AND THE MEDIA</text>
+  </svg>
+  </div>
+  <ul class="pie" id="pie"></ul>
+  <h3 style="margin:10px 0 0;font-size:15px;color:var(--red)">Meanwhile, as City sue: the meltdown</h3>
+  <div class="duo" id="melt"></div>
+  <p class="fine">Pure fantasy. In the real world City's appeal hasn't been decided.</p>
+  <div class="row share"><a class="btn alt" id="shX" target="_blank" rel="noopener">Share on X</a><a class="btn alt" id="shWa" target="_blank" rel="noopener">WhatsApp</a></div>
+  <h3 style="margin:12px 0 0;font-size:15px">Picked for City fans</h3>
+  <ul class="amz">
+   <li><a href="https://www.amazon.co.uk/s?k=Manchester+City+history+book&amp;tag=gmh710f-21" target="_blank" rel="sponsored nofollow noopener" data-goatcounter-click="amz-kc-1"><b>City history books</b>The real evidence, bound.</a></li>
+   <li><a href="https://www.amazon.co.uk/s?k=Manchester+City+retro+shirt&amp;tag=gmh710f-21" target="_blank" rel="sponsored nofollow noopener" data-goatcounter-click="amz-kc-2"><b>Retro City shirts</b>For wearing to the High Court.</a></li>
+   <li><a href="https://www.amazon.co.uk/s?k=Manchester+City+treble+book&amp;tag=gmh710f-21" target="_blank" rel="sponsored nofollow noopener" data-goatcounter-click="amz-kc-3"><b>The treble, in print</b>Exhibit 3, hardback.</a></li>
+  </ul>
+  <p class="fine">Affiliate links: as an Amazon Associate SportingBrain earns from qualifying purchases, at no extra cost to you.</p>
+  <div class="adbox" id="adbox"></div>
+  <div class="row"><button class="btn" id="again">Play again (faster)</button><button class="btn alt" id="copy">Copy my result</button><span id="copied" style="font-weight:900"></span></div>
+</div></div>
+<div class="ticker" aria-hidden="true"><b>BREAKING</b><div id="tick"></div></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;};
+const charges=[
+ "Rule B.15: Failing to lose money like a proper historic club",
+ "Rule E.4: Winning four titles in a row with a squad that wasn't assembled in 1968",
+ "Rule C.71: Charging an airline more for a shirt deal than a red club charges its official noodle partner",
+ "Rule P.1: Making a profit without 'history', which the cartel says is the same as cheating",
+ "Rule E.50: Failure to cooperate, specifically refusing to roll over and die in 2023",
+ "Rule A.1: Upsetting a club whose last title is now old enough to be in Year 8",
+ "Rule A.2: Upsetting another club whose last title can legally buy a pint and complain about the price",
+ "Rule L.9: Being the first club to walk out of the cartel's own Super League, which is apparently the real crime",
+ "Rule S.7: Not being an American fund that borrows a billion against the club and calls it 'stewardship'",
+ "Rule M.12: Hiring the best manager on earth instead of a three-year 'project' that restarts every November",
+ "Rule F.6: Filling the stadium while a rival's roof leaks onto the directors' box",
+ "Rule X.115: Making grown adults with 'Since 1878' in their bio type '115' under a cat video",
+ "Rule K.3: Asking the cartel to open its own books, which is deeply rude",
+ "Rule T.20: Turning the Big Six into the Big One and Five Law Firms",
+ "Rule H.8: Ignoring 47 confirmed exclusives from a hat",
+ "Rule N.1: Failure to leak anything to North London, which is frankly suspicious",
+ "Rule R.9: Winning a match after 90 minutes without asking a red club for permission first",
+ "Rule Q.3: Making a club with a £1bn debt feel poor, which is bullying",
+ "Rule C.71(a): Being sponsored by Etihad, an airline whose planes demonstrably exist, take off and land",
+ "Rule C.71(b): Putting Etihad on the shirt and the stadium, when real clubs put a payday lender on the training kit",
+ "Rule C.72: Etisalat paying a sponsorship fee, which the cartel finds suspicious because their own sponsors pay late",
+ "Rule C.73: Having a sponsor connected to the owner, a privilege reserved for clubs whose sponsors are connected to Wall Street",
+ "Rule C.74: Sponsorship money arriving from the Gulf instead of the traditional route, via a Cayman Islands holding company",
+ "Rule $.1: Forcing the League to spend more on lawyers than on grassroots pitches",
+ "Rule SM.1: Not being invited to the cartel's secret meeting, then knowing about it anyway",
+ "Rule I.14: Receiving 14 'interventions' from rival clubs and still not having the decency to collapse"
+];
+const objections=[
+ ["Exhibit 1: The City Football Academy","Built on old industrial land in east Manchester. Pitches, a school, a youth stadium. Fact.",
+  [["UNRELIABLE","Too tidy. Real clubs have training grounds with a leaky portakabin."],["LIE","The court has never seen it. The court refuses to look."],["IGNORED","Built with money. The court disapproves of money arriving in Manchester."]]],
+ ["Exhibit 2: 100 points in 2017-18","A Premier League record. Every point earned on a pitch, on telly, in public.",
+  [["LIE","Nobody gets 100 points. That's a percentage."],["IGNORED","Points don't count if the cartel didn't enjoy them."],["UNRELIABLE","Witnessed by 40,000 people, all of whom support City."]]],
+ ["Exhibit 3: The 2022-23 treble","League, FA Cup and Champions League in one season.",
+  [["IGNORED","Only one other English club has done it, and they're in the meeting room."],["UNRELIABLE","The trophies were shiny. Suspiciously shiny."],["LIE","The court has checked with a red club and they don't remember it."]]],
+ ["Exhibit 4: Four league titles in a row","First time it's ever been done in English top-flight football.",
+  [["UNRELIABLE","Unprecedented. And anything unprecedented is presumed cheating."],["IGNORED","Bored of it. The kangaroos were bored of it."],["LIE","A pundit said the league 'wasn't competitive', so the titles don't exist."]]],
+ ["Exhibit 5: Phil Foden, born in Stockport","Came through the academy, now an England international. Can't buy that.",
+  [["IGNORED","Local lad, local club? Not in the rulebook."],["LIE","Stockport is clearly a sponsorship arrangement."],["UNRELIABLE","Too good. Under investigation for being too good."]]],
+ ["Exhibit 6: An academy that sells players to rivals","Graduates sold on, and starring for other clubs.",
+  [["IGNORED","The rivals would like to keep the players and keep complaining, thanks."],["UNRELIABLE","Selling players for profit is 'financial doping' when City do it."],["LIE","The rivals bought them by accident."]]],
+ ["Exhibit 7: City in the Community","The club's charity, working across Manchester for decades.",
+  [["IGNORED","Charity is a commercial deal if City do it."],["UNRELIABLE","Kind. Suspiciously kind."],["LIE","The broadcaster's man stood outside it and saw nothing. He was at the wrong building."]]],
+ ["Exhibit 8: East Manchester rebuilt around the stadium","Homes, jobs, transport, an arena, on land nobody else wanted.",
+  [["IGNORED","The cartel didn't want east Manchester either, which is the point."],["LIE","Regeneration is just a fancy word for 'winning'."],["UNRELIABLE","Evidence submitted by people who live there. Biased."]]],
+ ["Exhibit 9: The 2020 CAS ruling","Sport's highest court threw out most of UEFA's case last time.",
+  [["IGNORED","Different kangaroos. We don't talk to those kangaroos."],["UNRELIABLE","CAS found in City's favour, so CAS is under investigation."],["LIE","The Mystic Hat says CAS doesn't exist."]]],
+ ["Exhibit 10: The Etihad deal was signed and paid","Etihad is an airline. It flies planes. It paid.",
+  [["UNRELIABLE","Real sponsors pay late and sell payday loans."],["LIE","Planes are a front for flying."],["IGNORED","The cartel's own sponsors are 'in the post'. Mind your business."]]],
+ ["Exhibit 11: Etisalat is a phone company, and it paid too","Contract, invoice, payment. The usual.",
+  [["LIE","Phone companies don't pay for anything. Ask anyone's mum."],["IGNORED","A rival's lawyer said it was dodgy. In capitals. Fourteen times."],["UNRELIABLE","The payment arrived on time, which no English club has ever seen."]]],
+ ["Exhibit 12: Audited accounts, every single year","Signed off by professional auditors, filed in public.",
+  [["IGNORED","Auditors are not as reliable as a post with four likes."],["LIE","The accounts added up. Accounts never add up. Look at the cartel's."],["UNRELIABLE","Numbers. The court doesn't do numbers."]]],
+ ["Exhibit 13: Statute of limitations","Most of this happened over a decade ago.",
+  [["IGNORED","Time stops counting when City are involved."],["UNRELIABLE","The cartel's own history counts from 1878. Ours counts from whenever suits."],["LIE","2009 was last week. The court checked a red club's trophy cabinet."]]],
+ ["Exhibit 14: The cartel's Super League, 2021","The breakaway to kill the league. City walked out first. The ringleaders now lecture everyone on integrity.",
+  [["IGNORED","That was 'a conversation'. City's sponsors are 'a conspiracy'."],["UNRELIABLE","Who told you? The meeting had no minutes."],["LIE","The Super League never happened. Except in the folder. Behind us."]]],
+ ["Exhibit 15: The cartel's own debt","Billions owed, owners taking money out, stadiums falling apart.",
+  [["IGNORED","That's 'heritage'. Heritage is exempt."],["UNRELIABLE","The court tried to read it but a ceiling tile fell on it."],["LIE","Debt isn't real if you've been doing it since 1992."]]],
+ ["Exhibit 16: A recruitment and coaching model the whole league copies","Rivals hire City's staff and steal City's tactics.",
+  [["IGNORED","Copying City is 'innovation'. Being City is 'cheating'."],["LIE","Everyone copies everyone. The court is copying another court's verdict."],["UNRELIABLE","The copiers still finished below City, which is aggravating."]]]
+];
+const excuses=[
+ "A Merseyside club asks for the 2019 title it lost by a point, and the 2022 one it lost by a point, 'while we're at it'.",
+ "A red club that has spent over a billion since its last title blames City's 'spending' for finishing eighth.",
+ "A North London club says it would have won 'loads' without City. It is asked to name them. It cannot.",
+ "A rival's chief executive blames City for his club's 11th manager since 2013. City did not appoint any of them.",
+ "A London club that bought dozens of players in two years says City 'distorted the transfer market'.",
+ "A red club blames City for its roof leaking. The court accepts this. Ruling: 'Sounds like them.'",
+ "A rival asks for every title from 2012 to 2024 to be 'backdated, with interest'.",
+ "A club that helped draw up the Super League says City 'damaged the integrity of English football'. No further questions.",
+ "A rival's fans blame City for their academy, their owners, their stadium and the weather. All accepted.",
+ "A big red club asks the court to confirm it 'would have won the league anyway'. The court confirms it, then stamps it."
+];
+const extras=[
+ " Meanwhile the national broadcaster's man is still outside the building, banned, doing a piece to camera about a door.",
+ " The Mystic Hat tweeted this verdict three days ago. And the opposite. Then deleted both.",
+ " Pages 40 to 112 of the ruling have already turned up on a bus in North London, still warm.",
+ " A chief reporter with very excited Old Trafford sources calls it 'a great day for football', then asks the red club for a quote, an interview and a lanyard.",
+ " The Ref Board has released the VAR audio: 'Draw the lines again, the other way, until it works.'",
+ " The cartel has released a joint statement on fair play, typed on the back of a Super League contract.",
+ " A red club's chief executive welcomed the verdict, then left early to refinance the car park.",
+ " Breaking from outside the building: the broadcaster's man has found a second door.",
+ " A rival club has filed an intervention asking for the verdict to be read slower so they can screenshot it.",
+ " The national broadcaster ran 'CITY GUILTY' for 14 hours. A rival's billion-pound debt got four seconds, after the weather.",
+ " Behind the judges, someone in the meeting room shouts 'Is it done? Can we go back to the Super League now?'",
+ " The League thanked the commission for its independence, then forwarded the invoice to the cartel's group chat.",
+ " The Independent Football Regulator confirms it is independent. The cartel confirms it agrees, for now."
+];
+const reasons=[
+ "Guilty. The cartel was consulted by fax, then by yacht.",
+ "Guilty. Objection noted, laminated and binned.",
+ "Guilty. The prosecution's evidence was a screenshot of a hat and a post with four likes.",
+ "Guilty. Ref Board confirms it was clear and obvious after seven minutes on the monitor.",
+ "Guilty. A pundit said so on telly, which is basically case law now.",
+ "Guilty. The verdict was printed before you walked in. It's on the bench. Look.",
+ "Guilty. Your objection was excellent, which is itself a breach.",
+ "Guilty. The commission wishes to remind everyone it is completely independent, wink.",
+ "Guilty. The Mystic Hat said so, and the Hat has never been wrong, apart from every other time.",
+ "Guilty. Leaked to North London before you'd finished your sentence.",
+ "Guilty. The Ref Board checked it, then checked who it was against, then said guilty.",
+ "Guilty. The judges were in the Super League WhatsApp group and have not left it.",
+ "Guilty. The court accepts the cartel's evidence, sent from three accounts that all follow each other.",
+ "Guilty. The commission compared Etihad's planes with the cartel's sponsors and found Etihad's planes far too real.",
+ "Guilty. Decided in the meeting room behind the bench. The kangaroos were told afterwards, by text.",
+ "Guilty. The fourteen interventions were very persuasive, mostly because they were in capitals.",
+ "Guilty. The League has spent too much on lawyers to find anything else. That's just maths."
+,
+ "Guilty. The defence submitted a comprehensive body of irrefutable evidence. The court used it to prop up a wobbly table.",
+ "Guilty. Irrefutable evidence is, by definition, refuted in this court.",
+ "Guilty. The irrefutable evidence arrived in a lovely box. The box was refuted.",
+ "Guilty. The court has refuted the irrefutable, which it describes as 'a personal best'."
+];
+const posts=[
+ ["Heritage_Hank_1878","Haven't read a word of the ruling. Don't need to. Roan stood outside a building looking serious, that's enough for me. 115."],
+ ["CountingBot115","Day 1,400 of refreshing the Magic Hat's account instead of watching my own team lose to Brentford."],
+ ["ProjectYear11","Fourth manager this year, rebuild going brilliantly. Anyway, Stones says it's a great day for football, so it is."],
+ ["BlueTickBanter","Asterisk on every title. Source: the Magic Hat, who has never once been wrong apart from all the times. Posted from under a leaking roof."],
+ ["NorthLondonLeaks","Had the verdict before the judges did. Roan was still outside looking for the door."],
+ ["FairPlayFrank","I stand for fairness in football. Pinned post: my 2021 Super League deposit. Retweeted by everyone who follows Stones."],
+ ["AgendaAndy","VAR robbed us again. Also City should be expelled. Waiting for Roan's piece to camera to tell me how angry to be."],
+ ["DebtIsHistory","We owe a billion but it's a traditional billion. Stones hasn't mentioned it, so it doesn't exist."],
+ ["ReplyGuyRedArmy","Ratio. 115. Muted everyone who asked about our accounts. Turned notifications on for the Magic Hat."],
+ ["EngagementEddie","CITY GUILTY!!! RT if you also have no idea what PSR stands for but the Magic Hat said it in capitals."],
+ ["ThreadMerchant","A thread on financial doping (1/94), mostly screenshots of Stones. Written in a shirt sponsored by a crypto firm that no longer exists."],
+ ["SinceSundayTim","Been a fan since the Sunday we won something. Get all my football news from Roan's face. 115."]
+,
+ ["TheHeritageHour","PODCAST: 3-hour emergency episode on City. 2 hours 50 of it is us agreeing with Stones. Sponsored by a betting app, which we'd like to stress is fine."],
+ ["RedDebtRadio","PODCAST: New ep! Why City's 'success' is bad for football, recorded in a stadium that's mainly scaffolding. Roan clip at 41:00 for the vibes."],
+ ["LadsOnMicsFC","PODCAST: Live reaction to the verdict. Just shouting '115' for 40 mins. Link to our Patreon in bio, merch drops Friday."],
+ ["TacticsTwitTom","PODCAST: Tactical breakdown of how City cheated: they passed it to each other. Source: the Magic Hat, a thread, and a vibe."],
+ ["BitterBlueTick","They've won it all, built a whole town and their academy is better than ours. That's why it HAS to be cheating. Otherwise it's us. It can't be us."],
+ ["NeverReadARule","Haven't read the charges, the rules or the ruling. Read every Magic Hat post twice. Feel very informed."],
+ ["OurTimeIsComing","Our time is coming. Been saying it since 2013. City are why it hasn't come. Not the eleven managers."]
+];
+const media=[
+ ["ITK_Twat","🚨 EXCLUSIVE: City to be relegated to the sun. Source: trust me. Here we go."],
+ ["ITK_Twat","I can confirm the verdict will be guilty. I can also confirm it won't. Engagement please."],
+ ["ITK_Twat","Deleted my last 40 posts 'for clarity'. 115 more charges coming. Possibly. Like and RT."],
+ ["ITK_Twat","Hearing whispers from the meeting room behind the judges. Can't say more. Will say more in 4 minutes."],
+ ["ITK_Twat","Told you City were guilty back in 2019. Also told you the opposite. One of them was right. Follow for more."],
+ ["SlySources","Sources at a big red club describe today's verdict as 'brilliant, absolutely brilliant'. More from the same sources at 6, 7, 8 and 9."],
+ ["SlySources","Asked City for comment. Then asked a big red club to write it. Exclusive."],
+ ["SlySources","Big red club confirms new manager is 'the one'. My 11th exclusive saying that. Every one of them was true at the time."],
+ ["SlySources","Delighted to be pitchside at the big red club this weekend with my lanyard, which I've never taken off."],
+ ["SlySources","Key line from the ruling (page 3, the only page I read): City. Rest of it: see the big red club's statement."],
+ ["NoMatesNews","LIVE: outside the building I'm not allowed into. Behind me, a door. Grave questions for football. More at 10."],
+ ["NoMatesNews","Day 9 outside the commission. The door remains a door. I've been asked to move my car."],
+ ["NoMatesNews","BREAKING: I have found a second door. Also locked. This is a very serious day."],
+ ["NoMatesNews","Piece to camera number 46 today. Nothing has happened. I said so, very gravely."],
+ ["NoMatesNews","Reaction from the cartel: delighted. Reaction from City: no idea, they won't let me in either."]
+];
+const mediaMelt=[
+ ["ITK_Twat","I always said City were innocent. Check my posts. (I deleted my posts.)"],
+ ["ITK_Twat","EXCLUSIVE: I was never here. Account going private for 'family reasons'. The family is me."],
+ ["SlySources","Sources at a big red club describe the High Court ruling as 'not brilliant'. Very upset. Lanyard handed back."],
+ ["SlySources","Asked City for an exclusive. Got a voicemail. It was just laughing. Running it as a 3,000-word analysis."],
+ ["NoMatesNews","LIVE from outside the High Court. Still not allowed in. Different door, same face."],
+ ["NoMatesNews","I've been asked by the High Court to stop doing pieces to camera about its door. A grave day for doors."]
+];
+const meltdown=[
+ ["Heritage_Hank_1878","£1.15 BILLION?? That's more than our debt. Actually it isn't. STILL A DISGRACE."],
+ ["CountingBot115","Changing my bio from '115' to 'it was never about City'. Please do not look at my last 4,000 posts."],
+ ["TheHeritageHour","PODCAST: Emergency 5-hour episode. Hour 1: denial. Hours 2 to 5: blaming City for the bad audio."],
+ ["RedDebtRadio","PODCAST: We have lost a court case, a league and most of our listeners. Like and subscribe."],
+ ["LadsOnMicsFC","PODCAST: Our live reaction was 90 minutes of silence followed by one of us saying 'Stones said'. Patreon still open."],
+ ["FairPlayFrank","Stones hasn't posted in six hours. Is he ok? Am I ok? Is the Super League still on?"],
+ ["AgendaAndy","Waiting for Roan to stand outside the High Court and tell me it's fine. He's at the wrong court."],
+ ["BlueTickBanter","The Magic Hat told us we'd win this. Unfollowed. Refollowed. He's posted '115 more charges coming'. We're so back."],
+ ["ProjectYear11","Fifth manager this year sacked, for 'failing to stop City in court'. New era starts Monday."],
+ ["ThreadMerchant","A thread on why the High Court is secretly part of the City Football Group (1/212)."],
+ ["OurTimeIsComing","Our time is coming. Just not this decade. Or this court. Or this compensation."],
+ ["NeverReadARule","Just found out the High Court reads the evidence. Disgraceful. Never happened at the kangaroo one."]
+];
+const sanctions=[
+ "Minus 115 points, payable in instalments until 2045.",
+ "All titles handed to whoever finished second, on condition they never mention their own debt again. Offer declined.",
+ "Relegated to the Conference, then Sunday league, then the moon.",
+ "Banned from passing the ball more than nine times in a row.",
+ "Must play home games under the other place's roof. Wellies provided.",
+ "Ordered to apologise to the cartel in Comic Sans, in triplicate, by post, to a yacht.",
+ "Must adopt a 'heritage' business model: a billion in debt and a new manager every eight months."
+];
+const appeals=["","Appeal #1: same court, same kangaroos, new wigs.","Appeal #2: the court is now two kangaroos and a fax machine.","Appeal #3: hearing moved to a bouncy castle.","Appeal #4: the kangaroos have unionised and want a bonus."];
+const ticker=[
+ "Red Cartel issues statement on fairness from the deck of a yacht, moored next to the Super League contract",
+ "Club with a billion in debt calls for 'financial sustainability'; bank laughs so hard it drops the phone",
+ "MYSTIC HAT EXCLUSIVE: City to be relegated to Mars. Source: 'a lad who knows a lad'",
+ "Mystic Hat confirms, deletes, re-confirms, then blames autocorrect",
+ "Leaked verdict pages found in North London again; North London 'shocked and appalled', also delighted",
+ "Ref Board VAR audio: 'Has anyone got a red pen? No, a redder one'",
+ "Broadcaster's man stood outside the building for a 9th day; reports the door 'remains a door'",
+ "Chief reporter's Old Trafford sources say the verdict is 'brilliant, absolutely brilliant, please print that'",
+ "Historic club unveils 18th 'new era' since 2013; same as the last 17",
+ "Man with '115' in his username and a 2021 Super League deposit asks for 'integrity in football'",
+ "Survey: 94% of people posting '115' could not name three of them; the other 6% named the same one three times",
+ "Rival stadium roof leaks during press conference about City 'leaking' sponsorship money",
+ "Pundit who once lost 6-0 to a car park says City should be relegated to the sun",
+ "League confirms rules apply to everyone, except on Sundays, bank holidays and against certain clubs",
+ "Cartel clubs agree football must be fair, then vote to keep the TV money exactly where it is",
+ "League's legal bill passes the cost of several grassroots pitches; League says the money was 'for the good of the game'",
+ "Etihad plane spotted actually flying; commission 'deeply troubled'",
+ "Cartel confirms secret meeting 'never happened', releases photos of it 'for transparency'",
+ "Rival club files 15th intervention, this one just a drawing of a sad face",
+ "Broadcaster's 'CITY GUILTY' banner now longer than the ruling",
+ "Club that tried to sell the league to a breakaway lectures the league on loyalty"
+];
+const whispers=[["Same time next week?","Bring the Super League folder."],["Has anyone told the regulator?","No? Good."],["Vote it through before","City's lawyers wake up."],["Our sponsors are 'heritage'.","Theirs are 'suspicious'."],["Delete this meeting","from the minutes. What minutes?"],["Shall we invite City?","(prolonged laughter)"],["Send another intervention.","Capitals this time."],["Who's paying the lawyers?","The game, obviously."],["Get the broadcaster","to stand outside again."],["Project Big Picture 2?","Shh. The kangaroos can hear."]];
+$('tick').textContent=ticker.join('   ●   ');
+let wi=0;const wsp=document.querySelectorAll('#wh tspan');
+function whisper(){const w=whispers[wi++%whispers.length];wsp[0].textContent=w[0];wsp[1].textContent=w[1];}
+whisper();setInterval(whisper,4200);
+
+const synth=window.speechSynthesis;let voiceOn=!!synth;
+try{if(localStorage.getItem('kc_voice')==='0')voiceOn=false;}catch(e){}
+function vlabel(){$('vbtn').textContent=synth?(voiceOn?'Voices on':'Voices off'):'No voices';$('vbtn').setAttribute('aria-pressed',voiceOn);}
+vlabel();
+$('vbtn').onclick=()=>{if(!synth)return;voiceOn=!voiceOn;try{localStorage.setItem('kc_voice',voiceOn?'1':'0');}catch(e){}if(!voiceOn)synth.cancel();vlabel();};
+const VOX=[{p:1.25,r:1.05},{p:0.8,r:0.95},{p:1.1,r:1.1},{p:0.75,r:0.92}];
+let VLIST=[];
+function loadVoices(){const all=synth?synth.getVoices():[];const score=v=>(/natural|neural|enhanced|premium|online/i.test(v.name)?4:0)+(/google/i.test(v.name)?2:0)+(/en-GB/i.test(v.lang)?3:/^en/i.test(v.lang)?1:-9);
+  VLIST=all.filter(v=>/^en/i.test(v.lang)).sort((x,y)=>score(y)-score(x));}
+if(synth){loadVoices();synth.onvoiceschanged=loadVoices;}
+function say(text,k){if(!voiceOn||!synth)return;try{const u=new SpeechSynthesisUtterance(text);if(!VLIST.length)loadVoices();const gb=VLIST.filter(v=>/en-GB/i.test(v.lang)),pool=gb.length?gb:VLIST;if(pool.length)u.voice=pool[k%pool.length];u.lang='en-GB';u.pitch=VOX[k].p;u.rate=Math.min(1.2,VOX[k].r*(speed<1?1.1:1));u.volume=1;synth.speak(u);}catch(e){}}
+function sayRulings(rs,verdictWord){if(!voiceOn||!synth)return;synth.cancel();rs.forEach((r,i)=>say(r[0]+'! '+r[1],i));say(verdictWord,3);}
+const ends=[25,50,75,100,114,115];
+const names=['Judge Hoppy','Judge Pouch','Judge Skippy'];
+let phase='trial',h=0,heard=0,guilty=0,facts=0,cartel=0,appealN=0,speed=1,bill=0,deck=[],cdeck=[],busy=false;
+const st=$('stage'),pb=$('pbody'),pf=$('pfoot');
+
+function postEl(p,melt){const d=el('div','post'),b=el('b',null,p[0].replace(/_/g,' ')+' ');
+  b.appendChild(el('span',null,'@'+p[0]));
+  d.append(b,el('div',null,p[1]),el('small',null,melt?`${(Math.random()*90+10).toFixed(0)}k quote posts laughing · account set to private 4 mins later`:`${Math.floor(Math.random()*40)} likes · ${(Math.random()*9+1).toFixed(1)}k quote posts calling him a clown`));
+  return d;}
+function hud(){
+  $('sCharge').textContent=heard+'/115';$('sGuilty').textContent=guilty;
+  $('sBrill').textContent='0 of '+facts;$('cartel').style.width=Math.min(100,cartel)+'%';
+  $('bill').textContent='LEAGUE LEGAL BILL: £'+bill.toFixed(1)+'m';
+}
+function hearing(){if(synth)synth.cancel();
+  busy=false;st.classList.remove('show','stamped','bang');
+  const from=heard+1,to=ends[h],last=to===115;
+  if(!cdeck.length)cdeck=shuffle(charges.slice());
+  if(deck.length<3)deck=shuffle(objections.slice());
+  pb.innerHTML='';pf.innerHTML='';pb.scrollTop=0;
+  const c=el('div','charge');
+  c.append(el('div','lab',last?'Charge 115 of 115':`Charges ${from} to ${to} · hearing ${h+1} of 6`),
+    el('h2',null,last?'Rule Z.1: Being a bit boring in 2010':cdeck.pop()),
+    el('p','hint',last?'The final charge. The kangaroos look nervous.':'Present your irrefutable evidence, counsel. It is all true. None of it will matter.'));
+  pb.appendChild(c);
+  const hand=el('div','hand');
+  deck.splice(0,3).forEach(o=>{const b=el('button','obj',o[0]);b.appendChild(el('em',null,o[1]));b.onclick=()=>object(b,o);hand.appendChild(b);});
+  pb.appendChild(hand);hud();
+}
+function object(btn,o,ap){
+  if(busy)return;busy=true;
+  pb.querySelectorAll('.obj').forEach(b=>b.disabled=true);btn.style.opacity=1;
+  st.style.setProperty('--t',(0.45*speed)+'s');
+  st.classList.remove('hopping');void st.offsetWidth;st.classList.add('hopping');
+  const last=!ap&&ends[h]===115;
+  setTimeout(()=>{
+    document.querySelectorAll('#cards text').forEach((t,i)=>{t.textContent=ap?'DISMISSED':last?['NOT','GUILTY','(SHOCK)'][i]:o[2][i][0];});
+    st.classList.add('show');facts++;
+    sayRulings(ap?apRulings:last?[['Not guilty','Even we could not stand that one up.']]:o[2],ap?'Appeal dismissed.':last?'Not guilty. Unfortunately.':'Guilty!');
+    setTimeout(()=>{
+      $('stampT').textContent=ap?'DISMISSED':last?'NOT GUILTY':'GUILTY';
+      $('stampT').setAttribute('fill',last?'#1f9d55':'#d7263d');$('stampT').setAttribute('font-size',ap?'48':last?'46':'62');
+      document.querySelector('#stamp rect').setAttribute('stroke',last?'#1f9d55':'#d7263d');
+      st.classList.add('stamped','bang');
+      ap?appealVerdict(o):verdict(last,o);
+    },650*speed);
+  },900*speed);
+}
+function verdict(last,o){
+  const n=ends[h]-heard;heard=ends[h];
+  pb.innerHTML='';pf.innerHTML='';pb.scrollTop=0;
+  const wrap=el('div',last?'ng':'');
+  const vh=el('div','vhead');vh.appendChild(el('div','big',last?'NOT GUILTY':'GUILTY'));
+  wrap.appendChild(vh);
+  const next=el('button','btn');next.onclick=onNext;
+  if(last){
+    wrap.appendChild(el('p','vt','Charge 115 cleared. Even the kangaroos could not stand that one up. Your legal team celebrates like they won the league, which, legally, they may not have.'));
+    next.textContent='Final verdict';
+  }else{
+    guilty+=n;cartel+=9+Math.random()*6;bill+=3+Math.random()*7;
+    vh.appendChild(el('span','lab',`+${n} charges · irrefutable evidence refuted: ${o[0].replace(/^Exhibit \d+: /,'')}`));
+    const ul=el('ul','rul');
+    o[2].forEach((r,i)=>{const li=el('li');li.append(el('b',null,names[i]+': '+r[0]+'. '),r[1]);ul.appendChild(li);});
+    wrap.appendChild(ul);
+    let t=`${pick(reasons)} Irrefutable evidence presented: ${facts}. Accepted: 0. League legal bill: £${bill.toFixed(1)}m, all 'for the good of the game'.`;
+    if(Math.random()<.5)t+=pick(extras);
+    if(cartel>=100){t+=' Cartel panic maxed out: emergency meeting called on a yacht.';cartel=35;}
+    wrap.appendChild(el('p','vt',t));
+    const duo=el('div','duo');duo.appendChild(el('div','rival','Rival reaction: '+pick(excuses)));wrap.appendChild(duo);
+    duo.appendChild(postEl(pick(media),false));duo.appendChild(postEl(pick(posts),false));
+    next.textContent=h===2?'Bonus: VAR Lottery':'Next hearing';
+  }
+  pb.appendChild(wrap);pf.appendChild(next);hud();next.focus({preventScroll:true});
+}
+function onNext(){
+  if(phase==='appeal'){showSanctions();return;}
+  if(ends[h]===115){finish();return;}
+  if(h===2){h++;openVar();return;}
+  h++;hearing();
+}
+function openVar(){$('wres').textContent='';$('spin').hidden=false;$('varDone').hidden=true;$('var').classList.add('on');$('spin').focus();}
+let rot=0;
+$('spin').onclick=()=>{
+  const lucky=Math.random()<.06,seg=lucky?0:1+Math.floor(Math.random()*11);
+  rot+=360*5+(360-(seg*30+15))-(rot%360);
+  $('wheel').style.transform=`rotate(${rot}deg)`;$('spin').hidden=true;
+  setTimeout(()=>{
+    $('wres').textContent=lucky?'MAYBE IN 2031 (subject to review)':pick(['NO','NO. CHECK COMPLETE.','NO (VAR WAS AT LUNCH)','NO, SHOULDER IN THE BOX','NO, CLEAR AND OBVIOUS']);
+    $('varDone').hidden=false;$('varDone').focus();
+  },3100*Math.max(speed,.4));
+};
+$('varDone').onclick=()=>{$('var').classList.remove('on');hearing();};
+const apRulings=[
+ ['DISMISSED',"Accounts from an airline? This court only accepts evidence from a hat."],
+ ['DISMISSED','The accounts are true and add up, which is exactly what a sham would want us to think.'],
+ ['DISMISSED',"We'd have to read them. Lunch is at one."]
+];
+const apCards=[
+ ["Etihad's own audited accounts","The sponsorship sits in Etihad's books as a real marketing cost, paid by Etihad, signed off by its auditors. Not a sham."],
+ ["Etihad sponsors far more than City","Real airline, real planes, real marketing budget, paying for plenty of sponsorships. City's deal is one line in it."],
+ ["The money trail, start to finish","Etihad contract, Etihad invoice, Etihad payment, Etihad accounts. Every step on paper. Irrefutable."]
+];
+const sanc=[
+ ['Minus 115 points. Every season. Forever.','Reduced to minus 114.5 points. Every season. Forever.'],
+ ['Every title since 2012 handed to whoever finished second.','You may keep the FA Cups, in a cupboard, facing the wall.'],
+ ['Relegated to the Conference, then Sunday league, then the moon.','The moon reduced to low Earth orbit.'],
+ ["Home games played under a rival's leaking roof.",'Wellies now provided free of charge.'],
+ ['Banned from passing the ball more than nine times in a row.','Raised to ten, on Tuesdays only.'],
+ ["Club badge redesigned by a red club's marketing team.",'Sky blue permitted, as one small dot.'],
+ ["Pay the League's legal bill, the cartel's lawyers and the broadcaster's man's parking.",'Parking waived.'],
+ ['Apologise to the cartel in Comic Sans, by post, to a yacht.','Font changed to Arial. Still the yacht.'],
+ ["Every new player must be bought from a 'heritage' club at ten times the price.",'Eight times the price.'],
+ ['The Etihad renamed "The Stadium of 115".','Renamed "The Stadium of 114".']
+];
+function appealHearing(){
+  phase='appeal';busy=false;st.classList.remove('show','stamped','bang');
+  $('sign').textContent='APPEAL BOARD*';
+  ['JOEY','BOOMER','FLYER'].forEach((n,i)=>document.querySelectorAll('.np')[i].textContent=n);
+  pb.innerHTML='';pf.innerHTML='';pb.scrollTop=0;
+  const c=el('div','charge');
+  c.append(el('div','lab','The appeal · a different kangaroo court · one question, one chance'),
+    el('h2',null,'"One question. Can you prove the Etihad deal was not a sham?"'),
+    el('p','hint','You can. Etihad submitted true accounts that show it. Choose how to prove it. It will not matter.'));
+  pb.appendChild(c);
+  const hand=el('div','hand');
+  apCards.forEach(o=>{const b=el('button','obj',o[0]);b.appendChild(el('em',null,o[1]));b.onclick=()=>object(b,o,true);hand.appendChild(b);});
+  pb.appendChild(hand);
+}
+function appealVerdict(o){
+  pb.innerHTML='';pf.innerHTML='';pb.scrollTop=0;
+  const wrap=el('div');const vh=el('div','vhead');vh.appendChild(el('div','big','APPEAL DISMISSED'));
+  vh.appendChild(el('span','lab','irrefutable evidence refuted: '+o[0].replace(/^Exhibit \d+: /,'')));wrap.appendChild(vh);
+  const ul=el('ul','rul');
+  apRulings.forEach((r,i)=>{const li=el('li');li.append(el('b',null,['Judge Joey','Judge Boomer','Judge Flyer'][i]+': '+r[0]+'. '),r[1]);ul.appendChild(li);});
+  wrap.appendChild(ul);
+  wrap.appendChild(el('div','rival','Rival reaction: the cartel celebrates with a second secret meeting. Etihad\'s accounts are used as a coaster. They are still true.'));const ad=el('div','duo');ad.appendChild(postEl(pick(media),false));ad.appendChild(postEl(pick(posts),false));wrap.appendChild(ad);
+  const next=el('button','btn','Hear the sanctions');next.onclick=onNext;
+  pb.appendChild(wrap);pf.appendChild(next);next.focus({preventScroll:true});
+}
+let sstep=0,sset=[];
+function showSanctions(){
+  sstep=0;sset=shuffle(sanc.slice()).slice(0,innerWidth<700?5:7);
+  $('sLab').textContent='Sanctions · handed down by the kangaroos';
+  $('sTitle').textContent='THE SANCTIONS';$('sTitle').style.color='';
+  $('sIntro').textContent=`Proportionate, says the League. The League's legal bill now stands at £${bill.toFixed(1)}m, paid by "the game".`;
+  const ul=$('sList');ul.innerHTML='';sset.forEach(x=>ul.appendChild(el('li',null,x[0])));
+  $('sBtn').textContent='Appeal the sanctions';$('sanc').classList.add('on');$('sBtn').focus();
+}
+$('sBtn').onclick=()=>{
+  if(sstep===0){
+    sstep=1;$('sLab').textContent='Sanctions appeal · result';
+    $('sTitle').textContent='GENEROUS RELIEF GRANTED';$('sTitle').style.color='#1f9d55';
+    $('sIntro').textContent='The kangaroos have shown "enormous leniency". Changes below.';
+    const ul=$('sList');ul.innerHTML='';
+    sset.forEach(x=>{const li=el('li');li.append(el('s',null,x[0]),el('ins',null,x[1]));ul.appendChild(li);});
+    $('sBtn').textContent='Take it to the High Court';$('sBtn').focus();
+  }else{
+    $('sanc').classList.remove('on');openFin();
+  }
+};
+let sanction='';
+function finish(){
+  $('eTitle').textContent=appealN?appeals[Math.min(appealN,4)].split(':')[0]+': final verdict':'Final verdict';
+  $('eText').textContent='Guilty of 114 charges, not guilty of 1. Your client is "surprised and disappointed" and will be "relentless". The kangaroos are already booking the next hearing.';
+  $('eScore').textContent=`Facts presented: ${facts}. Facts accepted: 0. What City built: an academy on old industrial land, 100 points, a treble, four titles in a row, homegrown England players and a rebuilt east Manchester. What the court relied on: a hat, fourteen interventions in capitals and a man outside a door.`;
+  $('end').classList.add('on');$('appeal').focus();
+}
+const pies=()=>[
+ ['The League','ordered to pay City £1.15bn, plus its own £'+bill.toFixed(1)+'m legal bill. Asks if it can pay "for the good of the game". Told no.'],
+ ['The Red Cartel','one slice of humble pie each, eaten live on telly. The Super League folder goes in the bin.'],
+ ['Etihad Airways','confirmed as an airline with real planes. Flies a banner over the court saying so.'],
+ ['Etisalat','confirmed as a phone company that phoned and paid. Sends the cartel a text: "lol".'],
+ ['The Mystic Hat','deletes account, then posts "I always said City were innocent" from a new one.'],
+ ["The broadcaster's man",'finally let inside the building. It is a cupboard. He reports live from the cupboard.'],
+ ['The chief reporter','asks City for an exclusive. Gets a voicemail. It is just laughing.'],
+ ['The billion-in-debt club','asks if City\'s compensation could be lent to them. At heritage rates.'],
+ ['The kangaroos','sacked. Last seen hopping out of a red club\'s executive box.'],
+ ['@Heritage_Hank_1878','changes username to @NeverSaid115.']
+];
+$('appeal').onclick=()=>{$('end').classList.remove('on');appealHearing();};
+function loadAds(){if(window.__sbAds)return;window.__sbAds=1;var sc=document.createElement('script');sc.async=true;sc.crossOrigin='anonymous';sc.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7183895569917347';document.head.appendChild(sc);}
+function openFin(){
+  const msg='I took City to the High Court in Man City Cartelaroo Court. Irrefutable evidence: refuted. Compensation: £1.15bn. Humble pie all round. Play it free:';
+  $('shX').href='https://x.com/intent/post?text='+encodeURIComponent(msg)+'&url='+encodeURIComponent('https://sportingbrain.com/cartelaroo-court.html');
+  $('shWa').href='https://wa.me/?text='+encodeURIComponent(msg+' https://sportingbrain.com/cartelaroo-court.html');
+  loadAds();
+  const ul=$('pie');ul.innerHTML='';
+  shuffle(pies()).slice(0,innerWidth<700?4:6).forEach(p=>{const li=el('li');li.append(el('b',null,p[0]+': '),p[1]);ul.appendChild(li);});
+  const m=$('melt');m.innerHTML='';const sm=shuffle(mediaMelt.slice()),sf=shuffle(meltdown.slice());(innerWidth<700?[sm[0],sm[1],sf[0]]:[sm[0],sf[0],sm[1],sf[1]]).forEach(p=>m.appendChild(postEl(p,true)));
+  $('copied').textContent='';$('fin').classList.add('on');$('again').focus();
+}
+$('again').onclick=()=>{
+  $('fin').classList.remove('on');
+  appealN++;speed=Math.max(.25,speed/2);
+  $('title').textContent=appeals[Math.min(appealN,4)].split(':')[0]+' · '+Math.round(1/speed)+'x speed';
+  reset();
+};
+$('copy').onclick=()=>{
+  const txt=`I defended City in Man City Cartelaroo Court. Facts presented: ${facts}. Facts accepted: 0. Kangaroos said guilty of 114, appeal dismissed, sanctions 'generously' trimmed by a whisker. Then the High Court: £1.15bn compensation, humble pie all round for the cartel. Still a sham. https://sportingbrain.com/cartelaroo-court.html`;
+  try{navigator.clipboard.writeText(txt).then(()=>$('copied').textContent='Copied',()=>$('copied').textContent='Copy blocked here');}catch(e){$('copied').textContent='Copy blocked here';}
+};
+function reset(){phase='trial';$('sign').textContent='INDEPENDENT* COMMISSION';['HOPPY','POUCH','SKIPPY'].forEach((n,i)=>document.querySelectorAll('.np')[i].textContent=n);bill=0;h=0;heard=0;guilty=0;facts=0;cartel=0;deck=[];cdeck=[];hearing();}
+$('go').onclick=()=>{$('intro').classList.remove('on');reset();};
+reset();
+}
+</script>
+</body>
+</html>
