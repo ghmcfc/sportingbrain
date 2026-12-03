@@ -796,7 +796,7 @@ function verdict(last,o){
     wrap.appendChild(el('p','vt',t));vlog[vlog.length-1][4]=t.split('. ')[0].replace(/\.$/,'')+'.';
     const exc=pick(excuses),exn=o[0].replace(/^Exhibit \d+: /,'');
     const duo=el('div','duo');duo.appendChild(el('div','rival','Rival reaction: '+exc));wrap.appendChild(duo);
-    say(`Charges ${ends[h]-n+1} to ${ends[h]}: guilty.`);
+    say(`Guilty. ${t}`);
     duo.appendChild(postEl(pick(media),false));duo.appendChild(postEl(pick(posts),false));
     next.textContent=h===2?'Next charge (VAR Lottery bonus first) ›':'Next charge ›';
   }
