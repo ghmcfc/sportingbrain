@@ -671,13 +671,16 @@ function verdict(last,o){
     if(Math.random()<.5)t+=pick(extras);
     if(cartel>=100){t+=' Cartel panic maxed out: emergency meeting called on a yacht.';cartel=35;}
     wrap.appendChild(el('p','vt',t));
-    const duo=el('div','duo');duo.appendChild(el('div','rival','Rival reaction: '+pick(excuses)));wrap.appendChild(duo);
+    const exc=pick(excuses),exn=o[0].replace(/^Exhibit \d+: /,'');
+    const duo=el('div','duo');duo.appendChild(el('div','rival','Rival reaction: '+exc));wrap.appendChild(duo);
+    say(`Summary. Charges ${ends[h]-n+1} to ${ends[h]}: guilty. Irrefutable evidence: ${exn}. Refuted. ${t}`,1);
+    say('Rival reaction. '+exc,2);
     duo.appendChild(postEl(pick(media),false));duo.appendChild(postEl(pick(posts),false));
-    next.textContent=h===2?'Appeal (via the VAR Lottery)':'Appeal';
+    next.textContent=h===2?'Next: appeal via the VAR Lottery ›':'Next: appeal ›';
   }
   pb.appendChild(wrap);pf.appendChild(next);hud();next.focus({preventScroll:true});
 }
-function onNext(){
+function onNext(){if(synth)synth.cancel();
   if(phase==='appeal'){showSanctions();return;}
   if(ends[h]===115){finish();return;}
   if(h===2){h++;openVar();return;}
