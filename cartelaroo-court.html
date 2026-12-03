@@ -679,30 +679,30 @@ const sanctions=[
 ];
 const appeals=["","Appeal #1: same court, same kangaroos, new wigs.","Appeal #2: the court is now two kangaroos and a fax machine.","Appeal #3: hearing moved to a bouncy castle.","Appeal #4: the kangaroos have unionised and want a bonus."];
 const ticker=[
- "Red Cartel issues statement on fairness from the deck of a yacht, moored next to the Super League contract",
- "Club with a billion in debt calls for 'financial sustainability'; bank laughs so hard it drops the phone",
- "MYSTIC HAT EXCLUSIVE: City to be relegated to Mars. Source: 'a lad who knows a lad'",
- "Mystic Hat confirms, deletes, re-confirms, then blames autocorrect",
- "Leaked verdict pages found in North London again; North London 'shocked and appalled', also delighted",
- "Ref Board VAR audio: 'Has anyone got a red pen? No, a redder one'",
- "Broadcaster's man stood outside the building for a 9th day; reports the door 'remains a door'",
- "Chief reporter's Old Trafford sources say the verdict is 'brilliant, absolutely brilliant, please print that'",
- "Historic club unveils 18th 'new era' since 2013; same as the last 17",
- "Man with '115' in his username and a 2021 Super League deposit asks for 'integrity in football'",
- "Survey: 94% of people posting '115' could not name three of them; the other 6% named the same one three times",
- "Rival stadium roof leaks during press conference about City 'leaking' sponsorship money",
- "Pundit who once lost 6-0 to a car park says City should be relegated to the sun",
- "League confirms rules apply to everyone, except on Sundays, bank holidays and against certain clubs",
- "Cartel clubs agree football must be fair, then vote to keep the TV money exactly where it is",
- "League's legal bill passes the cost of several grassroots pitches; League says the money was 'for the good of the game'",
- "Etihad plane spotted actually flying; commission 'deeply troubled'",
- "Cartel confirms secret meeting 'never happened', releases photos of it 'for transparency'",
- "Rival club files 15th intervention, this one just a drawing of a sad face",
- "Broadcaster's 'CITY GUILTY' banner now longer than the ruling",
- "Club that tried to sell the league to a breakaway lectures the league on loyalty"
+ "Cartel calls for fairness. From a yacht.",
+ "Magic Hat confirms everything. Then deletes it.",
+ "VAR still checking 2019 handball",
+ "League legal bill now visible from space",
+ "Rival club announces 12th 'new era'. Same as the 11th.",
+ "Broadcaster's man finds a third door",
+ "Kangaroo judge spotted in red scarf. 'Just cold.'",
+ "Pundit: 'City should be relegated.' Also pundit: lost 6-0 to a car park",
+ "Billion-pound debt renamed 'heritage'",
+ "Super League folder found under judge's chair",
+ "115 typed under a cat video. Again.",
+ "Fan who hasn't read the charges very sure about the charges",
+ "Etihad plane seen flying. Commission 'deeply troubled'",
+ "Rival roof leaks during press conference about City 'leaks'",
+ "Ref Board: 'Clear and obvious.' Took 11 minutes.",
+ "Cartel WhatsApp group has 'muted' the High Court",
+ "Lanyard reporter's sources 'absolutely buzzing'",
+ "Interventions now arriving by carrier pigeon",
+ "Club that tried to leave the league lectures City on loyalty",
+ "Breaking: everyone who never read the rulebook is an expert on the rulebook"
 ];
 const whispers=[["Same time next week?","Bring the Super League folder."],["Has anyone told the regulator?","No? Good."],["Vote it through before","City's lawyers wake up."],["Our sponsors are 'heritage'.","Theirs are 'suspicious'."],["Delete this meeting","from the minutes. What minutes?"],["Shall we invite City?","(prolonged laughter)"],["Send another intervention.","Capitals this time."],["Who's paying the lawyers?","The game, obviously."],["Get the broadcaster","to stand outside again."],["Project Big Picture 2?","Shh. The kangaroos can hear."]];
-$('tick').textContent=ticker.join('   ●   ');
+$('tick').textContent=shuffle(ticker.slice()).join('   ●   ');
+requestAnimationFrame(()=>{const tk=$('tick');const px=tk.scrollWidth||4000;tk.style.animationDuration=Math.max(20,Math.round(px/140))+'s';});
 let wi=0;const wsp=document.querySelectorAll('#wh tspan');
 function whisper(){const w=whispers[wi++%whispers.length];wsp[0].textContent=w[0];wsp[1].textContent=w[1];}
 whisper();setInterval(whisper,4200);
