@@ -91,6 +91,63 @@ function confetti(){
   let t=0; (function f(){ x.clearRect(0,0,c.width,c.height); P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.a+=.1;x.fillStyle=p.c;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillRect(-p.r/2,-p.r/2,p.r,p.r*1.6);x.restore();}); if(++t<200) requestAnimationFrame(f); else c.remove(); })();
 }
 function countdown(el){ function tick(){ const now=new Date(); const lon=new Date(now.toLocaleString('en-US',{timeZone:'Europe/London'})); const nx=new Date(lon); nx.setHours(24,0,0,0); let s=Math.max(0,Math.floor((nx-lon)/1000)); const h=String(Math.floor(s/3600)).padStart(2,'0'); s%=3600; el.textContent=`${h}:${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`; } tick(); setInterval(tick,1000); }
+// ---------- Home extras: today's progress, Quick-Fire rotating quiz, sticky play bar ----------
+function homeExtras(done){
+  const TRIO=[['daily',"Beat the Brain"],['who-am-i','Who Am I?'],['ground-guesser','Ground Guesser']];
+  const left=TRIO.filter(t=>!done[t[0]]), n=TRIO.length-left.length, next=left[0];
+  const prog=$('#ukProg');
+  if(prog) prog.innerHTML=`<div class="uk-pips" aria-hidden="true">${TRIO.map(t=>`<i class="${done[t[0]]?'on':''}"></i>`).join('')}</div>
+    <p><b>${n} of 3</b> played today.${next?` Next up: <a href="${BASE}${next[0]}.html" data-track="home-prog-next">${esc(next[1])}</a>`:` All three done. <a href="${BASE}connections.html" data-track="home-prog-bonus">Try Connections</a>`}</p>`;
+
+  // Quick-Fire: a rotating question from the Pick a Sport bank. Never one of today's Beat the Brain questions.
+  const box=$('#qfHome'); if(box){
+    const skip=new Set(); [1,2,3,4].forEach(l=>{ try{ btbQs(DAY,l).forEach(q=>skip.add(q.q)); }catch(e){} });
+    const r=seeded(DAY*131+7);
+    const pool=BANK.filter(q=>(q[0]===2||q[0]===3)&&!skip.has(q[2])).map(q=>[r(),q]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+    const still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const ROT=9000; let i=0, timer=null, live=false, got=0, seen=0, run=0, best=store.get('qf_best',0);
+    const brain=btbBrain(DAY,3);
+    function shuffle(q){ const rr=seeded(DAY*977+i), idx=[0,1,2,3].sort(()=>rr()-.5); return {q:q[2],o:idx.map(k=>q[3][k]),a:idx.indexOf(0),f:q[5],s:q[1],lv:q[0]}; }
+    function stop(){ if(timer){ clearInterval(timer); timer=null; } box.classList.remove('spin'); }
+    function start(){ if(still||live||timer) return; box.classList.add('spin'); timer=setInterval(()=>{ i=(i+1)%pool.length; draw(); },ROT); }
+    function head(){ return `<header class="qf-top"><h2 id="qfH">Quick-Fire</h2><span>${seen?`<b>${got}/${seen}</b> right${run>1?` · run of ${run}`:''}${best>1?` · best ${best}`:''}`:'One question. No sign-up. Go.'}</span></header>`; }
+    function draw(){ const Q=shuffle(pool[i%pool.length]);
+      box.innerHTML=`${head()}<p class="qf-k">${esc(Q.s)} · ${Q.lv===3?'Hard':'Medium'}</p><p class="qf-q">${esc(Q.q)}</p>
+      <div class="qf-opts">${Q.o.map((o,k)=>`<button type="button" data-k="${k}">${esc(o)}</button>`).join('')}</div>
+      <div class="qf-foot">${live?'':`<span class="qf-bar" aria-hidden="true"><i></i></span><button type="button" class="qf-skip">Another question</button>`}</div>`;
+      box.querySelectorAll('.qf-opts button').forEach(b=>b.onclick=()=>answer(Q,+b.dataset.k));
+      const sk=box.querySelector('.qf-skip'); if(sk) sk.onclick=()=>{ stop(); i=(i+1)%pool.length; draw(); };
+      if(box.classList.contains('spin')){ const bar=box.querySelector('.qf-bar i'); if(bar){ bar.style.animation='none'; void bar.offsetWidth; bar.style.animation=''; } }
+    }
+    function answer(Q,k){ stop(); live=true; seen++; const ok=k===Q.a; if(ok){ got++; run++; if(run>best){ best=run; store.set('qf_best',best); } } else run=0;
+      window.sbTrack&&sbTrack(ok?'qf-right':'qf-wrong');
+      box.querySelectorAll('.qf-opts button').forEach((b,j)=>{ b.disabled=true; if(j===Q.a) b.classList.add('ok'); else if(j===k) b.classList.add('no'); });
+      box.querySelector('.qf-top span').innerHTML=`<b>${got}/${seen}</b> right${run>1?` · run of ${run}`:''}${best>1?` · best ${best}`:''}`;
+      const cta=seen%3===0
+        ? `<div class="qf-cta"><p><b>Warmed up?</b> Today's Beat the Brain is five harder ones. The Brain scored ${brain}/5.</p><a class="btn gold" href="${BASE}daily.html" data-track="qf-cta-daily">Beat the Brain</a><button type="button" class="btn ghost qf-next">Keep going</button></div>`
+        : `<div class="qf-cta"><button type="button" class="btn gold qf-next">Next question</button><a class="qf-more" href="${BASE}pick-a-sport.html" data-track="qf-cta-pick">Ten in a row on one sport</a></div>`;
+      box.querySelector('.qf-foot').innerHTML=`<p class="qf-f"><b>${ok?'Right.':'Not quite.'}</b> ${esc(Q.f||'')}</p>${cta}`;
+      box.querySelector('.qf-next').onclick=()=>{ i=(i+1)%pool.length; draw(); const b=box.querySelector('.qf-opts button'); b&&b.focus({preventScroll:true}); };
+    }
+    if(pool.length){ i=Math.floor(r()*pool.length); draw();
+      ['pointerenter','focusin'].forEach(e=>box.addEventListener(e,stop)); box.addEventListener('pointerleave',()=>{ if(!live) start(); });
+      if('IntersectionObserver' in window) new IntersectionObserver(es=>es.forEach(x=>x.isIntersecting?start():stop()),{threshold:.6}).observe(box); else start();
+    } else box.remove();
+  }
+
+  // Sticky play bar on phones: shows once the hero is off screen, hides at the newsletter and when all three are played.
+  if(next && !store.get('pbar_x_'+DAY,false)){
+    const bar=document.createElement('div'); bar.className='pbar'; bar.hidden=true;
+    bar.innerHTML=`<a href="${BASE}${next[0]}.html" data-track="pbar-play"><span>${n} of 3 today</span>Play ${esc(next[1])}</a><button type="button" aria-label="Hide this bar">×</button>`;
+    document.body.appendChild(bar);
+    bar.querySelector('button').onclick=()=>{ bar.remove(); store.set('pbar_x_'+DAY,true); };
+    const hero=$('.uk-hero'); let past=false, atEnd=false; const upd=()=>{ bar.hidden=!(past&&!atEnd); document.body.classList.toggle('has-pbar',!bar.hidden); };
+    if('IntersectionObserver' in window && hero){
+      new IntersectionObserver(es=>{ past=!es[0].isIntersecting && es[0].boundingClientRect.top<0; upd(); }).observe(hero);
+      const end=$('.nl-slot')||$('footer'); if(end) new IntersectionObserver(es=>{ atEnd=es[0].isIntersecting; upd(); }).observe(end);
+    }
+  }
+}
 function next3(items){ return `<div class="gtiles three-up">${items.map(i=>{ const sl=i[2].replace(BASE,'').replace(/\.html.*$/,''); const g=PLAY.find(x=>x[0]===sl)||[sl,i[1],'','','#0F1E36'];
   return `<a class="gt" href="${i[2]}" style="--c:${g[4]}"><span class="gt-ic">${icon(sl,40)}</span><span class="gt-tx"><b>${esc(i[1])}</b>${g[2]?`<small>${esc(g[2])}</small>`:''}</span></a>`; }).join('')}</div>`; }
 const MORE = PLAY.filter(g=>!['archive','passport','sports-day','challenge','advent'].includes(g[0])).map(g=>['',g[1],BASE+g[0]+'.html']);
@@ -276,7 +333,10 @@ if(P==='home'){
     <p>Three new games every day on sport, from Wembley to Wimbledon, Lord's to Twickenham. Football, men's and women's, cricket, rugby, tennis, golf, F1, racing and more. Hard questions, real matches. Free, no sign-up, no betting.</p>
     <div class="row"><a class="btn gold" href="${BASE}daily.html" data-track="uk-hero-play">Play today's Beat the Brain</a><a class="btn ghost" href="#moments">Sporting moments</a></div>
     ${streak?`<p class="uk-streak">Your streak: <b>${streak} day${streak===1?'':'s'}</b> · New games in <b class="countdown" id="cd2"></b></p>`:`<p class="uk-streak">New games in <b class="countdown" id="cd2"></b></p>`}
+    <div class="uk-prog" id="ukProg"></div>
   </section>
+
+  <section class="qf" id="qfHome" aria-labelledby="qfH"></section>
 
 
   <section class="yc-home" id="ycHome" aria-live="polite"></section>
@@ -303,6 +363,8 @@ if(P==='home'){
     <section><header class="sh"><h2>Flashback</h2><a href="${BASE}flashback.html">All</a></header>
       <a class="story" href="${BASE}flashback/${fb.id}.html">${figure(fbPh)}<span class="kick">${esc(fb.sport)}, ${yrOf(fb)}${fbAnn?` · ${esc(fbAnn)}`:''}</span><h3>${esc(fb.title)}</h3><p>${esc(fb.standfirst)}</p></a></section>
   </div>
+
+  <a class="nl-cta" href="${BASE}newsletter.html" data-track="home-nl-cta"><span class="nl-cta-k">Every Friday · Free</span><b>The Weekly Brain</b><span>The week's five hardest questions, the best Call It moment and a forgotten story, straight to your inbox.</span><em>Get it free</em></a>
 
   ${AD2}
   <section class="blk"><header class="sh"><h2>What's on SportingBrain</h2></header>
@@ -336,6 +398,7 @@ if(P==='home'){
   })();
 
   countdown($('#cd2'));
+  homeExtras(doneToday);
   if(window.SB_ADS) main.querySelectorAll('ins.adsbygoogle').forEach(()=>{try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){}});
   if(VIDS.videos.length&&$('#homeLotd')) renderClip($('#homeLotd'),VIDS.videos[lotdIndex(VIDS.videos.length)],true);
 
