@@ -39,6 +39,7 @@ h1{font-size:clamp(17px,2.4vw,24px);color:light-dark(var(--navy),#cfe6fa);margin
 .amz{list-style:none;padding:0;margin:8px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.amz a{display:block;background:var(--soft);border-radius:10px;padding:8px 10px;color:inherit;text-decoration:none;font-size:13px;font-weight:700;min-height:44px}.amz b{display:block;font-size:14px}
 .adbox{min-height:100px;margin:8px 0}.adbox span{font-size:11px;opacity:.6}
 @media(max-width:700px){.amz{grid-template-columns:1fr}}
+.sh{margin-top:10px}.sh .btn{font-size:14px;min-height:40px;padding:6px 14px}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
 .chip{background:var(--card);border:2px solid var(--line);border-radius:999px;padding:3px 10px;font-weight:800;font-size:13px;white-space:nowrap}
 .vbtn{font:inherit;font-weight:800;font-size:13px;color:var(--ink);cursor:pointer;min-height:32px}.vbtn[aria-pressed=false]{opacity:.6}
@@ -137,7 +138,7 @@ background:conic-gradient(var(--gold) 0 30deg,var(--red) 30deg 60deg,#fff 60deg 
 <div class="app">
 <div class="top">
   <a class="sbhome" href="/" aria-label="SportingBrain home">SB</a><h1 id="title">Man City Cartelaroo Court</h1>
-  <div class="chips"><button class="chip vbtn" id="vbtn" type="button" aria-pressed="true">Voices on</button>
+  <div class="chips"><button class="chip vbtn" id="shareTop" type="button">Share</button><button class="chip vbtn" id="vbtn" type="button" aria-pressed="true">Voices on</button>
     <span class="chip">Charges <b id="sCharge">0/115</b></span>
     <span class="chip">Guilty <b id="sGuilty">0</b></span>
     <span class="chip">Evidence accepted <b id="sBrill">0 of 0</b></span>
@@ -234,8 +235,17 @@ background:conic-gradient(var(--gold) 0 30deg,var(--red) 30deg 60deg,#fff 60deg 
   <p>Three kangaroo judges will throw out every one of them as a lie, unreliable or ignored, for whatever reason they fancy. The verdict was printed before you arrived.</p>
   <p class="fine">Satire. Made-up charges, kangaroos and sanctions. Real world: an independent commission found City guilty of 114 of 115 charges in September 2026, and the club is appealing.</p>
   <div class="row" style="margin-top:12px"><button class="btn" id="go">Enter the court</button></div>
+  <div class="row share sh"><a class="btn alt" data-sh="x" target="_blank" rel="noopener">Share on X</a><a class="btn alt" data-sh="wa" target="_blank" rel="noopener">WhatsApp</a><a class="btn alt" data-sh="fb" target="_blank" rel="noopener">Facebook</a><button class="btn alt" type="button" data-sh="copy">Copy link</button></div>
+  <h3 style="margin:12px 0 0;font-size:15px">Picked for City fans</h3>
+  <ul class="amz">
+   <li><a href="https://www.amazon.co.uk/s?k=Manchester+City+history+book&amp;tag=gmh710f-21" target="_blank" rel="sponsored nofollow noopener" data-goatcounter-click="amz-kc-1"><b>City history books</b>The real evidence, bound.</a></li>
+   <li><a href="https://www.amazon.co.uk/s?k=Manchester+City+retro+shirt&amp;tag=gmh710f-21" target="_blank" rel="sponsored nofollow noopener" data-goatcounter-click="amz-kc-2"><b>Retro City shirts</b>For wearing to the High Court.</a></li>
+   <li><a href="https://www.amazon.co.uk/s?k=Manchester+City+treble+book&amp;tag=gmh710f-21" target="_blank" rel="sponsored nofollow noopener" data-goatcounter-click="amz-kc-3"><b>The treble, in print</b>Exhibit 3, hardback.</a></li>
+  </ul>
+  <p class="fine">Affiliate links: as an Amazon Associate SportingBrain earns from qualifying purchases, at no extra cost to you.</p>
 </div></div>
 
+<div class="overlay" id="shareSheet"><div class="modal"><h2 style="color:var(--navy)">Share the stitch-up</h2><p>Send it to every City fan you know, and one bitter rival.</p><div class="row share sh"><a class="btn alt" data-sh="x" target="_blank" rel="noopener">Share on X</a><a class="btn alt" data-sh="wa" target="_blank" rel="noopener">WhatsApp</a><a class="btn alt" data-sh="fb" target="_blank" rel="noopener">Facebook</a><button class="btn alt" type="button" data-sh="copy">Copy link</button></div><div class="row" style="margin-top:10px"><button class="btn" type="button" id="shClose">Back to court</button></div></div></div>
 <div class="overlay" id="var"><div class="modal">
   <h2>Bonus round: VAR Lottery</h2>
   <p>Spin to find out whether City get a penalty this season. The officials have checked the wheel and found it clear and obvious.</p>
@@ -250,6 +260,7 @@ background:conic-gradient(var(--gold) 0 30deg,var(--red) 30deg 60deg,#fff 60deg 
   <p id="eText"></p>
     <p id="eScore"></p>
   <div class="row"><button class="btn" id="appeal">APPEAL (one question)</button></div>
+  <div class="row share sh"><a class="btn alt" data-sh="x" target="_blank" rel="noopener">Share on X</a><a class="btn alt" data-sh="wa" target="_blank" rel="noopener">WhatsApp</a><a class="btn alt" data-sh="fb" target="_blank" rel="noopener">Facebook</a><button class="btn alt" type="button" data-sh="copy">Copy link</button></div>
 </div></div>
 
 <div class="overlay" id="sanc"><div class="modal">
@@ -258,6 +269,7 @@ background:conic-gradient(var(--gold) 0 30deg,var(--red) 30deg 60deg,#fff 60deg 
   <p id="sIntro"></p>
   <ul class="slist" id="sList"></ul>
   <div class="row"><button class="btn" id="sBtn">Appeal the sanctions</button></div>
+  <div class="row share sh"><a class="btn alt" data-sh="x" target="_blank" rel="noopener">Share on X</a><a class="btn alt" data-sh="wa" target="_blank" rel="noopener">WhatsApp</a><a class="btn alt" data-sh="fb" target="_blank" rel="noopener">Facebook</a><button class="btn alt" type="button" data-sh="copy">Copy link</button></div>
 </div></div>
 <div class="overlay" id="fin"><div class="modal wide">
   <div class="lab">The High Court · the ending that hasn't happened (yet)</div>
@@ -592,7 +604,7 @@ function object(btn,o,ap){
   setTimeout(()=>{
     document.querySelectorAll('#cards text').forEach((t,i)=>{t.textContent=ap?'DISMISSED':last?['NOT','GUILTY','(SHOCK)'][i]:o[2][i][0];});
     st.classList.add('show');facts++;
-    sayRulings(ap?apRulings:last?[['Not guilty','Even we could not stand that one up.']]:o[2],ap?'Appeal dismissed.':last?'Not guilty. Unfortunately.':'Guilty!');
+    sayRulings(ap?apRulings:last?[['Not guilty','Even we could not stand that one up.']]:o[2],ap?pick(['Appeal dismissed. The sham continues.','Dismissed! This sham is now in extra time.']):last?'Not guilty. Even a sham has its limits.':pick(['Guilty! This sham is adjourned.','Guilty! Next sham, please.','Guilty! The sham has spoken.','Guilty! Sham concluded. Lunch.']));
     setTimeout(()=>{
       $('stampT').textContent=ap?'DISMISSED':last?'NOT GUILTY':'GUILTY';
       $('stampT').setAttribute('fill',last?'#1f9d55':'#d7263d');$('stampT').setAttribute('font-size',ap?'48':last?'46':'62');
@@ -624,7 +636,7 @@ function verdict(last,o){
     wrap.appendChild(el('p','vt',t));
     const duo=el('div','duo');duo.appendChild(el('div','rival','Rival reaction: '+pick(excuses)));wrap.appendChild(duo);
     duo.appendChild(postEl(pick(media),false));duo.appendChild(postEl(pick(posts),false));
-    next.textContent=h===2?'Bonus: VAR Lottery':'Next hearing';
+    next.textContent=h===2?'Appeal (via the VAR Lottery)':'Appeal';
   }
   pb.appendChild(wrap);pf.appendChild(next);hud();next.focus({preventScroll:true});
 }
@@ -735,6 +747,16 @@ const pies=()=>[
 ];
 $('appeal').onclick=()=>{$('end').classList.remove('on');appealHearing();};
 function loadAds(){if(window.__sbAds)return;window.__sbAds=1;var sc=document.createElement('script');sc.async=true;sc.crossOrigin='anonymous';sc.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7183895569917347';document.head.appendChild(sc);}
+const SHMSG='Present irrefutable evidence to three kangaroo judges. Lose 114 charges. Take it to the High Court. Man City Cartelaroo Court, free:';
+function wireShares(){document.querySelectorAll('[data-sh]').forEach(a=>{const k=a.dataset.sh,u=encodeURIComponent('https://sportingbrain.com/cartelaroo-court.html'),t=encodeURIComponent(SHMSG);
+  if(k==='x')a.href='https://x.com/intent/post?text='+t+'&url='+u;
+  if(k==='wa')a.href='https://wa.me/?text='+t+'%20'+u;
+  if(k==='fb')a.href='https://www.facebook.com/sharer/sharer.php?u='+u;
+  if(k==='copy')a.onclick=()=>{try{navigator.clipboard.writeText('https://sportingbrain.com/cartelaroo-court.html').then(()=>{a.textContent='Copied';setTimeout(()=>a.textContent='Copy link',1500);});}catch(e){}};
+  a.addEventListener('click',()=>{try{window.goatcounter&&goatcounter.count({path:'share-'+k,event:true});}catch(e){}});});}
+wireShares();loadAds();
+$('shareTop').onclick=()=>{if(navigator.share){navigator.share({title:'Man City Cartelaroo Court',text:SHMSG,url:'https://sportingbrain.com/cartelaroo-court.html'}).catch(()=>{});}else{$('shareSheet').classList.add('on');}};
+$('shClose').onclick=()=>$('shareSheet').classList.remove('on');
 function openFin(){
   const msg='I took City to the High Court in Man City Cartelaroo Court. Irrefutable evidence: refuted. Compensation: £1.15bn. Humble pie all round. Play it free:';
   $('shX').href='https://x.com/intent/post?text='+encodeURIComponent(msg)+'&url='+encodeURIComponent('https://sportingbrain.com/cartelaroo-court.html');
