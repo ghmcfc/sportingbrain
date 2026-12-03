@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Kangaroo Court: The 115 Trials | SportingBrain</title>
+<title>Man City Cartelaroo Court | SportingBrain</title>
 <meta name="description" content="The free satirical game for City fans. Present irrefutable evidence to three kangaroo judges, lose 114 charges, appeal, then take it to the High Court. Free on your phone.">
 <link rel="canonical" href="https://sportingbrain.com/kangaroo-court.html">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="website"><meta property="og:site_name" content="SportingBrain">
-<meta property="og:title" content="Kangaroo Court: The 115 Trials">
+<meta property="og:title" content="Man City Cartelaroo Court">
 <meta property="og:description" content="Irrefutable evidence. Three kangaroo judges. 114 guilty verdicts. Then the High Court. A free satirical game.">
-<meta property="og:url" content="https://sportingbrain.com/kangaroo-court.html"><meta property="og:image" content="https://sportingbrain.com/og/kangaroo-court.png">
+<meta property="og:url" content="https://sportingbrain.com/kangaroo-court.html"><meta property="og:image" content="https://sportingbrain.com/og/cartelaroo-court.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@_sportingbrain">
 <meta name="theme-color" content="#1c2c5b">
@@ -136,7 +136,7 @@ background:conic-gradient(var(--gold) 0 30deg,var(--red) 30deg 60deg,#fff 60deg 
 <body>
 <div class="app">
 <div class="top">
-  <a class="sbhome" href="/" aria-label="SportingBrain home">SB</a><h1 id="title">Kangaroo Court: The 115 Trials</h1>
+  <a class="sbhome" href="/" aria-label="SportingBrain home">SB</a><h1 id="title">Man City Cartelaroo Court</h1>
   <div class="chips"><button class="chip vbtn" id="vbtn" type="button" aria-pressed="true">Voices on</button>
     <span class="chip">Charges <b id="sCharge">0/115</b></span>
     <span class="chip">Guilty <b id="sGuilty">0</b></span>
@@ -229,7 +229,7 @@ background:conic-gradient(var(--gold) 0 30deg,var(--red) 30deg 60deg,#fff 60deg 
 </div>
 
 <div class="overlay on" id="intro"><div class="modal">
-  <h2>Kangaroo Court: The 115 Trials</h2>
+  <h2>Man City Cartelaroo Court</h2>
   <p>You are City's barrister. Every card in your hand is <b>irrefutable evidence</b>, all of it true: what the club built on and off the pitch, and the holes in the case.</p>
   <p>Three kangaroo judges will throw out every one of them as a lie, unreliable or ignored, for whatever reason they fancy. The verdict was printed before you arrived.</p>
   <p class="fine">Satire. Made-up charges, kangaroos and sanctions. Real world: an independent commission found City guilty of 114 of 115 charges in September 2026, and the club is appealing.</p>
@@ -733,7 +733,7 @@ const pies=()=>[
 $('appeal').onclick=()=>{$('end').classList.remove('on');appealHearing();};
 function loadAds(){if(window.__sbAds)return;window.__sbAds=1;var sc=document.createElement('script');sc.async=true;sc.crossOrigin='anonymous';sc.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7183895569917347';document.head.appendChild(sc);}
 function openFin(){
-  const msg='I took City to the High Court in Kangaroo Court: The 115 Trials. Irrefutable evidence: refuted. Compensation: £1.15bn. Humble pie all round. Play it free:';
+  const msg='I took City to the High Court in Man City Cartelaroo Court. Irrefutable evidence: refuted. Compensation: £1.15bn. Humble pie all round. Play it free:';
   $('shX').href='https://x.com/intent/post?text='+encodeURIComponent(msg)+'&url='+encodeURIComponent('https://sportingbrain.com/kangaroo-court.html');
   $('shWa').href='https://wa.me/?text='+encodeURIComponent(msg+' https://sportingbrain.com/kangaroo-court.html');
   loadAds();
@@ -749,7 +749,7 @@ $('again').onclick=()=>{
   reset();
 };
 $('copy').onclick=()=>{
-  const txt=`I defended City in Kangaroo Court: The 115 Trials. Facts presented: ${facts}. Facts accepted: 0. Kangaroos said guilty of 114, appeal dismissed, sanctions 'generously' trimmed by a whisker. Then the High Court: £1.15bn compensation, humble pie all round for the cartel. Still a sham. https://sportingbrain.com/kangaroo-court.html`;
+  const txt=`I defended City in Man City Cartelaroo Court. Facts presented: ${facts}. Facts accepted: 0. Kangaroos said guilty of 114, appeal dismissed, sanctions 'generously' trimmed by a whisker. Then the High Court: £1.15bn compensation, humble pie all round for the cartel. Still a sham. https://sportingbrain.com/kangaroo-court.html`;
   try{navigator.clipboard.writeText(txt).then(()=>$('copied').textContent='Copied',()=>$('copied').textContent='Copy blocked here');}catch(e){$('copied').textContent='Copy blocked here';}
 };
 function reset(){phase='trial';$('sign').textContent='INDEPENDENT* COMMISSION';['HOPPY','POUCH','SKIPPY'].forEach((n,i)=>document.querySelectorAll('.np')[i].textContent=n);bill=0;h=0;heard=0;guilty=0;facts=0;cartel=0;deck=[];cdeck=[];hearing();}
