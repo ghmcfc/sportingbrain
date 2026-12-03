@@ -23,6 +23,10 @@
 <meta name="twitter:site" content="@_sportingbrain">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23178a48'/%3E%3Ctext x='32' y='45' font-family='Arial' font-weight='700' font-size='38' fill='white' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E">
 <script data-goatcounter="https://sportingbrain.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>(function(){try{var d=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5),k='sb_vis',v=JSON.parse(localStorage.getItem(k)||'null'),n=null;
+if(!v||typeof v.l!=='number'){v={f:d,l:d,c:1};n='visit-new'}else if(v.l<d){n=d-v.l===1?'visit-return-nextday':'visit-return-later';v.c++;v.l=d}
+localStorage.setItem(k,JSON.stringify(v));if(!n)return;
+var s=function(x){window.goatcounter.count({path:'event/'+x,title:x,event:true})},t=setInterval(function(){if(window.goatcounter&&window.goatcounter.count){clearInterval(t);s(n);if(n!=='visit-new')s('visit-days-'+(v.c>=7?'7plus':v.c))}},500);setTimeout(function(){clearInterval(t)},15000)}catch(e){}})();</script>
 <meta name="description" content="Riddlink Football: three linked cryptic football clues, a new chain every day. Words of 4 to 7 letters, free to play.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -286,7 +290,8 @@ function score(g,a){
 }
 const RANKS=ED.ranks;
 const rankOf=(won,s)=>won?RANKS.filter(r=>r[0]<=s).pop()[1]:ED.lost;
-const RT=n=>{try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:'event/riddlink-'+n,title:'riddlink-'+n,event:true})}catch(e){}};
+const RT=n=>{try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:'event/riddlink-'+n,title:'riddlink-'+n,event:true})}catch(e){}};const RT1=(()=>{const d={};return n=>{if(d[n])return;d[n]=1;RT(n)}})();
+document.addEventListener('click',e=>{const b=e.target.closest('#bType,#bPlain,#bHint,#bHelp');if(!b)return;RT1(b.id==='bType'?'hint-type':b.id==='bPlain'?'hint-plain':b.id==='bHint'?'hint-letter':'help')},true);
 let G,CH=null,slots=['','','','',''],busy=false,practice=false,pend=[];
 const blank=(day)=>({day,hard:!!store.get('hard',false),chain:chainFor(day),guesses:[[],[],[]],hints:[[],[],[]],plain:[0,0,0],labels:[0,0,0],w:0,over:false,won:false});
 function newGame(day,isPractice){
@@ -372,6 +377,7 @@ function bad(msg){const c=$('coach');c.textContent=msg;c.className='coach err';c
 function shake(){const a=$('active');if(a){a.classList.remove('shake');void a.offsetWidth;a.classList.add('shake')}}
 function press(k){
   if(G.over)return;
+  if(!practice&&!G.guesses[0].length)RT1('firstkey');
   if(busy){if(k!=='Enter')pend.push(k);return}
   if(!G.t0){G.t0=Date.now();save()}
   const L=locks(G.w);
@@ -382,7 +388,7 @@ function press(k){
 function submit(){
   const word=slots.join('');
   if(slots.some(c=>!c)){toast('Not enough letters');bad('Fill every box, then press Enter.');return shake()}
-  if(!VALID.has(word)){toast(`${word.toUpperCase()} isn't a word`);bad(`${word.toUpperCase()} isn't in the dictionary, so it costs nothing. Press Delete and try a real word.`);return shake()}
+  if(!VALID.has(word)){if(!practice)RT1('notword');toast(`${word.toUpperCase()} isn't a word`);bad(`${word.toUpperCase()} isn't in the dictionary, so it costs nothing. Press Delete and try a real word.`);return shake()}
   G.restored=false;G.guesses[G.w].push(word);if(G.w===0&&G.guesses[0].length===1)RT(practice?'practice-started':'started');resetSlots();
   const solved=word===G.chain[G.w];
   renderBoard();renderChain();save();
