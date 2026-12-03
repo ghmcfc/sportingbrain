@@ -327,13 +327,17 @@ if(P==='home'){
   const fbPh=photoFor(fb.title+' '+(fb.standfirst||''),fb.sport,DAY);
 
   main.innerHTML = `
-  <section class="uk-hero">
+  <section class="uk-hero uk-split"><div class="uh-l">
     <p class="ga">SportingBrain</p>
     <h1>Britain's daily sports games</h1>
     <p>Three new games every day on sport, from Wembley to Wimbledon, Lord's to Twickenham. Football, men's and women's, cricket, rugby, tennis, golf, F1, racing and more. Hard questions, real matches. Free, no sign-up, no betting.</p>
     <div class="row"><a class="btn gold" href="${BASE}daily.html" data-track="uk-hero-play">Play today's Beat the Brain</a><a class="btn ghost" href="#moments">Sporting moments</a></div>
     ${streak?`<p class="uk-streak">Your streak: <b>${streak} day${streak===1?'':'s'}</b> · New games in <b class="countdown" id="cd2"></b></p>`:`<p class="uk-streak">New games in <b class="countdown" id="cd2"></b></p>`}
     <div class="uk-prog" id="ukProg"></div>
+  </div><aside class="uh-r" aria-label="Featured games and picks">
+    <div class="uh-box"><div class="uh-h"><span>Featured game</span><span class="uh-dots" id="uhGd"></span></div><div class="uh-rot" id="uhG">${['cartelaroo-court','call-it-football','daily','riddlink','connections','who-am-i','ground-guesser','pick-your-xi'].map((sl,i)=>`<div class="uh-it${i?'':' on'}">${tile(sl)}</div>`).join('')}</div></div>
+    <div class="uh-box uh-amz"><div class="uh-h"><span>Picked for sports fans</span><span class="uh-dots" id="uhAd"></span></div><div class="uh-rot" id="uhA">${[['Football quiz books','Thousands of questions for the pub and the car','football+quiz+book'],['Retro football shirts','Your club, any era','retro+football+shirt'],['Subbuteo','The original table football game','subbuteo'],['Pub quiz buzzers','Settle who hit first','quiz+buzzer+set'],['Sports biographies','The best memoirs in sport','sports+autobiography'],['Wisden Cricketers\' Almanack','The cricket bible, every year','wisden+almanack']].map((x,i)=>`<a class="uh-it uh-ad${i?'':' on'}" href="https://www.amazon.co.uk/s?k=${x[2]}&tag=gmh710f-21" target="_blank" rel="sponsored nofollow noopener" data-track="home-hero-amz-${i}"><b>${esc(x[0])}</b><span>${esc(x[1])}</span><em>View on Amazon ›</em></a>`).join('')}</div><p class="uh-aff">Amazon affiliate links: we may earn a small commission, at no cost to you.</p></div>
+  </aside>
   </section>
 
   <section class="qf" id="qfHome" aria-labelledby="qfH"></section>
@@ -398,6 +402,11 @@ if(P==='home'){
   })();
 
   countdown($('#cd2'));
+  [['#uhG','#uhGd',4500],['#uhA','#uhAd',5200]].forEach(([r,d,ms])=>{const box=$(r),dots=$(d);if(!box)return;const its=[...box.children];let k=0;
+    if(dots)dots.innerHTML=its.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('');
+    const go=n=>{its[k].classList.remove('on');if(dots)dots.children[k].classList.remove('on');k=(n+its.length)%its.length;its[k].classList.add('on');if(dots)dots.children[k].classList.add('on');};
+    if(!matchMedia('(prefers-reduced-motion: reduce)').matches){let t=setInterval(()=>go(k+1),ms);box.addEventListener('mouseenter',()=>clearInterval(t));box.addEventListener('mouseleave',()=>{clearInterval(t);t=setInterval(()=>go(k+1),ms);});}
+    box.addEventListener('click',e=>{if(e.target.closest('a'))return;go(k+1);});});
   homeExtras(doneToday);
   if(window.SB_ADS) main.querySelectorAll('ins.adsbygoogle').forEach(()=>{try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){}});
   if(VIDS.videos.length&&$('#homeLotd')) renderClip($('#homeLotd'),VIDS.videos[lotdIndex(VIDS.videos.length)],true);
