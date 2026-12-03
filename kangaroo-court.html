@@ -526,7 +526,7 @@ const VOX=[{p:1.9,r:1.25},{p:0.1,r:0.8},{p:1.3,r:1.45},{p:0.6,r:0.95}];
 function gbVoice(){const v=synth.getVoices();return v.find(x=>/en-GB/i.test(x.lang)&&/male|daniel|george|arthur/i.test(x.name))||v.find(x=>/en-GB/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang));}
 function say(text,k){if(!voiceOn||!synth)return;try{const u=new SpeechSynthesisUtterance(text);const v=gbVoice();if(v)u.voice=v;u.pitch=VOX[k].p;u.rate=Math.min(2,VOX[k].r/Math.max(speed,.5));synth.speak(u);}catch(e){}}
 function sayRulings(rs,verdictWord){if(!voiceOn||!synth)return;synth.cancel();rs.forEach((r,i)=>say(r[0]+'! '+r[1],i));say(verdictWord,3);}
-const ends=[10,20,30,40,50,60,70,80,90,100,114,115];
+const ends=[25,50,75,100,114,115];
 const names=['Judge Hoppy','Judge Pouch','Judge Skippy'];
 let phase='trial',h=0,heard=0,guilty=0,facts=0,cartel=0,appealN=0,speed=1,bill=0,deck=[],cdeck=[],busy=false;
 const st=$('stage'),pb=$('pbody'),pf=$('pfoot');
@@ -547,7 +547,7 @@ function hearing(){if(synth)synth.cancel();
   if(deck.length<3)deck=shuffle(objections.slice());
   pb.innerHTML='';pf.innerHTML='';pb.scrollTop=0;
   const c=el('div','charge');
-  c.append(el('div','lab',last?'Charge 115 of 115':`Charges ${from} to ${to} · hearing ${h+1} of 12`),
+  c.append(el('div','lab',last?'Charge 115 of 115':`Charges ${from} to ${to} · hearing ${h+1} of 6`),
     el('h2',null,last?'Rule Z.1: Being a bit boring in 2010':cdeck.pop()),
     el('p','hint',last?'The final charge. The kangaroos look nervous.':'Present your irrefutable evidence, counsel. It is all true. None of it will matter.'));
   pb.appendChild(c);
@@ -596,14 +596,14 @@ function verdict(last,o){
     wrap.appendChild(el('p','vt',t));
     const duo=el('div','duo');duo.appendChild(el('div','rival','Rival reaction: '+pick(excuses)));wrap.appendChild(duo);
     shuffle(posts.slice()).slice(0,2).forEach(p=>duo.appendChild(postEl(p,false)));
-    next.textContent=h===5?'Bonus: VAR Lottery':'Next hearing';
+    next.textContent=h===2?'Bonus: VAR Lottery':'Next hearing';
   }
   pb.appendChild(wrap);pf.appendChild(next);hud();next.focus({preventScroll:true});
 }
 function onNext(){
   if(phase==='appeal'){showSanctions();return;}
   if(ends[h]===115){finish();return;}
-  if(h===5){h++;openVar();return;}
+  if(h===2){h++;openVar();return;}
   h++;hearing();
 }
 function openVar(){$('wres').textContent='';$('spin').hidden=false;$('varDone').hidden=true;$('var').classList.add('on');$('spin').focus();}
