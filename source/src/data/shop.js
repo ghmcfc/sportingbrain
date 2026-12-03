@@ -1,5 +1,6 @@
 // Amazon UK affiliate tag and the gift guide. Links go to Amazon search results, so they never point at a product that has gone.
 // Never on Kids Zone pages. Never betting.
+import { GUIDES } from './guides.js';
 export const AMZ_TAG = 'gmh710f-21';
 export const amz = q => `https://www.amazon.co.uk/s?k=${encodeURIComponent(q).replace(/%20/g, '+')}&tag=${AMZ_TAG}`;
 export const GIFTS = [
@@ -123,9 +124,57 @@ export const PAGE_PICKS = {
   'sports-day': 'family', advent: 'advent',
   read: 'books', flashback: 'books', stories: 'books', 'on-this-day': 'books', 'this-week': 'quiz', 'round-up': 'books', rewind: 'books', archive: 'books', sports: 'allsports', watch: 'books', replays: 'books', laughs: 'books',
 };
+// Kit and books for each sport guide (sports/<id>.html). Searches, not product IDs.
+export const SPORT_PICKS = {
+  football: PICKS.football, cricket: PICKS.cricket, darts: PICKS.darts,
+  'rugby-union': [['Gilbert rugby ball', 'Gilbert rugby ball', 'The ball most rugby players grew up with. Pick the size for the player.'], ['Tag rugby set', 'tag rugby belts set', 'No-contact rugby for the garden, the park or a school team.'], ['Rugby books', 'rugby union book', 'Memoirs and histories from the World Cup era.']],
+  'rugby-league': [['Rugby league ball', 'rugby league ball', 'The slimmer league ball, built for passing and kicking.'], ['Tag rugby set', 'tag rugby belts set', 'No-contact rugby for the garden or the park.'], ['Rugby league books', 'rugby league book', 'The great players, clubs and Challenge Cup finals.']],
+  tennis: [['Adult tennis racket', 'adult tennis racket', 'A good all-round racket to get you on court.'], ['Tennis balls', 'tennis balls tube', 'A fresh tube makes all the difference.'], ['Open, by Andre Agassi', 'Open Andre Agassi', "An honest sports memoir, even if you don't follow tennis."]],
+  golf: [['Putting mat', 'golf putting mat', 'Work on your putting indoors through the winter.'], ['Golf balls', 'golf balls pack', 'A fresh box for the next round.'], ['Five Lessons, by Ben Hogan', 'Five Lessons Ben Hogan', 'The classic book on building a golf swing.']],
+  'formula-1': [['LEGO Speed Champions F1 sets', 'LEGO Speed Champions Formula 1', 'Build the current cars brick by brick.'], ['F1 model cars', 'formula 1 model car', 'Die-cast models of famous cars for the shelf.'], ['Formula 1 books', 'formula 1 book', 'Biographies and the inside story of the teams.']],
+  athletics: [['Running books', 'running book', 'Training, memoirs and the great races.'], ['Digital stopwatch', 'digital sports stopwatch', 'Time your own runs and races in the park.'], ['Agility ladder', 'agility speed ladder', 'Footwork drills for any sport.']],
+  netball: [['Size 5 netball', 'size 5 netball', 'The match size for adults and over-11s.'], ['Netball post and ring', 'netball post and ring', 'Freestanding post for shooting practice at home.'], ['Netball bibs', 'netball bibs set', 'A full set of position bibs, GS to GK.']],
+  snooker: [['Mini snooker table', 'mini snooker table', 'A table-top set for the kitchen table.'], ['Snooker cue', 'snooker cue', 'Your own cue, so you stop blaming the club one.'], ['Snooker books', 'snooker book', 'Autobiographies of the greats, from Davis to O\'Sullivan.']],
+  boxing: [['Boxing gloves', 'boxing gloves', 'Training gloves for pads and bag work.'], ['Skipping rope', 'boxing skipping rope', 'The boxer\'s warm-up, and the best cheap fitness kit there is.'], ['Boxing books', 'boxing book', 'Biographies and the great fights, told properly.']],
+  cycling: [['Bike lights set', 'bike lights set USB rechargeable', 'Be seen on winter evenings. Rechargeable, front and back.'], ['Bike multi-tool', 'bike multi tool', 'Fix most roadside problems with one tool.'], ['Cycling books', 'cycling book', 'The Tour, the climbs and the riders who won them.']],
+  'horse-racing': [['Binoculars', 'binoculars for horse racing', 'Follow your horse round the far side of the course.'], ['Horse racing books', 'horse racing book', 'The great horses, jockeys and trainers.'], ['Racing hip flask', 'hip flask gift', 'A traditional gift for a cold day at the races.']],
+  basketball: [['Size 7 basketball', 'size 7 basketball', 'The full-size ball for adults.'], ['Basketball hoop', 'basketball hoop outdoor', 'A hoop for the drive or the garden.'], ['Basketball books', 'basketball book', 'The players and teams that changed the game.']],
+  hockey: [['Hockey stick', 'field hockey stick', 'Pick the length for the player\'s height.'], ['Hockey balls', 'field hockey balls', 'Smooth balls for practice on grass or turf.'], ['Hockey shin pads', 'hockey shin pads', 'Every player needs them, from juniors up.']],
+  swimming: [['Swimming goggles', 'swimming goggles', 'Anti-fog goggles for lane swimming.'], ['Kickboard', 'swimming kickboard', 'Build leg strength and technique.'], ['Swim watch', 'swim watch waterproof lap counter', 'Counts lengths so you don\'t have to.']],
+  squash: [['Squash racket', 'squash racket', 'A good starter racket for club play.'], ['Double yellow dot balls', 'squash balls double yellow dot', 'The ball the pros use. Slow, so warm it up.'], ['Squash eyewear', 'squash protective eyewear', 'Protective glasses, compulsory for juniors.']],
+  hurling: [['Hurley', 'hurley', 'Choose the size for the player. Ash is traditional.'], ['Sliotar', 'sliotar', 'The leather hurling ball.'], ['Hurling helmet', 'hurling helmet', 'Compulsory at every level of the game.']],
+  'gaelic-football': [["O'Neills Gaelic football", "O'Neills gaelic football", 'The ball used in Gaelic football at every level.'], ['GAA books', 'GAA book', 'The counties, the finals and the players.'], ['Training cones and bibs', 'training cones and bibs', 'Mark out a pitch and pick teams.']],
+  curling: [['Table curling game', 'table curling game', 'Slide the stones down the kitchen table and knock your rival\'s out.'], ['Curling books', 'curling book', 'The game, its history and its tactics.'], ['Winter sports books', 'winter olympics book', 'The Winter Olympics and the sports in it.']],
+  kabaddi: [['Kabaddi books', 'kabaddi book', 'The rules, the leagues and the great raiders.'], ['Exercise mat', 'exercise mat thick', 'A soft surface for tag-and-tackle games at home.']],
+  'sepak-takraw': [['Sepak takraw ball', 'sepak takraw ball', 'A synthetic rattan ball, so you can try the kicks yourself.'], ['Footbag (hacky sack)', 'hacky sack footbag', 'Keepy-ups with your feet: the same skill, a smaller ball.']],
+  'american-football': [['American football', 'american football ball', 'Learn to throw a proper spiral.'], ['Flag football set', 'flag football set', 'The no-tackle game for the garden and the park.'], ['NFL books', 'NFL book', 'The teams, the Super Bowls and the players.']],
+};
+// True stories (stories/<id>.html): the book or kit that goes with each one.
+export const STORY_PICKS = {
+  wilkinson: [['Jonny Wilkinson\'s autobiography', 'Jonny Wilkinson autobiography', 'His own account of the kick, and what it cost him.'], ['Rugby World Cup books', 'Rugby World Cup 2003 book', 'The 2003 campaign from the people who were there.'], ['Gilbert rugby ball', 'Gilbert rugby ball', 'Practise the drop goal in the garden.']],
+  leicester: [['Books on Leicester\'s title', 'Leicester City 5000-1 book', 'The full story of the 2015-16 season.'], ['Jamie Vardy\'s autobiography', 'Jamie Vardy From Nowhere', 'From Nowhere: his own story of the rise.'], ['Football books', 'football book', 'More histories and biographies.']],
+  vardy: [['Jamie Vardy\'s autobiography', 'Jamie Vardy From Nowhere', 'From Nowhere: his own story, factory floor and all.'], ['Books on Leicester\'s title', 'Leicester City 5000-1 book', 'The full story of the 2015-16 season.'], ['Football books', 'football book', 'More histories and biographies.']],
+  bannister: [['The First Four Minutes, by Roger Bannister', 'The First Four Minutes Roger Bannister', 'Bannister\'s own account of the run.'], ['Running books', 'running book', 'The great races and the people who ran them.'], ['Digital stopwatch', 'digital sports stopwatch', 'Time your own mile.']],
+  switzer: [['Marathon Woman, by Kathrine Switzer', 'Marathon Woman Kathrine Switzer', 'Her own story of Boston 1967 and what came after.'], ['Running books', 'running book', 'Training, memoirs and the great races.'], ['Running belt', 'running belt phone', 'Carry your phone and keys on a long run.']],
+  bolt: [['Usain Bolt\'s autobiography', 'Usain Bolt autobiography', 'The fastest man ever, in his own words.'], ['Running books', 'running book', 'The great races and the people who ran them.'], ['Digital stopwatch', 'digital sports stopwatch', 'See how far off 9.58 you are.']],
+  istanbul: [['Books on Istanbul 2005', 'Liverpool Istanbul 2005 book', 'The night told by the players and fans who were there.'], ['Liverpool FC books', 'Liverpool FC history book', 'The club\'s European nights.'], ['Football books', 'football book', 'More histories and biographies.']],
+  lionesses: [['Lionesses books', 'Lionesses Euro 2022 book', 'The story of the summer women\'s football changed.'], ['Women\'s football books', 'women\'s football book', 'The history and the players.'], ['Size 5 football', 'size 5 football', 'Get out in the park.']],
+  gilmore: [['Surfing books', 'surfing book', 'The waves, the champions and the culture.'], ['Bodyboard', 'bodyboard', 'The easy way into the waves for all the family.']],
+};
+export const IE_PICKS = [['Hurley', 'hurley', 'Choose the size for the player. Ash is traditional.'], ['Sliotar', 'sliotar', 'The leather hurling ball.'], ["O'Neills Gaelic football", "O'Neills gaelic football", 'The ball used at every level of the game.']];
+
+const GUIDE_NAMES = Object.fromEntries(GUIDES.map(g => [g.id, ['formula-1', 'american-football', 'gaelic-football'].includes(g.id) ? g.name : g.name.charAt(0).toLowerCase() + g.name.slice(1)]));
+// Returns { h, xh, items, key } for the page, or null. h is the heading; xh the November–December (Christmas) version.
 export const picksFor = path => {
   const slug = path.replace(/^\//, '').replace(/\.html$/, '').replace(/\/index$/, '');
-  if (/darts/.test(slug)) return PICKS.darts;
-  if (/^(flashback|sports)\//.test(slug)) return /cricket/.test(slug) ? PICKS.cricket : /darts/.test(slug) ? PICKS.darts : /football/.test(slug) ? PICKS.football : PICKS.books;
-  const k = PAGE_PICKS[slug]; return k ? PICKS[k] : null;
+  const GG = GUIDE_NAMES;
+  let m;
+  if ((m = slug.match(/^sports\/(.+)$/)) && SPORT_PICKS[m[1]]) { const n = GG[m[1]] || 'this sport'; return { h: `Get into ${n}: kit and books`, xh: `Christmas gifts for the ${n} fan`, items: SPORT_PICKS[m[1]], key: 'sport-' + m[1] }; }
+  if ((m = slug.match(/^stories\/(.+)$/)) && STORY_PICKS[m[1]]) return { h: 'Read the full story', xh: 'Christmas gift ideas from this story', items: STORY_PICKS[m[1]], key: 'story-' + m[1] };
+  if (/^ireland(\/|$)/.test(slug)) return { h: 'Kit for the hurler and the footballer', xh: 'Christmas gifts for the GAA fan', items: IE_PICKS, key: 'ireland' };
+  let items = null;
+  if (/darts/.test(slug)) items = PICKS.darts;
+  else if (/^(flashback|sports)\//.test(slug)) items = /cricket/.test(slug) ? PICKS.cricket : /football/.test(slug) ? PICKS.football : PICKS.books;
+  else { const k = PAGE_PICKS[slug]; items = k ? PICKS[k] : null; }
+  return items ? { h: 'Picked for sports fans', xh: 'Christmas gifts for sports fans', items, key: 'page-' + (slug || 'home').replace(/\//g, '-') } : null;
 };

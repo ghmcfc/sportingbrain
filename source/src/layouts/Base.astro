@@ -192,9 +192,10 @@ if(ios){document.addEventListener('DOMContentLoaded',function(){fill();bar();});
     <button type="button" class="btn ghost" data-sq="copy">Copy link</button>
   </div>
 </section>}
-{giftPicks && <aside class="wrap gift-strip" aria-labelledby="gs-h"><div class="gs-head"><h2 id="gs-h">Gift ideas for sports fans</h2><a href={`${base}gift-guide.html`}>See the full gift guide</a></div>
-  <ul>{giftPicks.map(([n, q, why]) => <li><a href={amz(q)} target="_blank" rel="sponsored nofollow noopener"><b>{n}</b><span>{why}</span><em>See on Amazon</em></a></li>)}</ul>
-  <p class="aff-note">As an Amazon Associate SportingBrain earns from qualifying purchases.</p></aside>}
+{giftPicks && <aside class="wrap gift-strip" aria-labelledby="gs-h"><div class="gs-head"><h2 id="gs-h" data-xh={giftPicks.xh}>{giftPicks.h}</h2><a href={`${base}gift-guide.html`} data-track="gift-guide-from-strip">Full gift guide ›</a></div>
+  <ul>{giftPicks.items.map(([n, q, why], i) => <li><a href={amz(q)} target="_blank" rel="sponsored nofollow noopener" data-track={`amz-strip-${giftPicks.key}-${i + 1}`}><b>{n}</b><span>{why}</span><em>View on Amazon ›</em></a></li>)}</ul>
+  <p class="aff-note">Affiliate links: as an Amazon Associate SportingBrain earns from qualifying purchases, at no extra cost to you. It helps keep the site free.</p></aside>}
+<script is:inline>(function(){var m=new Date().getMonth(),h=document.getElementById('gs-h');if(h&&(m===10||m===11)&&h.dataset.xh)h.textContent=h.dataset.xh;})();</script>
 <script is:inline>document.querySelectorAll('.sq-btns').forEach(function(b){var t=b.dataset.sqText,u=b.dataset.sqUrl,e=encodeURIComponent;
 b.querySelector('[data-sq=whatsapp]').href='https://wa.me/?text='+e(t+' '+u);
 b.querySelector('[data-sq=x]').href='https://twitter.com/intent/tweet?text='+e(t)+'&url='+e(u)+'&via=_sportingbrain';

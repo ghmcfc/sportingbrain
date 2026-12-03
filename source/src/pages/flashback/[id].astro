@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import ShopCard from '../../components/ShopCard.astro';
 import AdSlot from '../../components/AdSlot.astro';
 import { D } from '../../data/content.js';
 import { FLASHBACKS } from '../../data/flashbacks.js';
@@ -30,6 +31,7 @@ const ld = { '@context': 'https://schema.org', '@type': 'Article', headline: f.t
     <div class="fb-grid">
       <div class="fb-body">
         {f.body.map(p => <p>{p}</p>)}
+        <ShopCard path={`/flashback/${f.id}`} />
         <div class="fb-after"><b>What happened next</b><p>{f.after}</p></div>
         <button class="btn ghost" data-share-text={`Flashback: ${f.title}. ${f.standfirst}`}>Share this Flashback</button>
       </div>

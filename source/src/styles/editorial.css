@@ -982,3 +982,14 @@ body > .pg-vs, .pg-vs:not(main *){max-width:1100px;margin:12px auto 0;padding:12
 .botd.botd-big h2{font-size:clamp(1.8rem,4vw,2.4rem)}
 .botd.botd-big .botd-spine{min-height:150px;width:104px}
 .botd.botd-big .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+
+/* In-article Amazon pick (ShopCard) and clearer strip buttons */
+.shop-card{margin:18px 0;padding:16px 16px 12px;border:2px solid #F2A900;border-radius:14px;background:#FFF8E6;display:flex;flex-direction:column;gap:6px}
+.shop-card .sc-k{margin:0;font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#8A5A00}
+.shop-card .sc-n{font-size:1.1rem;color:#0F1E36}.shop-card .sc-w{margin:0;color:#33415C;font-size:.95rem}
+.shop-card .sc-btn{align-self:flex-start;margin-top:4px;padding:10px 16px;border-radius:10px;background:#F2A900;color:#0F1E36;font-weight:800;text-decoration:none}
+.shop-card .sc-btn:hover,.shop-card .sc-btn:focus-visible{background:#FFB81C;text-decoration:underline}
+.shop-card .sc-more{font-size:.9rem;font-weight:700;color:#14254a}.shop-card .sc-aff{margin:2px 0 0;font-size:.75rem;color:#5A667A}
+body.dark .shop-card{background:#1B2A45;border-color:#F2A900}body.dark .shop-card .sc-n{color:#fff}body.dark .shop-card .sc-w{color:#C9D3E3}body.dark .shop-card .sc-k{color:#F2C14E}body.dark .shop-card .sc-more{color:#F2C14E}body.dark .shop-card .sc-aff{color:#9FB0C8}
+.gift-strip li em{font-size:1rem;padding:9px 14px}.gift-strip li a:hover em,.gift-strip li a:focus-visible em{background:#FFB81C;text-decoration:underline}
+.gift-strip .gs-head a{font-weight:800}

@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import ShopCard from '../../components/ShopCard.astro';
 import AdSlot from '../../components/AdSlot.astro';
 import { D } from '../../data/content.js';
 export function getStaticPaths() { return D.SB_STORIES.map((s) => ({ params: { id: s.id }, props: { s } })); }
@@ -19,6 +20,7 @@ const ld = { '@context': 'https://schema.org', '@type': 'Article', headline: s.t
     <h1>{s.title}</h1>
     <p class="teaser" style="font-size:1.15rem">{s.teaser}</p>
     {s.body.map((p) => <p>{p}</p>)}
+    <ShopCard path={`/stories/${s.id}`} />
     <button class="btn ghost" data-share-text={`${s.title}: ${s.teaser}`}>Share this story</button>
     <div class="sec"><h2>Read next</h2></div>
     <div class="next3">{others.map((x) => <a href={`${base}stories/${x.id}.html`}><span>{x.emoji}</span>{x.title}</a>)}</div>

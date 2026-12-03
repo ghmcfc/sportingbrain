@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import AdSlot from '../../components/AdSlot.astro';
+import ShopCard from '../../components/ShopCard.astro';
 import { GUIDES } from '../../data/guides.js';
 import { D } from '../../data/content.js';
 export function getStaticPaths() { return GUIDES.map(g => ({ params: { id: g.id }, props: { g } })); }
@@ -52,6 +53,7 @@ const others = GUIDES.filter(x => x.id !== g.id).sort(() => 0).slice(0, 4);
         <div class="sg-terms">{g.terms.map(t => <details class="card"><summary>{t[0]}</summary><p>{t[1]}</p></details>)}</div>
       </div>
       <aside class="fb-time">
+        <ShopCard path={`/sports/${g.id}`} />
         <div class="card" id="when"><b>When it's on</b><ul class="sg-list">{g.events.map(e => <li><b>{e[0]}</b>: {e[1]}</li>)}</ul></div>
         <div class="card" id="play" style="margin-top:12px"><b>Get involved in the UK</b><ul class="sg-list">{g.uk.map(u => <li><a href={u[1]} target="_blank" rel="noopener">{u[0]}</a></li>)}</ul></div>
         <div class="card" style="margin-top:12px"><b>Think you know it?</b><p class="small">Try today's Beat the Brain on Expert.</p><a class="btn" href={`${base}daily.html?level=4`}>Play on Expert</a></div>

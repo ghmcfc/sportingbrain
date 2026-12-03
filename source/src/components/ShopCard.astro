@@ -1,0 +1,16 @@
+---
+// In-article Amazon pick: the single most relevant item for this page, high enough to be seen.
+// Uses the same picks as the strip at the foot of the page (Base.astro), so the two always agree.
+import { amz, picksFor } from '../data/shop.js';
+interface Props { path: string; }
+const P = picksFor(Astro.props.path);
+const top = P && P.items[0];
+---
+{top && <aside class="shop-card" aria-label="Recommended on Amazon">
+  <p class="sc-k">Recommended</p>
+  <b class="sc-n">{top[0]}</b>
+  <p class="sc-w">{top[2]}</p>
+  <a class="sc-btn" href={amz(top[1])} target="_blank" rel="sponsored nofollow noopener" data-track={`amz-card-${P.key}`}>View on Amazon <span aria-hidden="true">›</span></a>
+  {P.items.length > 1 && <a class="sc-more" href="#gs-h">More picks for this page</a>}
+  <p class="sc-aff">Affiliate link: we may earn a small commission, at no extra cost to you.</p>
+</aside>}
