@@ -986,7 +986,7 @@ function wireShares(){document.querySelectorAll('[data-sh]').forEach(a=>{const k
   if(k==='x')a.href='https://x.com/intent/post?text='+t+'&url='+u;
   if(k==='wa')a.href='https://wa.me/?text='+t+'%20'+u;
   if(k==='fb')a.href='https://www.facebook.com/sharer/sharer.php?u='+u;
-  if(k==='ig')a.onclick=async()=>{const u2='https://sportingbrain.com/cartelaroo-court.html';const cap=SHMSG+' '+u2+' #ManCity #MCFC #115';
+  if(k==='ig')a.onclick=async()=>{const u2='https://sportingbrain.com/cartelaroo-court.html';const cap=SHMSG+' '+u2+' #ManCity #MCFC #115Charges #PremierLeague #CartelarooCourt';
     try{await navigator.clipboard.writeText(cap);}catch(e){}
     try{let blob;if(window.__finDone&&typeof drawCard==='function'){blob=await new Promise(r=>drawCard().toBlob(r,'image/png'));}else{blob=await (await fetch('/og/cartelaroo-court.png')).blob();}
       const f=new File([blob],'cartelaroo-court.png',{type:'image/png'});
