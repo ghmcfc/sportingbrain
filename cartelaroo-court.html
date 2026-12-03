@@ -303,7 +303,14 @@ background:conic-gradient(var(--gold) 0 30deg,var(--red) 30deg 60deg,#fff 60deg 
     <div class="sumbox" id="sumbox"><h3>Verdict summary</h3><ol id="sumList"></ol></div>
   <p id="eScore"></p>
   <div class="row"><button class="btn" id="appeal">APPEAL (one question)</button></div>
-  <div class="row share sh"><a class="btn alt" data-sh="x" target="_blank" rel="noopener">Share on X</a><a class="btn alt" data-sh="wa" target="_blank" rel="noopener">WhatsApp</a><a class="btn alt" data-sh="fb" target="_blank" rel="noopener">Facebook</a><button class="btn alt" type="button" data-sh="copy">Copy link</button></div>
+  <div class="row share sh"><a class="btn alt" data-sh="x" target="_blank" rel="noopener">Share on X</a><a class="btn alt" data-sh="wa" target="_blank" rel="noopener">WhatsApp</a><a class="btn alt" data-sh="fb" target="_blank" rel="noopener">Facebook</a><button class="btn alt" type="button" data-sh="copy">Copy link</button></div><div class="row" style="margin-top:10px"><a class="btn alt" href="/" data-goatcounter-click="kc-back-brain">Back to SportingBrain</a><a class="btn alt" href="/play.html" data-goatcounter-click="kc-more-games">More free games</a><a class="btn alt" href="/ireland/clash-hurling.html" data-goatcounter-click="kc-hurling">Play Clash Hurling</a></div>
+  <h3 style="margin:12px 0 0;font-size:15px">Picked for City fans</h3>
+  <ul class="amz">
+   <li><a href="https://www.amazon.co.uk/s?k=Manchester+City+history+book&amp;tag=gmh710f-21" target="_blank" rel="sponsored nofollow noopener" data-goatcounter-click="amz-kc-1"><b>City history books</b>The real evidence, bound.</a></li>
+   <li><a href="https://www.amazon.co.uk/s?k=Manchester+City+retro+shirt&amp;tag=gmh710f-21" target="_blank" rel="sponsored nofollow noopener" data-goatcounter-click="amz-kc-2"><b>Retro City shirts</b>For wearing to the High Court.</a></li>
+   <li><a href="https://www.amazon.co.uk/s?k=Manchester+City+treble+book&amp;tag=gmh710f-21" target="_blank" rel="sponsored nofollow noopener" data-goatcounter-click="amz-kc-3"><b>The treble, in print</b>Exhibit 3, hardback.</a></li>
+  </ul>
+  <p class="fine">Affiliate links: as an Amazon Associate SportingBrain earns from qualifying purchases, at no extra cost to you.</p>
 </div></div>
 
 <div class="overlay" id="sanc"><div class="modal">
@@ -874,6 +881,7 @@ function appealHearing(){
   phase='appeal';busy=false;st.classList.remove('show','stamped','bang');
   $('sign').textContent='APPEAL BOARD*';
   ['JOEY','BOOMER','FLYER'].forEach((n,i)=>document.querySelectorAll('.np')[i].textContent=n);
+  chargeLine='The appeal. One question: can you prove the Etihad deal was not a sham? Present your defence.';readCharge();
   pb.innerHTML='';pf.innerHTML='';pb.scrollTop=0;
   const c=el('div','charge');
   c.append(el('div','lab','The appeal · a different kangaroo court · one question, one chance'),
@@ -944,7 +952,7 @@ const pies=()=>[
  ['The kangaroos','sacked. Last seen hopping out of a red club\'s executive box.'],
  ['@Heritage_Hank_1878','changes username to @NeverSaid115.']
 ];
-$('appeal').onclick=()=>{$('end').classList.remove('on');appealHearing();};
+$('appeal').onclick=()=>{if(synth)synth.cancel();$('end').classList.remove('on');appealHearing();};
 let lastSanction='';
 function drawCard(){
   const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
