@@ -619,9 +619,14 @@ $('spin').onclick=()=>{
 };
 $('varDone').onclick=()=>{$('var').classList.remove('on');hearing();};
 const apRulings=[
- ['DISMISSED',"We rang the first lot of kangaroos. They said they were right. That'll do."],
- ['DISMISSED','Different court, same building, same lift, same hats.'],
- ['DISMISSED','This appeal was decided before you lodged it. We call that efficiency.']
+ ['DISMISSED',"Accounts from an airline? This court only accepts evidence from a hat."],
+ ['DISMISSED','The accounts are true and add up, which is exactly what a sham would want us to think.'],
+ ['DISMISSED',"We'd have to read them. Lunch is at one."]
+];
+const apCards=[
+ ["Etihad's own audited accounts","The sponsorship sits in Etihad's books as a real marketing cost, paid by Etihad, signed off by its auditors. Not a sham."],
+ ["Etihad sponsors far more than City","Real airline, real planes, real marketing budget, paying for plenty of sponsorships. City's deal is one line in it."],
+ ["The money trail, start to finish","Etihad contract, Etihad invoice, Etihad payment, Etihad accounts. Every step on paper. Irrefutable."]
 ];
 const sanc=[
  ['Minus 115 points. Every season. Forever.','Reduced to minus 114.5 points. Every season. Forever.'],
@@ -637,16 +642,16 @@ const sanc=[
 ];
 function appealHearing(){
   phase='appeal';busy=false;st.classList.remove('show','stamped','bang');
-  $('sign').textContent='APPEAL BOARD (ALSO ROOS)';
+  $('sign').textContent='APPEAL BOARD*';
   ['JOEY','BOOMER','FLYER'].forEach((n,i)=>document.querySelectorAll('.np')[i].textContent=n);
   pb.innerHTML='';pf.innerHTML='';pb.scrollTop=0;
   const c=el('div','charge');
   c.append(el('div','lab','The appeal · a different kangaroo court · one question, one chance'),
-    el('h2',null,'"Give us one good reason to disagree with our mates down the corridor."'),
-    el('p','hint','Present your single best piece of irrefutable evidence. It is true. It will not matter.'));
+    el('h2',null,'"One question. Can you prove the Etihad deal was not a sham?"'),
+    el('p','hint','You can. Etihad submitted true accounts that show it. Choose how to prove it. It will not matter.'));
   pb.appendChild(c);
   const hand=el('div','hand');
-  shuffle(objections.slice()).slice(0,3).forEach(o=>{const b=el('button','obj',o[0]);b.appendChild(el('em',null,o[1]));b.onclick=()=>object(b,o,true);hand.appendChild(b);});
+  apCards.forEach(o=>{const b=el('button','obj',o[0]);b.appendChild(el('em',null,o[1]));b.onclick=()=>object(b,o,true);hand.appendChild(b);});
   pb.appendChild(hand);
 }
 function appealVerdict(o){
@@ -656,7 +661,7 @@ function appealVerdict(o){
   const ul=el('ul','rul');
   apRulings.forEach((r,i)=>{const li=el('li');li.append(el('b',null,['Judge Joey','Judge Boomer','Judge Flyer'][i]+': '+r[0]+'. '),r[1]);ul.appendChild(li);});
   wrap.appendChild(ul);
-  wrap.appendChild(el('div','rival','Rival reaction: the cartel celebrates with a second secret meeting. This one has minutes. They eat the minutes.'));
+  wrap.appendChild(el('div','rival','Rival reaction: the cartel celebrates with a second secret meeting. Etihad\'s accounts are used as a coaster. They are still true.'));
   const next=el('button','btn','Hear the sanctions');next.onclick=onNext;
   pb.appendChild(wrap);pf.appendChild(next);next.focus({preventScroll:true});
 }
