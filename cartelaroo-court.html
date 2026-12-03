@@ -727,7 +727,7 @@ function hearing(){if(synth)synth.cancel();
   const hand=el('div','hand');
   deck.splice(0,3).forEach(o=>{const b=el('button','obj',o[0]);b.appendChild(el('em',null,o[1]));b.onclick=()=>object(b,o);hand.appendChild(b);});
   pb.appendChild(hand);hud();
-  chargeLine=last?`Final charge: ${curCharge.replace(/^Rule [^:]+:\s*/,'')}.`:`Charges ${from} to ${to}. The charge: ${curCharge.replace(/^Rule [^:]+:\s*/,'')}.`;
+  chargeLine=(last?`Final charge: ${curCharge.replace(/^Rule [^:]+:\s*/,'')}.`:`Charges ${from} to ${to}. The charge: ${curCharge.replace(/^Rule [^:]+:\s*/,'')}.`)+' Present your defence.';
   readCharge();
 }
 function object(btn,o,ap){
