@@ -109,6 +109,7 @@ background:conic-gradient(var(--gold) 0 30deg,var(--red) 30deg 60deg,#fff 60deg 
 @keyframes lol{to{transform:translateY(-8px) rotate(3deg)}}
 .stack{transform-box:fill-box;transform-origin:50% 100%;animation:grow .9s cubic-bezier(.2,1.4,.4,1)}
 @keyframes grow{from{transform:scaleY(0)}to{transform:none}}
+.sumbox{background:var(--soft);border:3px solid var(--red);border-radius:12px;padding:10px 12px;margin:10px 0;scroll-margin:12px}.sumbox h3{margin:0 0 6px;font-size:15px;color:var(--red)}.sumbox ol{margin:0;padding-left:20px;display:grid;gap:4px;font-size:14px}.sumbox b{color:var(--red)}
 .slist{list-style:none;margin:8px 0;padding:0;display:grid;gap:6px}
 .slist li{background:var(--soft);border-left:5px solid var(--red);border-radius:8px;padding:7px 10px;font-weight:800;font-size:14px}
 .slist s{opacity:.55;font-weight:700}.slist ins{text-decoration:none;color:#1f9d55;display:block;font-weight:900}
@@ -119,9 +120,9 @@ background:conic-gradient(var(--gold) 0 30deg,var(--red) 30deg 60deg,#fff 60deg 
 @media(prefers-reduced-motion:reduce){.plane,.waves,.lol use,.stack{animation:none}.plane{transform:translate(400px,46px)}}
 .sanction{background:var(--soft);border-radius:12px;padding:10px 12px;margin:10px 0;font-weight:800}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.ticker{position:fixed;left:0;right:0;bottom:0;height:38px;padding-bottom:env(safe-area-inset-bottom);background:var(--red);color:#fff;display:flex;align-items:center;overflow:hidden;z-index:4;font-weight:900;font-size:14px}
-.ticker b{flex:none;background:#fff;color:var(--red);height:100%;display:grid;place-items:center;padding:0 12px;font-family:"Bowlby One",sans-serif;font-weight:400;z-index:1}
-.ticker div{white-space:nowrap;animation:roll 110s linear infinite;padding-left:100%}
+.ticker{position:fixed;left:0;right:0;bottom:0;height:38px;padding-bottom:env(safe-area-inset-bottom);background:var(--gold);color:#1c2c5b;display:flex;align-items:center;overflow:hidden;z-index:4;font-weight:900;font-size:14px}
+.ticker b{flex:none;background:var(--red);color:#fff;height:100%;display:grid;place-items:center;padding:0 12px;font-family:"Bowlby One",sans-serif;font-weight:400;z-index:1}
+.ticker div{white-space:nowrap;animation:roll 65s linear infinite;padding-left:100%}
 @keyframes roll{to{transform:translateX(-100%)}}
 .fine{font-size:12px;opacity:.75}
 @media(max-width:700px){
@@ -233,6 +234,7 @@ background:conic-gradient(var(--gold) 0 30deg,var(--red) 30deg 60deg,#fff 60deg 
   <h2>Man City Cartelaroo Court</h2>
   <p>You are City's barrister. Every card in your hand is <b>irrefutable evidence</b>, all of it true: what the club built on and off the pitch, and the holes in the case.</p>
   <p>Three kangaroo judges will throw out every one of them as a lie, unreliable or ignored, for whatever reason they fancy. The verdict was printed before you arrived.</p>
+  <p><b>Every trial is different:</b> new judges, new charges, new evidence, new sanctions. <b>The verdict never changes.</b></p>
   <p class="fine">Satire. Made-up charges, kangaroos and sanctions. Real world: an independent commission found City guilty of 114 of 115 charges in September 2026, and the club is appealing.</p>
   <div class="row" style="margin-top:12px"><button class="btn" id="go">Enter the court</button></div>
   <div class="row share sh"><a class="btn alt" data-sh="x" target="_blank" rel="noopener">Share on X</a><a class="btn alt" data-sh="wa" target="_blank" rel="noopener">WhatsApp</a><a class="btn alt" data-sh="fb" target="_blank" rel="noopener">Facebook</a><button class="btn alt" type="button" data-sh="copy">Copy link</button></div>
@@ -258,7 +260,8 @@ background:conic-gradient(var(--gold) 0 30deg,var(--red) 30deg 60deg,#fff 60deg 
   <h2 id="eTitle">Final verdict</h2>
   <div class="big" style="font-size:clamp(26px,5vw,38px)">GUILTY of 114</div>
   <p id="eText"></p>
-    <p id="eScore"></p>
+    <div class="sumbox" id="sumbox"><h3>Verdict summary</h3><ol id="sumList"></ol></div>
+  <p id="eScore"></p>
   <div class="row"><button class="btn" id="appeal">APPEAL (one question)</button></div>
   <div class="row share sh"><a class="btn alt" data-sh="x" target="_blank" rel="noopener">Share on X</a><a class="btn alt" data-sh="wa" target="_blank" rel="noopener">WhatsApp</a><a class="btn alt" data-sh="fb" target="_blank" rel="noopener">Facebook</a><button class="btn alt" type="button" data-sh="copy">Copy link</button></div>
 </div></div>
@@ -368,6 +371,19 @@ const charges=[
  "Rule $.1: Forcing the League to spend more on lawyers than on grassroots pitches",
  "Rule SM.1: Not being invited to the cartel's secret meeting, then knowing about it anyway",
  "Rule I.14: Receiving 14 'interventions' from rival clubs and still not having the decency to collapse"
+,
+ "Rule E.12: Building a women's team that wins things, without a heritage certificate",
+ "Rule G.7: Having a stadium that doesn't need buckets when it rains",
+ "Rule D.3: Turning Stockport lads into England internationals without a licence",
+ "Rule W.4: Winning at grounds where only red clubs are allowed to win",
+ "Rule T.1: Owning a tram stop, which is showing off",
+ "Rule O.2: Having owners who put money in instead of taking it out",
+ "Rule C.115: Making '115' the most-typed number on the internet",
+ "Rule SB.1: Selling academy players for more than rivals spend on their whole first team",
+ "Rule F.9: Filling the trophy cabinet so fast it needed planning permission",
+ "Rule P.9: Having a training ground with showers that work",
+ "Rule M.2: Keeping the same manager long enough for him to learn the players' names",
+ "Rule J.4: Making a pundit say 'I can't see past City' on air, causing him distress"
 ];
 const objections=[
  ["Exhibit 1: The City Football Academy","Built on old industrial land in east Manchester. Pitches, a school, a youth stadium. Fact.",
@@ -402,6 +418,23 @@ const objections=[
   [["IGNORED","That's 'heritage'. Heritage is exempt."],["UNRELIABLE","The court tried to read it but a ceiling tile fell on it."],["LIE","Debt isn't real if you've been doing it since 1992."]]],
  ["Exhibit 16: A recruitment and coaching model the whole league copies","Rivals hire City's staff and steal City's tactics.",
   [["IGNORED","Copying City is 'innovation'. Being City is 'cheating'."],["LIE","Everyone copies everyone. The court is copying another court's verdict."],["UNRELIABLE","The copiers still finished below City, which is aggravating."]]]
+,
+ ["Exhibit 17: Six league titles in seven seasons","Earned over 38 games a year, in front of everyone.",
+  [["LIE","Seven seasons is too long ago. The court only remembers last Tuesday."],["IGNORED","Consistency is suspicious. Real clubs have a 'transition year' every year."],["UNRELIABLE","The league table was compiled by the League. We don't trust the League. Wait."]]],
+ ["Exhibit 18: Club World Cup winners, 2023","Champions of the world, officially.",
+  [["IGNORED","The world is a big place. The cartel wasn't consulted about it."],["LIE","There is no world. There is only the cartel."],["UNRELIABLE","FIFA gave it to them. The court only accepts trophies from heritage."]]],
+ ["Exhibit 19: A women's team that has won the WSL","Built properly, years before it was fashionable.",
+  [["IGNORED","The court was not aware women played football. It has been informed. It is ignoring it."],["UNRELIABLE","Winning in two leagues at once is greedy."],["LIE","A rival's podcast said they don't count. The podcast has 400 listeners."]]],
+ ["Exhibit 20: Owners who invest instead of borrowing against the club","No billion-pound debt. No dividends drained out.",
+  [["IGNORED","Debt is tradition. Investment is doping. Read a dictionary (the cartel's)."],["LIE","Nobody puts money into football. The court has met the cartel."],["UNRELIABLE","Suspiciously responsible. Under investigation."]]],
+ ["Exhibit 21: Rivals have owner-linked sponsors too","Look at the shirts. Look at the stadium names.",
+  [["IGNORED","Their owner-linked deals are 'commercial excellence'. Yours are 'a scheme'."],["UNRELIABLE","Whataboutery. The court invented whataboutery and won't have it used against it."],["LIE","The court looked at their shirts. The court saw nothing. The court had its eyes shut."]]],
+ ["Exhibit 22: Thousands of documents, dozens of witnesses","A comprehensive body of irrefutable evidence. Literally.",
+  [["UNRELIABLE","Too many documents. Guilty people have lots of documents."],["IGNORED","The court read the first page and the Mystic Hat's summary."],["LIE","Witnesses can't be trusted. They were there."]]],
+ ["Exhibit 23: The Etihad Campus tram stop and new homes","Public transport and housing, where there was wasteland.",
+  [["IGNORED","Trams are a commercial arrangement with the concept of travel."],["LIE","The court got the bus. The court saw no tram."],["UNRELIABLE","Built by a football club? Next you'll say they built a school. Oh."]]],
+ ["Exhibit 24: The rules said 'fair value', and it was","Independent valuations, signed and filed.",
+  [["UNRELIABLE","Fair value is whatever the cartel says it is, on the day."],["IGNORED","Independent valuers were not in the WhatsApp group."],["LIE","The value was fair. Fair is suspicious. See Exhibit 22."]]]
 ];
 const excuses=[
  "A Merseyside club asks for the 2019 title it lost by a point, and the 2022 one it lost by a point, 'while we're at it'.",
@@ -567,8 +600,11 @@ if(synth){loadVoices();synth.onvoiceschanged=loadVoices;}
 function say(text,k){if(!voiceOn||!synth)return;try{const u=new SpeechSynthesisUtterance(text);if(!VLIST.length)loadVoices();const gb=VLIST.filter(v=>/en-GB/i.test(v.lang)),pool=gb.length?gb:VLIST;if(pool.length)u.voice=pool[k%pool.length];u.lang='en-GB';u.pitch=VOX[k].p;u.rate=Math.min(1.2,VOX[k].r*(speed<1?1.1:1));u.volume=1;synth.speak(u);}catch(e){}}
 function sayRulings(rs,verdictWord){if(!voiceOn||!synth)return;synth.cancel();rs.forEach((r,i)=>say(r[0]+'! '+r[1],i));say(verdictWord,3);}
 const ends=[25,50,75,100,114,115];
-const names=['Judge Hoppy','Judge Pouch','Judge Skippy'];
-let phase='trial',h=0,heard=0,guilty=0,facts=0,cartel=0,appealN=0,speed=1,bill=0,deck=[],cdeck=[],busy=false;
+let names=['Judge Hoppy','Judge Pouch','Judge Skippy'],trialN=0;
+const PANELS=[['HOPPY','POUCH','SKIPPY'],['BOUNCER','KANGA','JOEY SR'],['ROO','BUSHY','TAILS'],['DUNDEE','BOING','MARSUPIO'],['SPRINGY','BIG RED','LITTLE RED'],['HOPKINS','POUCHLEY','SKIPWORTH']];
+const SIGNS=['INDEPENDENT* COMMISSION','VERY NEUTRAL PANEL*','FAIR PLAY TRIBUNAL*','UNBIASED* HEARING','IMPARTIAL* COMMISSION'];
+const cap=w=>w.split(' ').map(x=>x[0]+x.slice(1).toLowerCase()).join(' ');
+let vlog=[],phase='trial',h=0,heard=0,guilty=0,facts=0,cartel=0,appealN=0,speed=1,bill=0,deck=[],cdeck=[],busy=false;
 const st=$('stage'),pb=$('pbody'),pf=$('pfoot');
 
 function postEl(p,melt){const d=el('div','post'),b=el('b',null,p[0].replace(/_/g,' ')+' ');
@@ -587,7 +623,7 @@ function hearing(){if(synth)synth.cancel();
   if(deck.length<3)deck=shuffle(objections.slice());
   pb.innerHTML='';pf.innerHTML='';pb.scrollTop=0;
   const c=el('div','charge');
-  c.append(el('div','lab',last?'Charge 115 of 115':`Charges ${from} to ${to} · hearing ${h+1} of 6`),
+  c.append(el('div','lab',(last?'Charge 115 of 115':`Charges ${from} to ${to} · hearing ${h+1} of 6`)+` · Trial #${trialN}`),
     el('h2',null,last?'Rule Z.1: Being a bit boring in 2010':cdeck.pop()),
     el('p','hint',last?'The final charge. The kangaroos look nervous.':'Present your irrefutable evidence, counsel. It is all true. None of it will matter.'));
   pb.appendChild(c);
@@ -625,7 +661,7 @@ function verdict(last,o){
     wrap.appendChild(el('p','vt','Charge 115 cleared. Even the kangaroos could not stand that one up. Your legal team celebrates like they won the league, which, legally, they may not have.'));
     next.textContent='Final verdict';
   }else{
-    guilty+=n;cartel+=9+Math.random()*6;bill+=3+Math.random()*7;
+    guilty+=n;cartel+=9+Math.random()*6;vlog.push([ends[h]-n+1,ends[h],o[0].replace(/^Exhibit \d+: /,''),o[2].map(r=>r[0]).join(', ')]);bill+=3+Math.random()*7;
     vh.appendChild(el('span','lab',`+${n} charges · irrefutable evidence refuted: ${o[0].replace(/^Exhibit \d+: /,'')}`));
     const ul=el('ul','rul');
     o[2].forEach((r,i)=>{const li=el('li');li.append(el('b',null,names[i]+': '+r[0]+'. '),r[1]);ul.appendChild(li);});
@@ -668,18 +704,35 @@ const apCards=[
  ["Etihad sponsors far more than City","Real airline, real planes, real marketing budget, paying for plenty of sponsorships. City's deal is one line in it."],
  ["The money trail, start to finish","Etihad contract, Etihad invoice, Etihad payment, Etihad accounts. Every step on paper. Irrefutable."]
 ];
-const sanc=[
- ['Minus 115 points. Every season. Forever.','Reduced to minus 114.5 points. Every season. Forever.'],
+const sancPool=[
  ['Every title since 2012 handed to whoever finished second.','You may keep the FA Cups, in a cupboard, facing the wall.'],
  ['Relegated to the Conference, then Sunday league, then the moon.','The moon reduced to low Earth orbit.'],
  ["Home games played under a rival's leaking roof.",'Wellies now provided free of charge.'],
  ['Banned from passing the ball more than nine times in a row.','Raised to ten, on Tuesdays only.'],
  ["Club badge redesigned by a red club's marketing team.",'Sky blue permitted, as one small dot.'],
- ["Pay the League's legal bill, the cartel's lawyers and the broadcaster's man's parking.",'Parking waived.'],
  ['Apologise to the cartel in Comic Sans, by post, to a yacht.','Font changed to Arial. Still the yacht.'],
  ["Every new player must be bought from a 'heritage' club at ten times the price.",'Eight times the price.'],
- ['The Etihad renamed "The Stadium of 115".','Renamed "The Stadium of 114".']
+ ['The Etihad renamed "The Stadium of 115".','Renamed "The Stadium of 114".'],
+ ['All matches kick off at 7:45am on a Tuesday, away, in the rain.','Kick-off moved to 7:46am.'],
+ ['Squad limited to eleven players, all of them goalkeepers.','One may be a left-back.'],
+ ['Every goal must be reviewed by VAR for "vibes".','VAR may now take a lunch break mid-review.'],
+ ['The trophy cabinet to be bricked up and turned into a rival club museum.','A small window left so you can see your trophies through it.'],
+ ['Fans must sing in the key of the cartel.','Humming permitted.'],
+ ['City must write "I will not be good at football" 115 times on the Etihad big screen.','114 times.']
 ];
+const money=n=>n>=1000?'£'+(n/1000).toFixed(2)+'bn':'£'+n+'m';
+function makeSanctions(){
+  const pts=[66,87,99,115,150,177,200,230][Math.floor(Math.random()*8)];
+  const yrs=Math.floor(Math.random()*4)+2,fine=(Math.floor(Math.random()*18)+3)*50,ban=Math.floor(Math.random()*9)+3;
+  const titles=shuffle(['2012','2014','2018','2019','2021','2022','2023','2024']).slice(0,Math.floor(Math.random()*3)+2).sort().join(', ');
+  return [
+   [`Points deduction: minus ${pts} points, every season for ${yrs} seasons.`,`Reduced to minus ${pts-0.5} points. Still ${yrs} seasons. Generous.`],
+   [`Fine: ${money(fine)}, payable to "the game" (the cartel's group chat).`,`Reduced to ${money(fine-1)}. Payable by Friday, in coins.`],
+   [`Transfer ban: ${ban} windows. Loans banned. Window shopping banned.`,`Window shopping allowed. Transfers still banned for ${ban} windows.`],
+   [`Stripped of the ${titles} titles, all handed to whoever finished second.`,'City may keep the medals, in a drawer, facing the wall.'],
+   [`Pay the League's ${money(Math.round(bill))} legal bill, plus the cartel's lawyers.`,"The cartel lawyers' biscuits removed from the bill."]
+  ].concat(shuffle(sancPool.slice()).slice(0,innerWidth<700?2:3));
+}
 function appealHearing(){
   phase='appeal';busy=false;st.classList.remove('show','stamped','bang');
   $('sign').textContent='APPEAL BOARD*';
@@ -707,7 +760,7 @@ function appealVerdict(o){
 }
 let sstep=0,sset=[];
 function showSanctions(){
-  sstep=0;sset=shuffle(sanc.slice()).slice(0,innerWidth<700?5:7);
+  sstep=0;sset=makeSanctions();
   $('sLab').textContent='Sanctions · handed down by the kangaroos';
   $('sTitle').textContent='THE SANCTIONS';$('sTitle').style.color='';
   $('sIntro').textContent=`Proportionate, says the League. The League's legal bill now stands at £${bill.toFixed(1)}m, paid by "the game".`;
@@ -731,7 +784,15 @@ function finish(){
   $('eTitle').textContent=appealN?appeals[Math.min(appealN,4)].split(':')[0]+': final verdict':'Final verdict';
   $('eText').textContent='Guilty of 114 charges, not guilty of 1. Your client is "surprised and disappointed" and will be "relentless". The kangaroos are already booking the next hearing.';
   $('eScore').textContent=`Facts presented: ${facts}. Facts accepted: 0. What City built: an academy on old industrial land, 100 points, a treble, four titles in a row, homegrown England players and a rebuilt east Manchester. What the court relied on: a hat, fourteen interventions in capitals and a man outside a door.`;
-  $('end').classList.add('on');$('appeal').focus();
+  const sl=$('sumList');sl.innerHTML='';
+  vlog.forEach(v=>{const li=el('li');li.append(`Charges ${v[0]} to ${v[1]}: `,el('b',null,'GUILTY'),`. Irrefutable evidence: ${v[2]}. Ruled: ${v[3]}.`);sl.appendChild(li);});
+  const li=el('li');li.append('Charge 115: ',el('b',null,'NOT GUILTY'),' (even the kangaroos had limits).');sl.appendChild(li);
+  $('end').classList.add('on');$('appeal').focus({preventScroll:true});
+  setTimeout(()=>$('sumbox').scrollIntoView({behavior:'smooth',block:'start'}),250);
+  if(voiceOn&&synth){synth.cancel();
+    say(`Trial number ${trialN}. ${vlog.length} hearings. One hundred and fifteen charges. ${facts} pieces of irrefutable evidence presented. None accepted.`,1);
+    vlog.forEach((v,i)=>say(`Charges ${v[0]} to ${v[1]}. ${v[2]}. Guilty.`,i%3));
+    say('Charge one hundred and fifteen. Not guilty. Final verdict: guilty of one hundred and fourteen. This sham is concluded.',3);}
 }
 const pies=()=>[
  ['The League','ordered to pay City £1.15bn, plus its own £'+bill.toFixed(1)+'m legal bill. Asks if it can pay "for the good of the game". Told no.'],
@@ -777,8 +838,8 @@ $('copy').onclick=()=>{
   const txt=`I defended City in Man City Cartelaroo Court. Facts presented: ${facts}. Facts accepted: 0. Kangaroos said guilty of 114, appeal dismissed, sanctions 'generously' trimmed by a whisker. Then the High Court: £1.15bn compensation, humble pie all round for the cartel. Still a sham. https://sportingbrain.com/cartelaroo-court.html`;
   try{navigator.clipboard.writeText(txt).then(()=>$('copied').textContent='Copied',()=>$('copied').textContent='Copy blocked here');}catch(e){$('copied').textContent='Copy blocked here';}
 };
-function reset(){phase='trial';$('sign').textContent='INDEPENDENT* COMMISSION';['HOPPY','POUCH','SKIPPY'].forEach((n,i)=>document.querySelectorAll('.np')[i].textContent=n);bill=0;h=0;heard=0;guilty=0;facts=0;cartel=0;deck=[];cdeck=[];hearing();}
-$('go').onclick=()=>{$('intro').classList.remove('on');reset();};
+function reset(){vlog=[];phase='trial';trialN++;const pn=PANELS[(trialN-1)%PANELS.length];names=pn.map(n=>'Judge '+cap(n));$('sign').textContent=SIGNS[(trialN-1)%SIGNS.length];pn.forEach((n,i)=>document.querySelectorAll('.np')[i].textContent=n);bill=0;h=0;heard=0;guilty=0;facts=0;cartel=0;deck=[];cdeck=[];hearing();}
+$('go').onclick=()=>{$('intro').classList.remove('on');};
 reset();
 }
 </script>
