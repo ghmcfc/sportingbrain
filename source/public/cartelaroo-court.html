@@ -815,7 +815,8 @@ function finish(){
   if(voiceOn&&synth){synth.cancel();
     say(`Here's how trial ${trialN} went.`,5);
     vlog.forEach(v=>say(`Charges ${v[0]} to ${v[1]}: ${lcx(v[2])}. Thrown out. Guilty.`,5));
-    say(`Charge one hundred and fifteen: not guilty. ${facts} pieces of irrefutable evidence, none accepted. Final verdict: guilty of one hundred and fourteen. This sham is concluded.`,5);}
+    say(`Charge one hundred and fifteen: not guilty. ${facts} pieces of irrefutable evidence, none accepted. Final verdict: guilty of one hundred and fourteen. This sham is concluded.`,5);
+    say('What City built: an academy on old industrial land, 100 points, a treble, four titles in a row, homegrown England players and a rebuilt east Manchester. What the court relied on: a hat, fourteen interventions in capitals, and a man outside a door.',5);}
 }
 const pies=()=>[
  ['The League','ordered to pay City £1.15bn, plus its own £'+bill.toFixed(1)+'m legal bill. Asks if it can pay "for the good of the game". Told no.'],
