@@ -250,7 +250,7 @@ background:conic-gradient(var(--gold) 0 30deg,var(--red) 30deg 60deg,#fff 60deg 
 <div class="overlay" id="shareSheet"><div class="modal"><h2 style="color:var(--navy)">Share the stitch-up</h2><p>Send it to every City fan you know, and one bitter rival.</p><div class="row share sh"><a class="btn alt" data-sh="x" target="_blank" rel="noopener">Share on X</a><a class="btn alt" data-sh="wa" target="_blank" rel="noopener">WhatsApp</a><a class="btn alt" data-sh="fb" target="_blank" rel="noopener">Facebook</a><button class="btn alt" type="button" data-sh="copy">Copy link</button></div><div class="row" style="margin-top:10px"><button class="btn" type="button" id="shClose">Back to court</button></div></div></div>
 <div class="overlay" id="var"><div class="modal">
   <h2>Bonus round: VAR Lottery</h2>
-  <p>Spin to find out whether City get a penalty this season. The officials have checked the wheel and found it clear and obvious.</p>
+  <p id="varQ"></p>
   <div class="pin"></div><div class="wheel" id="wheel"></div>
   <div class="wres" id="wres"></div>
   <div class="row" style="justify-content:center"><button class="btn" id="spin">Spin the wheel</button><button class="btn alt" id="varDone" hidden>Back to court</button></div>
@@ -693,14 +693,24 @@ function onNext(){if(synth)synth.cancel();
   if(h===2){h++;openVar();return;}
   h++;hearing();
 }
-function openVar(){$('wres').textContent='';$('spin').hidden=false;$('varDone').hidden=true;$('var').classList.add('on');$('spin').focus();}
+const VARS=[
+ ['Penalty to City this season?',['NO','NO. CHECK COMPLETE.','NO (VAR WAS AT LUNCH)','NO, CLEAR AND OBVIOUS'],'MAYBE IN 2031 (SUBJECT TO REVIEW)'],
+ ["Was City's striker offside by an eyelash?",['OFFSIDE, BY ONE EYELASH','OFFSIDE (LINES DRAWN IN RED CRAYON)','OFFSIDE, HIS SHADOW WAS AHEAD'],'ONSIDE (OVERRULED BY THE CARTEL)'],
+ ['Red card for the rival defender who tackled a City player into Row Z?',['NO, "HE GOT THE BALL"','NO, IT\'S A CONTACT SPORT','NO, HE\'S A HERITAGE PLAYER'],'YELLOW, IN 2031'],
+ ["Handball by the big red club's centre-back on the line?",['NO, NATURAL SILHOUETTE','NO, HIS ARM WAS "HISTORIC"','NO, THE BALL HANDLED HIM'],'PENALTY... TO THE OTHER END'],
+ ["Did City's shot cross the goal line?",['NO, CAMERA 3 WAS ON A YACHT','NO, LINE MOVED AT HALF-TIME','NO, BALL ONLY 99% OVER'],'GOAL (DISALLOWED FOR VIBES)'],
+ ['Stoppage time while City are winning?',['11 MINUTES','14 MINUTES, PLUS LUNCH','UNTIL THE RIVAL SCORES'],'4 MINUTES (REFEREE FAINTS)'],
+ ['City goal: any foul in the build-up?',['YES, 14 PASSES EARLIER','YES, A BLADE OF GRASS WAS FOULED','YES, THE KEEPER LOOKED SAD'],'NO FOUL (CHECK STILL ONGOING)']
+];
+let curVar=VARS[0];
+function openVar(){curVar=pick(VARS);$('varQ').textContent='VAR is reviewing: '+curVar[0]+' Spin the wheel. The officials have checked it and found it clear and obvious.';$('wres').textContent='';$('spin').hidden=false;$('varDone').hidden=true;$('var').classList.add('on');$('spin').focus();}
 let rot=0;
 $('spin').onclick=()=>{
   const lucky=Math.random()<.06,seg=lucky?0:1+Math.floor(Math.random()*11);
   rot+=360*5+(360-(seg*30+15))-(rot%360);
   $('wheel').style.transform=`rotate(${rot}deg)`;$('spin').hidden=true;
   setTimeout(()=>{
-    $('wres').textContent=lucky?'MAYBE IN 2031 (subject to review)':pick(['NO','NO. CHECK COMPLETE.','NO (VAR WAS AT LUNCH)','NO, SHOULDER IN THE BOX','NO, CLEAR AND OBVIOUS']);
+    $('wres').textContent=lucky?curVar[2]:pick(curVar[1]);
     $('varDone').hidden=false;$('varDone').focus();
   },3100*Math.max(speed,.4));
 };
