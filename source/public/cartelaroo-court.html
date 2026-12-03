@@ -45,7 +45,8 @@ padding:max(8px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) 4
 .acts{display:flex;gap:6px;flex-wrap:wrap}
 .act{font:inherit;font-weight:800;font-size:13px;min-height:34px;padding:4px 12px;border-radius:9px;border:0;background:var(--navy);color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
 .act:hover{background:#2b4180}.act:focus-visible{outline:3px solid var(--gold);outline-offset:2px}.act[aria-pressed=false]{opacity:.65}
-.board{grid-area:board;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.board{grid-area:board;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.stat.bill b{color:#ff8a8a}.stat.bump b{animation:bump .5s}@keyframes bump{50%{transform:scale(1.15)}}
 .stat{background:var(--navy);color:#cfe6fa;border-radius:10px;padding:5px 10px;font-size:11px;font-weight:800;line-height:1.25}
 .stat b{display:block;font-family:"Bowlby One",sans-serif;font-weight:400;font-size:18px;color:var(--gold);white-space:nowrap}
 .side{grid-area:side;display:none}
@@ -140,7 +141,7 @@ background:conic-gradient(var(--gold) 0 30deg,var(--red) 30deg 60deg,#fff 60deg 
 .fine{font-size:12px;opacity:.75}
 @media(max-width:700px){
  body{font-size:14px}.app{gap:6px}
- .stat{padding:4px 8px;font-size:10px}.stat b{font-size:15px}.act{font-size:12px;padding:4px 10px;min-height:32px}
+ .board{grid-template-columns:repeat(3,minmax(0,1fr))}.stat{padding:4px 8px;font-size:10px}.stat b{font-size:15px}.act{font-size:12px;padding:4px 10px;min-height:32px}
  .hand{grid-template-columns:1fr;gap:8px;margin-top:8px}
  .obj{padding:8px 10px;font-size:14px}.obj em{font-size:12px;margin-top:2px}
 }
@@ -168,6 +169,7 @@ background:conic-gradient(var(--gold) 0 30deg,var(--red) 30deg 60deg,#fff 60deg 
   <div class="stat">Charges<b id="sCharge">0/115</b></div>
   <div class="stat">Guilty<b id="sGuilty">0</b></div>
   <div class="stat">Evidence accepted<b id="sBrill">0 of 0</b></div>
+  <div class="stat bill">League legal bill<b id="sBill">£0.0m</b></div>
   <div class="stat">Cartel panic<span class="meter"><i id="cartel"></i></span></div>
 </div>
 
@@ -277,7 +279,7 @@ background:conic-gradient(var(--gold) 0 30deg,var(--red) 30deg 60deg,#fff 60deg 
   <p class="fine">Affiliate links: as an Amazon Associate SportingBrain earns from qualifying purchases, at no extra cost to you.</p>
 </div></div>
 
-<div class="overlay" id="cardSheet"><div class="modal"><h2 style="color:var(--navy)">Your result card</h2><p class="fine" id="cardHint">Share it, or press and hold the image to save it.</p><img class="cardimg" id="cardImg" alt="Your Man City Cartelaroo Court result card"><div class="row" style="justify-content:center"><button class="btn" type="button" id="cardShare">Share card</button><a class="btn alt" id="cardDl" download="cartelaroo-court-result.png">Save image</a><button class="btn alt" type="button" id="cardClose">Close</button></div></div></div>
+<div class="overlay" id="cardSheet"><div class="modal"><h2 style="color:var(--navy)">Your result card</h2><p class="fine" id="cardHint">Share it, or press and hold the image to save it.</p><img class="cardimg" id="cardImg" alt="Your Man City Cartelaroo Court result card"><div class="row" style="justify-content:center"><button class="btn" type="button" id="cardShare">Share card</button><a class="btn alt" id="cardDl" download="cartelaroo-court-result.png" hidden>Save image</a><button class="btn alt" type="button" id="cardClose">Close</button></div></div></div>
 <div class="overlay" id="shareSheet"><div class="modal"><h2 style="color:var(--navy)">Share the stitch-up</h2><p>Send it to every City fan you know, and one bitter rival.</p><div class="row share sh"><a class="btn alt" data-sh="x" target="_blank" rel="noopener">Share on X</a><a class="btn alt" data-sh="wa" target="_blank" rel="noopener">WhatsApp</a><a class="btn alt" data-sh="fb" target="_blank" rel="noopener">Facebook</a><button class="btn alt" type="button" data-sh="copy">Copy link</button></div><div class="row" style="margin-top:10px"><button class="btn" type="button" id="shClose">Back to court</button></div></div></div>
 <div class="overlay" id="instSheet"><div class="modal"><h2 style="color:var(--navy)">Add it to your phone</h2><p>On iPhone: tap the <b>Share</b> button at the bottom of Safari, then <b>Add to Home Screen</b>.</p><p>On Android: tap the <b>⋮</b> menu in Chrome, then <b>Add to Home screen</b> or <b>Install app</b>.</p><p class="fine">It opens full screen like an app. Free, no download store, no sign-up.</p><div class="row"><button class="btn" type="button" id="instClose">Got it</button></div></div></div>
 <div class="overlay" id="var"><div class="modal">
@@ -670,10 +672,10 @@ $('vbtn').onclick=()=>{if(!synth)return;voiceOn=!voiceOn;try{localStorage.setIte
 const VOX=[{p:1.04,r:1.02},{p:0.96,r:0.98},{p:1,r:1.03},{p:0.96,r:0.97},{p:0.97,r:0.94},{p:1,r:1}];
 const spk=t=>t.replace(/£([\d.]+)bn/g,'$1 billion pounds').replace(/£([\d.]+)m/g,'$1 million pounds').replace(/"/g,'');
 let VLIST=[];
-function loadVoices(){const all=synth?synth.getVoices():[];const score=v=>(/natural|neural|enhanced|premium|online/i.test(v.name)?4:0)+(/google/i.test(v.name)?2:0)+(/en-GB/i.test(v.lang)?3:/^en/i.test(v.lang)?1:-9);
+function loadVoices(){const all=synth?synth.getVoices():[];const score=v=>(/natural|neural|enhanced|premium|online|siri/i.test(v.name)?6:0)+(/google/i.test(v.name)?2:0)+(v.localService===false?1:0)+(/en-GB/i.test(v.lang)?3:/^en/i.test(v.lang)?1:-9);
   VLIST=all.filter(v=>/^en/i.test(v.lang)).sort((x,y)=>score(y)-score(x));}
 if(synth){loadVoices();synth.onvoiceschanged=loadVoices;}
-function say(text,k){if(!voiceOn||!synth)return;try{const u=new SpeechSynthesisUtterance(spk(text));if(!VLIST.length)loadVoices();const gb=VLIST.filter(v=>/en-GB/i.test(v.lang)),pool=gb.length?gb:VLIST;if(pool.length){const best=pool.filter(v=>/natural|neural|enhanced|premium|google/i.test(v.name)),pp=best.length?best:pool;u.voice=(k===5||k===4)?pp[0]:pp[k%Math.min(pp.length,3)];}u.lang='en-GB';u.pitch=VOX[k].p;u.rate=Math.min(1.15,VOX[k].r*(speed<1?1.08:1));u.volume=1;synth.speak(u);}catch(e){}}
+function say(text){if(!voiceOn||!synth)return;try{const u=new SpeechSynthesisUtterance(spk(text));if(!VLIST.length)loadVoices();if(VLIST.length)u.voice=VLIST[0];u.lang='en-GB';u.pitch=1;u.rate=1;u.volume=1;synth.speak(u);}catch(e){}}
 function sayRulings(rs,verdictWord){if(!voiceOn||!synth)return;synth.cancel();rs.forEach((r,i)=>say(r[0].charAt(0)+r[0].slice(1).toLowerCase()+'!',i));say(verdictWord,3);}
 const ends=[25,50,75,100,114,115];
 let names=['Judge Hoppy','Judge Pouch','Judge Skippy'],trialN=0;
@@ -695,6 +697,9 @@ function hearingLine(a,b,ex,tags){return pick([
   `Charges ${a} to ${b}. The defence put forward ${lcx(ex)}. ${rulText(tags)} Guilty.`,
   `On charges ${a} to ${b}, City relied on ${lcx(ex)}. ${rulText(tags)} Guilty, again.`,
   `Charges ${a} to ${b}. City's evidence: ${lcx(ex)}. ${rulText(tags)} So, guilty.`]);}
+let shownBill=0;
+function tickBill(){const el2=$('sBill'),target=bill,start=shownBill,t0=performance.now(),d=900;el2.parentNode.classList.remove('bump');void el2.offsetWidth;el2.parentNode.classList.add('bump');
+  const f=now=>{const k=Math.min(1,(now-t0)/d),v=start+(target-start)*k;el2.textContent='£'+v.toFixed(1)+'m';if(k<1)requestAnimationFrame(f);else shownBill=target;};requestAnimationFrame(f);}
 function hud(){
   $('sCharge').textContent=heard+'/115';$('sGuilty').textContent=guilty;
   $('sBrill').textContent='0 of '+facts;$('cartel').style.width=Math.min(100,cartel)+'%';
@@ -726,7 +731,7 @@ function object(btn,o,ap){
   setTimeout(()=>{
     document.querySelectorAll('#cards text').forEach((t,i)=>{t.textContent=ap?'DISMISSED':last?['NOT','GUILTY','(SHOCK)'][i]:o[2][i][0];});
     st.classList.add('show');facts++;
-    sayRulings(ap?apRulings:last?[['Not guilty','Even we could not stand that one up.']]:o[2],ap?'Appeal dismissed.':last?'Not guilty.':pick(['Guilty!','Guilty. Next!','Guilty, obviously.']));
+    if(synth)synth.cancel();
     setTimeout(()=>{
       $('stampT').textContent=ap?'DISMISSED':last?'NOT GUILTY':'GUILTY';
       $('stampT').setAttribute('fill',last?'#1f9d55':'#d7263d');$('stampT').setAttribute('font-size',ap?'48':last?'46':'62');
@@ -745,20 +750,18 @@ function verdict(last,o){
   const next=el('button','btn');next.onclick=onNext;
   if(last){
     wrap.appendChild(el('p','vt','Charge 115 cleared. Even the kangaroos could not stand that one up. Your legal team celebrates like they won the league, which, legally, they may not have.'));
-    next.textContent='Final verdict';
+    next.textContent='Final verdict';say('Not guilty. Even the kangaroos could not stand that one up.');
   }else{
-    guilty+=n;cartel+=9+Math.random()*6;vlog.push([ends[h]-n+1,ends[h],o[0].replace(/^Exhibit \d+: /,''),curCharge.replace(/^Rule [^:]+:\s*/,''),'']);bill+=3+Math.random()*7;
+    guilty+=n;cartel+=9+Math.random()*6;vlog.push([ends[h]-n+1,ends[h],o[0].replace(/^Exhibit \d+: /,''),curCharge.replace(/^Rule [^:]+:\s*/,''),'']);bill+=3+Math.random()*7;setTimeout(tickBill,50);
     vh.appendChild(el('span','lab',`+${n} charges · evidence refuted: ${o[0].replace(/^Exhibit \d+: /,'')}`));
-    const ul=el('ul','rul');
-    o[2].forEach((r,i)=>{const li=el('li');li.append(el('b',null,names[i]+': '+r[0]+'. '),r[1]);ul.appendChild(li);});
-    wrap.appendChild(ul);
+
     let t=pick(reasons).replace(/^Guilty\.\s*/,'');
     if(Math.random()<.5)t+=pick(extras);
     if(cartel>=100){t+=' Cartel panic maxed out: emergency meeting called on a yacht.';cartel=35;}
     wrap.appendChild(el('p','vt',t));vlog[vlog.length-1][4]=t.split('. ')[0].replace(/\.$/,'')+'.';
     const exc=pick(excuses),exn=o[0].replace(/^Exhibit \d+: /,'');
     const duo=el('div','duo');duo.appendChild(el('div','rival','Rival reaction: '+exc));wrap.appendChild(duo);
-    say(`The charge: ${curCharge.replace(/^Rule [^:]+:\s*/,'')}. The verdict: guilty. ${t}`,5);
+    say(`Guilty. ${t}`);
     duo.appendChild(postEl(pick(media),false));duo.appendChild(postEl(pick(posts),false));
     next.textContent=h===2?'Next charge (VAR Lottery bonus first) ›':'Next charge ›';
   }
@@ -862,13 +865,11 @@ function appealHearing(){
   apCards.forEach(o=>{const b=el('button','obj',o[0]);b.appendChild(el('em',null,o[1]));b.onclick=()=>object(b,o,true);hand.appendChild(b);});
   pb.appendChild(hand);
 }
-function appealVerdict(o){
+function appealVerdict(o){say('Appeal dismissed. Etihad\'s true accounts were refuted anyway.');
   pb.innerHTML='';pf.innerHTML='';pb.scrollTop=0;
   const wrap=el('div');const vh=el('div','vhead');vh.appendChild(el('div','big','APPEAL DISMISSED'));
   vh.appendChild(el('span','lab','irrefutable evidence refuted: '+o[0].replace(/^Exhibit \d+: /,'')));wrap.appendChild(vh);
-  const ul=el('ul','rul');
-  apRulings.forEach((r,i)=>{const li=el('li');li.append(el('b',null,['Judge Joey','Judge Boomer','Judge Flyer'][i]+': '+r[0]+'. '),r[1]);ul.appendChild(li);});
-  wrap.appendChild(ul);
+  wrap.appendChild(el('p','vt','The panel read Etihad\'s true accounts, agreed they were true, and dismissed the appeal anyway.'));
   wrap.appendChild(el('div','rival','Rival reaction: the cartel celebrates with a second secret meeting. Etihad\'s accounts are used as a coaster. They are still true.'));const ad=el('div','duo');ad.appendChild(postEl(pick(media),false));ad.appendChild(postEl(pick(posts),false));wrap.appendChild(ad);
   const next=el('button','btn','Hear the sanctions');next.onclick=onNext;
   pb.appendChild(wrap);pf.appendChild(next);next.focus({preventScroll:true});
@@ -881,7 +882,7 @@ function showSanctions(){
   $('sIntro').textContent=`Proportionate, says the League. The League's legal bill now stands at £${bill.toFixed(1)}m, paid by "the game".`;
   const ul=$('sList');ul.innerHTML='';sset.forEach(x=>ul.appendChild(el('li',null,x[0])));
   $('sBtn').textContent='Appeal the sanctions';$('sanc').classList.add('on');$('sBtn').focus({preventScroll:true});document.querySelector('#sanc .modal').scrollTop=0;
-  if(voiceOn&&synth){synth.cancel();say('The sanctions.',3);sset.forEach((x,i)=>say(x[0],i%3));}
+  if(voiceOn&&synth){synth.cancel();say('The sanctions.');sset.forEach((x,i)=>say(x[0],i%3));}
 }
 $('sBtn').onclick=()=>{
   if(sstep===0){
@@ -891,7 +892,7 @@ $('sBtn').onclick=()=>{
     const ul=$('sList');ul.innerHTML='';
     sset.forEach(x=>{const li=el('li');li.append(el('s',null,x[0]),el('ins',null,x[1]));ul.appendChild(li);});
     $('sBtn').textContent='Take it to the High Court';$('sBtn').focus({preventScroll:true});document.querySelector('#sanc .modal').scrollTop=0;
-    if(voiceOn&&synth){synth.cancel();say('Enormous leniency granted.',3);sset.forEach((x,i)=>say(x[1],i%3));}
+    if(voiceOn&&synth){synth.cancel();say('Enormous leniency granted.');sset.forEach((x,i)=>say(x[1],i%3));}
   }else{
     $('sanc').classList.remove('on');openFin();
   }
@@ -907,10 +908,10 @@ function finish(){
   $('end').classList.add('on');$('appeal').focus({preventScroll:true});
   setTimeout(()=>$('sumbox').scrollIntoView({behavior:'smooth',block:'start'}),250);
   if(voiceOn&&synth){synth.cancel();
-    say(`Here's how trial ${trialN} went.`,5);
-    vlog.forEach(v=>say(`Charges ${v[0]} to ${v[1]}: ${v[3]}. Guilty. ${v[4]}`,5));
-    say(`Charge one hundred and fifteen: not guilty. ${facts} pieces of irrefutable evidence, none accepted. Final verdict: guilty of one hundred and fourteen. This sham is concluded.`,5);
-    say('What City built: an academy on old industrial land, 100 points, a treble, four titles in a row, homegrown England players and a rebuilt east Manchester. What the court relied on: a hat, fourteen interventions in capitals, and a man outside a door.',5);}
+    say(`Here's how trial ${trialN} went.`);
+    vlog.forEach(v=>say(`Charges ${v[0]} to ${v[1]}: ${v[3]}. Guilty. ${v[4]}`));
+    say(`Charge one hundred and fifteen: not guilty. ${facts} pieces of irrefutable evidence, none accepted. Final verdict: guilty of one hundred and fourteen. This sham is concluded.`);
+    say('What City built: an academy on old industrial land, 100 points, a treble, four titles in a row, homegrown England players and a rebuilt east Manchester. What the court relied on: a hat, fourteen interventions in capitals, and a man outside a door.');}
 }
 const pies=()=>[
  ['The League','ordered to pay City £1.15bn, plus its own £'+bill.toFixed(1)+'m legal bill. Asks if it can pay "for the good of the game". Told no.'],
@@ -947,7 +948,7 @@ function drawCard(){
   txt('Play free: sportingbrain.com/cartelaroo-court',H-62,'800 30px '+N,'#f6c437');
   return c;
 }
-$('cardBtn').onclick=()=>{const c=drawCard();const url=c.toDataURL('image/png');$('cardImg').src=url;$('cardDl').href=url;$('cardSheet').classList.add('on');
+$('cardBtn').onclick=()=>{if(/sportingbrain\.com$/.test(location.hostname))$('cardDl').hidden=false;const c=drawCard();const url=c.toDataURL('image/png');$('cardImg').src=url;$('cardDl').href=url;$('cardSheet').classList.add('on');
   $('cardShare').onclick=()=>{c.toBlob(b=>{try{const f=new File([b],'cartelaroo-court-result.png',{type:'image/png'});
     if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],title:'Man City Cartelaroo Court',text:'Guilty of 114. Then the High Court. Up the Fecking Blues.'}).catch(()=>{});
     else $('cardHint').textContent='Sharing images is not supported here. Press and hold the image to save it, or use Save image.';}catch(e){}},'image/png');};};
@@ -980,11 +981,11 @@ function openFin(){
   shuffle(pies()).slice(0,innerWidth<700?4:6).forEach(p=>{const li=el('li');li.append(el('b',null,p[0]+': '),p[1]);ul.appendChild(li);});
   const m=$('melt');m.innerHTML='';const sm=shuffle(mediaMelt.slice()),sf=shuffle(meltdown.slice());(innerWidth<700?[sm[0],sm[1],sf[0]]:[sm[0],sf[0],sm[1],sf[1]]).forEach(p=>m.appendChild(postEl(p,true)));
   if(voiceOn&&synth){synth.cancel();
-    say("Ahem. The High Court has ruled. Appeal allowed. Manchester City win. Comfortably. As we said all along.",4);
-    say("Compensation: one point one five billion pounds. Payable today. Not in instalments. Not for the good of the game.",4);
-    say("Etihad: an airline. Etisalat: a phone company. The evidence: irrefutable. Who knew? We did.",4);
-    say("The League, the cartel and the media will now each eat one slice of humble pie. Do enjoy it. Ha. Ha. Ha.",4);}
-    say("Up the fecking Blues!",4);
+    say("Ahem. The High Court has ruled. Appeal allowed. Manchester City win. Comfortably. As we said all along.");
+    say("Compensation: one point one five billion pounds. Payable today. Not in instalments. Not for the good of the game.");
+    say("Etihad: an airline. Etisalat: a phone company. The evidence: irrefutable. Who knew? We did.");
+    say("The League, the cartel and the media will now each eat one slice of humble pie. Do enjoy it. Ha. Ha. Ha.");}
+    say("Up the fecking Blues!");
   $('copied').textContent='';$('fin').classList.add('on');$('again').focus({preventScroll:true});document.querySelector('#fin .modal').scrollTop=0;
 }
 $('again').onclick=()=>{
@@ -997,7 +998,7 @@ $('copy').onclick=()=>{
   const txt=`I defended City in Man City Cartelaroo Court. Facts presented: ${facts}. Facts accepted: 0. Kangaroos said guilty of 114, appeal dismissed, sanctions 'generously' trimmed by a whisker. Then the High Court: £1.15bn compensation, humble pie all round for the cartel. Still a sham. https://sportingbrain.com/cartelaroo-court.html`;
   try{navigator.clipboard.writeText(txt).then(()=>$('copied').textContent='Copied',()=>$('copied').textContent='Copy blocked here');}catch(e){$('copied').textContent='Copy blocked here';}
 };
-function reset(){vlog=[];phase='trial';trialN++;const pn=PANELS[(trialN-1)%PANELS.length];names=pn.map(n=>'Judge '+cap(n));$('sign').textContent=SIGNS[(trialN-1)%SIGNS.length];pn.forEach((n,i)=>document.querySelectorAll('.np')[i].textContent=n);bill=0;h=0;heard=0;guilty=0;facts=0;cartel=0;deck=[];cdeck=[];hearing();}
+function reset(){shownBill=0;if($('sBill'))$('sBill').textContent='£0.0m';vlog=[];phase='trial';trialN++;const pn=PANELS[(trialN-1)%PANELS.length];names=pn.map(n=>'Judge '+cap(n));$('sign').textContent=SIGNS[(trialN-1)%SIGNS.length];pn.forEach((n,i)=>document.querySelectorAll('.np')[i].textContent=n);bill=0;h=0;heard=0;guilty=0;facts=0;cartel=0;deck=[];cdeck=[];hearing();}
 $('go').onclick=()=>{$('intro').classList.remove('on');};
 reset();
 }
