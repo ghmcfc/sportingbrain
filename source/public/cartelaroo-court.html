@@ -766,7 +766,7 @@ function showSanctions(){
   $('sTitle').textContent='THE SANCTIONS';$('sTitle').style.color='';
   $('sIntro').textContent=`Proportionate, says the League. The League's legal bill now stands at £${bill.toFixed(1)}m, paid by "the game".`;
   const ul=$('sList');ul.innerHTML='';sset.forEach(x=>ul.appendChild(el('li',null,x[0])));
-  $('sBtn').textContent='Appeal the sanctions';$('sanc').classList.add('on');$('sBtn').focus();
+  $('sBtn').textContent='Appeal the sanctions';$('sanc').classList.add('on');$('sBtn').focus({preventScroll:true});document.querySelector('#sanc .modal').scrollTop=0;
   if(voiceOn&&synth){synth.cancel();say('The sanctions. Proportionate, says the League.',3);sset.forEach((x,i)=>say(x[0],i%3));say('This sham is adjourned.',3);}
 }
 $('sBtn').onclick=()=>{
@@ -776,7 +776,7 @@ $('sBtn').onclick=()=>{
     $('sIntro').textContent='The kangaroos have shown "enormous leniency". Changes below.';
     const ul=$('sList');ul.innerHTML='';
     sset.forEach(x=>{const li=el('li');li.append(el('s',null,x[0]),el('ins',null,x[1]));ul.appendChild(li);});
-    $('sBtn').textContent='Take it to the High Court';$('sBtn').focus();
+    $('sBtn').textContent='Take it to the High Court';$('sBtn').focus({preventScroll:true});document.querySelector('#sanc .modal').scrollTop=0;
     if(voiceOn&&synth){synth.cancel();say('Sanctions appeal. Enormous leniency granted.',3);sset.forEach((x,i)=>say(x[1],i%3));say('You are welcome.',3);}
   }else{
     $('sanc').classList.remove('on');openFin();
@@ -834,7 +834,7 @@ function openFin(){
     say("Compensation: one point one five billion pounds. Payable today. Not in instalments. Not for the good of the game.",4);
     say("Etihad: an airline. Etisalat: a phone company. The evidence: irrefutable. Who knew? We did.",4);
     say("The League, the cartel and the media will now each eat one slice of humble pie. Do enjoy it. Ha. Ha. Ha.",4);}
-  $('copied').textContent='';$('fin').classList.add('on');$('again').focus();
+  $('copied').textContent='';$('fin').classList.add('on');$('again').focus({preventScroll:true});document.querySelector('#fin .modal').scrollTop=0;
 }
 $('again').onclick=()=>{
   $('fin').classList.remove('on');
