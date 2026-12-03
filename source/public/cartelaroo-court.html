@@ -115,6 +115,7 @@ background:linear-gradient(#fff,#eaf3fb);border:3px solid var(--navy);border-rad
 .wheel{width:min(220px,58vw);aspect-ratio:1;border-radius:50%;margin:12px auto;border:7px solid var(--navy);
 background:conic-gradient(var(--gold) 0 30deg,var(--red) 30deg 60deg,#fff 60deg 90deg,var(--red) 90deg 120deg,#fff 120deg 150deg,var(--red) 150deg 180deg,#fff 180deg 210deg,var(--red) 210deg 240deg,#fff 240deg 270deg,var(--red) 270deg 300deg,#fff 300deg 330deg,var(--red) 330deg 360deg);transition:transform 3s cubic-bezier(.17,.67,.2,1)}
 .pin{width:0;height:0;border:14px solid transparent;border-top:22px solid var(--navy);margin:0 auto -12px;position:relative;z-index:2}
+.varst{text-align:center;font-weight:800;font-size:14px;min-height:20px;margin:4px 0;color:var(--red)}.varq{text-align:center;font-size:14px;font-style:italic;margin:4px 0 10px;min-height:18px}
 .wres{text-align:center;font-family:"Bowlby One",sans-serif;font-size:21px;min-height:30px}
 .modal.wide{max-width:860px;padding:16px}
 .fscene{max-width:min(100%,calc(40dvh*800/340));margin:8px auto!important;border-radius:14px;overflow:hidden;border:3px solid var(--navy);margin:8px 0}
@@ -295,7 +296,9 @@ background:conic-gradient(var(--gold) 0 30deg,var(--red) 30deg 60deg,#fff 60deg 
   <h2>Bonus round: VAR Lottery</h2>
   <p id="varQ"></p>
   <div class="pin"></div><div class="wheel" id="wheel"></div>
+  <p class="varst" id="varStatus" aria-live="polite"></p>
   <div class="wres" id="wres"></div>
+  <p class="varq" id="varQuip"></p>
   <div class="row" style="justify-content:center"><button class="btn" id="spin">Spin the wheel</button><button class="btn alt" id="varDone" hidden>Back to court</button></div>
 </div></div>
 
@@ -818,18 +821,25 @@ const VARS=[
  ['City goal: any foul in the build-up?',['YES, 14 PASSES EARLIER','YES, A BLADE OF GRASS WAS FOULED','YES, THE KEEPER LOOKED SAD'],'NO FOUL (CHECK STILL ONGOING)']
 ];
 let curVar=VARS[0];
-function openVar(){curVar=pick(VARS);$('varQ').textContent='VAR is reviewing: '+curVar[0]+' Spin the wheel. The officials have checked it and found it clear and obvious.';$('wres').textContent='';$('spin').hidden=false;$('varDone').hidden=true;$('var').classList.add('on');$('spin').focus();}
+function openVar(){curVar=pick(VARS);$('varQ').textContent='VAR is reviewing: '+curVar[0]+' Spin the wheel. The officials have checked it and found it clear and obvious.';$('wres').textContent='';$('varStatus').textContent='';$('varQuip').textContent='';$('spin').hidden=false;$('varDone').hidden=true;$('var').classList.add('on');$('spin').focus();
+  if(voiceOn&&synth){synth.cancel();setTimeout(()=>say(`VAR is reviewing. ${curVar[0]} Spin the wheel.`),150);}}
+const VSTAT=['Checking for a shoulder in the box…','Phoning a big red club…','Zooming in on one blade of grass…','Drawing the lines in red crayon…','Rubbing the lines out…','Drawing them again, redder…','Asking the Magic Hat…','Waiting for the kettle…','Checking the vibes…','Consulting a pundit who once lost 6-0…','Reviewing it from the yacht camera…','Looking for a reason…','Still looking…','Found one.'];
+const VQUIP=['Total review time: eleven minutes. The kettle boiled twice.','The officials thank the cartel for its input.','VAR operator spotted wearing a red scarf. Coincidence.','Decision confirmed by a phone call from a yacht.','The Magic Hat called it four minutes early.','The lines were drawn in red crayon, then rubbed out, then drawn in redder crayon.','The ref went to the monitor, looked at it for a bit, then went home.','The decision was clear and obvious, once they had decided it.','A rival podcast has already done a two-hour episode on it.','The wheel has been referred to an independent wheel commission.'];
+let vTimer=0;
 let rot=0;
 $('spin').onclick=()=>{
   const lucky=Math.random()<.06,seg=lucky?0:1+Math.floor(Math.random()*11);
   rot+=360*5+(360-(seg*30+15))-(rot%360);
   $('wheel').style.transform=`rotate(${rot}deg)`;$('spin').hidden=true;
+  const sts=shuffle(VSTAT.slice(0,-3)).slice(0,3).concat(VSTAT.slice(-3));let si=0;$('varStatus').textContent=sts[0];clearInterval(vTimer);vTimer=setInterval(()=>{si++;if(si<sts.length)$('varStatus').textContent=sts[si];},480*Math.max(speed,.4));
+  if(voiceOn&&synth){synth.cancel();setTimeout(()=>say(sts.slice(0,3).join(' ')),120);}
   setTimeout(()=>{
-    $('wres').textContent=lucky?curVar[2]:pick(curVar[1]);
+    clearInterval(vTimer);$('varStatus').textContent='Review complete.';const res=lucky?curVar[2]:pick(curVar[1]),q=pick(VQUIP);$('varQuip').textContent=q;
+    $('wres').textContent=res;if(voiceOn&&synth){synth.cancel();setTimeout(()=>say(res.toLowerCase()+'. '+q),120);}
     $('varDone').hidden=false;$('varDone').focus();
   },3100*Math.max(speed,.4));
 };
-$('varDone').onclick=()=>{$('var').classList.remove('on');hearing();};
+$('varDone').onclick=()=>{clearInterval(vTimer);if(synth)synth.cancel();$('var').classList.remove('on');hearing();};
 const apRulings=[
  ['DISMISSED',"Accounts from an airline? This court only accepts evidence from a hat."],
  ['DISMISSED','The accounts are true and add up, which is exactly what a sham would want us to think.'],
