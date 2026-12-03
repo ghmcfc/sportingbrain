@@ -986,7 +986,12 @@ function wireShares(){document.querySelectorAll('[data-sh]').forEach(a=>{const k
   if(k==='x')a.href='https://x.com/intent/post?text='+t+'&url='+u;
   if(k==='wa')a.href='https://wa.me/?text='+t+'%20'+u;
   if(k==='fb')a.href='https://www.facebook.com/sharer/sharer.php?u='+u;
-  if(k==='ig')a.onclick=()=>{const u2='https://sportingbrain.com/cartelaroo-court.html';if(navigator.share){navigator.share({title:'Man City Cartelaroo Court',text:SHMSG,url:u2}).catch(()=>{});}else{try{navigator.clipboard.writeText(u2);}catch(e){}a.textContent='Link copied: add it to your Story with the link sticker';setTimeout(()=>a.textContent='Instagram',3500);}};
+  if(k==='ig')a.onclick=async()=>{const u2='https://sportingbrain.com/cartelaroo-court.html';const cap=SHMSG+' '+u2+' #ManCity #MCFC #115';
+    try{await navigator.clipboard.writeText(cap);}catch(e){}
+    try{let blob;if(window.__finDone&&typeof drawCard==='function'){blob=await new Promise(r=>drawCard().toBlob(r,'image/png'));}else{blob=await (await fetch('/og/cartelaroo-court.png')).blob();}
+      const f=new File([blob],'cartelaroo-court.png',{type:'image/png'});
+      if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Man City Cartelaroo Court',text:cap});return;}}catch(e){if(e&&e.name==='AbortError')return;}
+    a.textContent='Caption copied. Instagram posting works from your phone: open this page on your phone and tap Instagram.';setTimeout(()=>a.textContent='Instagram',5000);};
   if(k==='copy')a.onclick=()=>{try{navigator.clipboard.writeText('https://sportingbrain.com/cartelaroo-court.html').then(()=>{a.textContent='Copied';setTimeout(()=>a.textContent='Copy link',1500);});}catch(e){}};
   a.addEventListener('click',()=>{try{window.goatcounter&&goatcounter.count({path:'share-'+k,event:true});}catch(e){}});});}
 wireShares();loadAds();
@@ -1000,7 +1005,7 @@ let deferredInst=null;
     if(deferredInst){deferredInst.prompt();deferredInst.userChoice.finally(()=>deferredInst=null);}else{$('instSheet').classList.add('on');}};
   $('instClose').onclick=()=>$('instSheet').classList.remove('on');})();
 if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
-function openFin(){
+function openFin(){window.__finDone=1;
   const msg='I took City to the High Court in Man City Cartelaroo Court. Irrefutable evidence: refuted. Compensation: £1.15bn. Humble pie all round. Play it free:';
   $('shX').href='https://x.com/intent/post?text='+encodeURIComponent(msg)+'&url='+encodeURIComponent('https://sportingbrain.com/cartelaroo-court.html');
   $('shWa').href='https://wa.me/?text='+encodeURIComponent(msg+' https://sportingbrain.com/cartelaroo-court.html');
