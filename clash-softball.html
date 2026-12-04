@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Clash Softball: free fastpitch softball game | SportingBrain</title>
+<meta name="description" content="Clash Softball is a free fastpitch softball batting game for your phone. Read the rise ball, drop ball, change-up and curve, then win it with a walk-off. Daily Walk-Off, Home Run Derby and team codes. No download needed.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://sportingbrain.com/clash-softball.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="SportingBrain">
+<meta property="og:title" content="Clash Softball: the free fastpitch softball game">
+<meta property="og:description" content="Bottom of the 7th, two outs, one swing. Read the rise ball, drop ball and change-up and hit the walk-off. Free on your phone, no download.">
+<meta property="og:url" content="https://sportingbrain.com/clash-softball.html">
+<meta property="og:image" content="https://sportingbrain.com/og/clash-softball.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Clash Softball: a batter waits as the pitcher winds up under the lights">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@_sportingbrain">
+<meta name="twitter:title" content="Clash Softball: the free fastpitch softball game">
+<meta name="twitter:description" content="Bottom of the 7th, two outs. Read the pitch and hit the walk-off. Free, no download.">
+<meta name="twitter:image" content="https://sportingbrain.com/og/clash-softball.png">
+<script data-goatcounter="https://sportingbrain.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","name":"Clash Softball","url":"https://sportingbrain.com/clash-softball.html","description":"A free fastpitch softball batting game for your phone. Read the rise ball, drop ball, change-up and curve, then win it with a walk-off. Daily Walk-Off, Home Run Derby and team codes.","genre":["Sports","Softball"],"gamePlatform":["Web browser","Android","iOS"],"applicationCategory":"Game","operatingSystem":"Any","inLanguage":"en","image":"https://sportingbrain.com/og/clash-softball.png","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"SportingBrain","url":"https://sportingbrain.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SportingBrain","item":"https://sportingbrain.com/"},{"@type":"ListItem","position":2,"name":"Clash Softball","item":"https://sportingbrain.com/clash-softball.html"}]}]}</script>
+<link rel="manifest" href="/clash-softball.webmanifest">
+<link rel="apple-touch-icon" href="/clash-softball-180.png">
+<meta name="theme-color" content="#13213b">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Clash Softball">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Barlow:wght@500;600;700;800&display=swap" rel="stylesheet">
+<script src="/sb-scores.js" defer></script>
+<style>
+/* VOICE: travel-ball energy, scoreboard bold, made for players who live at the diamond
+   IDEA: the catcher's-eye camera on a summer evening under the lights
+   PICTURE: clay infield, green grass, the pitcher's windmill, an optic-yellow ball with red stitches
+   COLOUR and TYPE: navy, clay, grass, optic yellow, scoreboard red; Alfa Slab One for calls, Barlow for text
+   LAYOUT: the field on top, two big thumb buttons for a high or low swing */
+:root{color-scheme:light;--ink:#13213b;--mut:#55607a;--line:rgba(19,33,59,.16);--red:#e0313a;--yel:#e8ff3a;--clay:#c8743c}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#13213b;color:#fff;font:16px/1.45 Barlow,system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.app{position:relative;height:100dvh;max-width:520px;margin:0 auto;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px;background:#13213b;border-bottom:4px solid var(--red)}
+.mark{font:22px/1 'Alfa Slab One',Georgia,serif;color:var(--yel)}.mark b{font-weight:400;color:#fff}
+.mark a{color:#b7c0d6;text-decoration:none;font:600 13px Barlow,sans-serif;margin-right:8px}
+.icons{display:flex;gap:6px}
+.icon{min-width:44px;height:44px;padding:0 8px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;font:700 13px Barlow,sans-serif;cursor:pointer}
+.stage{position:relative;flex:1}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
+.ov{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;gap:12px;padding:20px 18px 28px;overflow-y:auto;background:linear-gradient(rgba(251,248,240,.35),rgba(251,248,240,.96) 32%,#fbf8f0);color:var(--ink)}
+.ov[hidden]{display:none}.ov>*{flex:none}
+h1{font:clamp(56px,16vw,84px)/.92 'Alfa Slab One',Georgia,serif;margin:0;color:var(--ink)}h1 span{color:var(--red)}
+h2{font:38px/1.05 'Alfa Slab One',Georgia,serif;margin:16px 0 0}
+.sub{margin:0;color:var(--mut);font-weight:600;font-size:17px}
+.lbl{margin:6px 0 -4px;font-weight:800;font-size:14px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.big{display:block;width:100%;text-align:left;min-height:72px;padding:12px 18px;border-radius:18px;border:3px solid var(--ink);background:#fff;color:var(--ink);font:23px/1.05 'Alfa Slab One',Georgia,serif;cursor:pointer;box-shadow:0 6px 0 var(--ink)}
+.big small{display:block;font:600 15px/1.3 Barlow,sans-serif;margin-top:6px;color:var(--mut)}
+.big.pri{background:var(--yel)}.big.pri small{color:#3b4300}
+.big:active{transform:translateY(5px);box-shadow:0 1px 0 var(--ink)}
+.big[hidden],.icon[hidden]{display:none}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.row .big{font-size:19px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.seg button{min-height:52px;border-radius:14px;border:3px solid var(--ink);background:#fff;color:var(--ink);font:16px 'Alfa Slab One',Georgia,serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.sw{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}.sw button{height:40px;border-radius:12px;border:3px solid var(--ink);cursor:pointer;background:linear-gradient(135deg,var(--a) 55%,var(--b) 55%)}.sw button[aria-pressed=true]{outline:3px solid var(--red);outline-offset:2px}
+.pick input{width:100%;height:52px;border-radius:14px;border:3px solid var(--ink);background:#fff;color:var(--ink);font:600 19px Barlow,sans-serif;padding:0 12px}
+.best{margin:0;color:var(--mut);font-weight:700}
+details{border-top:1px solid var(--line);padding-top:8px}summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center}
+details p,details li{color:#2a3550;font-size:15px;max-width:62ch}details ul{padding-left:18px;margin:6px 0}
+.res{font:46px/1 'Alfa Slab One',Georgia,serif;margin:0}
+.grid{font-size:24px;letter-spacing:2px;margin:0;word-break:break-all}
+.links{display:grid;gap:10px}
+.links a,.links button{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:16px;border:3px solid var(--ink);background:#fff;color:var(--ink);font:19px/1 'Alfa Slab One',Georgia,serif;text-decoration:none;box-shadow:0 5px 0 var(--ink);cursor:pointer}
+.links .wa{background:#25d366}
+.steps{font:600 17px/1.5 Barlow,sans-serif;color:var(--ink);padding-left:22px;margin:0}
+.toast{position:absolute;left:50%;bottom:120px;transform:translateX(-50%);background:var(--ink);color:#fff;font:700 15px Barlow,sans-serif;padding:12px 18px;border-radius:12px;z-index:9;pointer-events:none}
+.clubbox{background:#fff;border:3px solid var(--ink);border-radius:18px;padding:12px 16px;box-shadow:0 6px 0 var(--ink)}.clubbox b{font:19px 'Alfa Slab One',Georgia,serif}.clubbox p{margin:4px 0 0;font-size:15px;color:#2a3550}
+.clubbox ol{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px}.clubbox li{display:flex;justify-content:space-between;padding:4px 8px;border-radius:8px;background:#f1eee4}.clubbox li.me{outline:2px solid var(--red);background:#fff4d6}
+.more{display:flex;flex-wrap:wrap;gap:8px}.more a{flex:1 1 30%;min-width:100px;text-align:center;padding:10px 8px;border-radius:14px;border:2px solid var(--ink);background:#fff;color:var(--ink);font:700 15px/1.2 Barlow,sans-serif;text-decoration:none}
+.nlc{background:var(--ink);color:#fff;border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.nlc b{font-size:17px}.nlc p{margin:0;font-size:14px;color:#d3d9e6}
+.nlc .f{display:flex;gap:8px}.nlc input[type=email]{flex:1;min-width:0;padding:10px;border-radius:10px;border:0;font-size:16px}
+.nlc button{padding:10px 14px;border-radius:10px;border:0;background:var(--yel);color:var(--ink);font-weight:800;font-size:15px;cursor:pointer}
+.nlc small{font-size:12px;color:#b7c0d6}.nlc small a{color:#b7c0d6}.nlc .msg{font-size:14px}.nlc.in{display:none}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:400px){.mark a{display:none}}
+@media (prefers-reduced-motion:reduce){.big:active{transform:none}}
+</style></head><body>
+<div class="app" id="main">
+  <div class="top"><div class="mark"><a href="/">&larr; SportingBrain</a>CLASH <b>SOFTBALL</b></div><div class="icons"><button class="icon" id="shareTop">Share</button><button class="icon" id="snd" aria-pressed="false" aria-label="Sound on">Sound</button><button class="icon" id="menuBtn">Menu</button></div></div>
+  <div class="stage"><canvas id="c" aria-label="Softball batting game"></canvas>
+    <div class="ov" id="menu">
+      <h1>CLASH<br><span>SOFTBALL</span></h1>
+      <p class="sub">Fastpitch batting. Read the windmill, pick high or low, and time it. Rise ball, drop ball, change-up, curve.</p>
+      <p class="lbl">Your team name</p>
+      <div class="pick"><input id="tname" maxlength="18" placeholder="e.g. Shockwave 14U" autocomplete="off" aria-label="Your team name"></div>
+      <p class="lbl">Your colours</p>
+      <div class="sw" id="sw"></div>
+      <p class="lbl">Level</p>
+      <div class="seg" id="diff"><button data-d="0">Rookie</button><button data-d="1">Travel</button><button data-d="2">All-American</button></div>
+      <button class="big pri" data-m="walkoff">Walk-Off Daily<small id="dailySub">One game situation a day, the same pitches for everyone. Win it in the bottom of the 7th.</small></button>
+      <button class="big" data-m="derby">Home Run Derby<small>60 seconds. As many over the fence as you can.</small></button>
+      <button class="big" data-m="chase">Chase<small>Two innings to chase down their score. Get on base, drive them in.</small></button>
+      <div class="clubbox"><b>Team code</b><p>Got a team? Enter its code and your runs and home runs count for it.</p>
+        <div class="pick" style="margin-top:8px"><input id="club" maxlength="20" placeholder="e.g. SHOCKWAVE14" autocomplete="off" aria-label="Team code"></div><ol id="clubT" hidden></ol></div>
+      <div class="row"><button class="big" id="shareGame">Share the game<small>Text it to your team</small></button><button class="big" id="install">Add to home screen<small>Play it like an app</small></button></div>
+      <p class="best" id="best"></p>
+      <details><summary>How to play</summary>
+        <p><b>Read the pitcher.</b> Every pitch has a tell in the windmill:</p>
+        <ul>
+          <li><b>Rise ball:</b> she stays tall through the motion. The ball jumps up late. Swing <b>High</b>.</li>
+          <li><b>Drop ball:</b> a long, low stride with a big lean. The ball falls off the table. Swing <b>Low</b>.</li>
+          <li><b>Change-up:</b> the arm circle is slow. Wait for it.</li>
+          <li><b>Curve:</b> her hips open sideways and the ball breaks across the plate.</li>
+          <li><b>Fastball:</b> nothing fancy. Straight and quick.</li>
+        </ul>
+        <p><b>Swing High or Low as the ball reaches the plate.</b> Too early and you pull it foul, too late and it's weak to the opposite field. Pitches outside the box are balls, so don't swing. Four balls is a walk, three strikes and you're out.</p>
+        <p><b>Rookie</b> shows the pitch name after release. <b>Travel</b> and <b>All-American</b> don't, and the ball gets quicker.</p>
+      </details>
+    </div>
+    <div class="ov" id="over" hidden>
+      <h2 id="ovT">Ballgame</h2>
+      <p class="res" id="ovR"></p>
+      <p class="grid" id="ovG" hidden></p>
+      <p class="sub" id="ovS"></p>
+      <button class="big pri" id="shareRes">Share your result<small>Make your team try to beat it</small></button>
+      <div class="row"><button class="big" id="again">Play again</button><button class="big" id="toMenu">Menu</button></div>
+      <div class="more"><a href="/" data-ev="sb-more-home">SportingBrain</a><a href="/daily.html" data-ev="sb-more-daily">Daily Brain</a><a href="/clash-netball.html" data-ev="sb-more-netball">Clash Netball</a></div>
+      <form class="nlc" id="nlc" novalidate><b>Get the Weekly Brain, free</b><p>Every Friday: the week's five hardest sports questions.</p>
+        <div class="f"><label class="vh" for="nlcE">Email address</label><input id="nlcE" type="email" name="EMAIL" autocomplete="email" placeholder="Your email address" required><input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" class="vh" aria-hidden="true"><button type="submit">Send it to me</button></div>
+        <p class="msg" role="status"></p><small>We'll email a link to confirm. Unsubscribe in one click. 13 or over only. <a href="/about.html">Privacy</a></small></form>
+    </div>
+    <div class="ov" id="sheet" hidden style="justify-content:center"><h2 id="shT">Share</h2><p class="sub" id="shP"></p><div id="shL" class="links"></div><button class="big" id="shClose">Close</button></div>
+  </div>
+</div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const cv=$('#c');let ctx=cv.getContext('2d');
+const W=360;let VH=640,scale=1,ox=0,dpr=1;
+const COLS=[['#e0313a','#ffffff'],['#1d3f91','#e8ff3a'],['#111111','#e8ff3a'],['#6a2c91','#ffffff'],['#0a7d4f','#ffffff'],['#f28c00','#13213b'],['#00a3e0','#13213b'],['#ff4fa3','#111111']];
+const OPP=['Lightning','Storm','Blaze','Thunder','Vipers','Mustangs','Wildcats','Hornets','Rockets','Fury','Sparks','Outlaws'];
+const store={get(k){try{return +localStorage.getItem(k)||0}catch(e){return 0}},set(k,v){try{localStorage.setItem(k,String(v))}catch(e){}}};
+const jget=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},jset=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let RNG=Math.random;const rnd=(a,b)=>a+RNG()*(b-a),lerp=(a,b,t)=>a+(b-a)*t,cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const ease=k=>k<.5?2*k*k:1-(-2*k+2)**2/2;
+function seeded(seed){let a=seed>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const DAY0=Date.UTC(2026,11,1);const dayNo=()=>{const d=new Date();return Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-DAY0)/864e5)+1};
+const DIFS=[{n:'Rookie',w:1.45,sp:1.22,lab:1},{n:'Travel',w:1,sp:1,lab:0},{n:'All-American',w:.72,sp:.86,lab:0}];
+let dif=Math.min(2,jget('sb-diff',1)),col=Math.min(7,jget('sb-col',0)),tname=jget('sb-tname',''),club=jget('sb-club','');
+let mode='menu',muted=false,BTN=[],PRESS={i:-1,t:0},last='walkoff',opp='Lightning';
+const ev=n=>{try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:'event/'+n,title:n,event:true})}catch(e){}};
+const TN=()=>tname||'Your team',TS=()=>(tname||'YOU').replace(/[^A-Za-z]/g,'').slice(0,3).toUpperCase()||'YOU';
+
+function resize(){const r=cv.parentElement.getBoundingClientRect();dpr=Math.min(window.devicePixelRatio||1,2);cv.width=Math.max(1,Math.round(r.width*dpr));cv.height=Math.max(1,Math.round(r.height*dpr));scale=r.width/W;VH=r.height/scale;if(VH<620){scale=r.height/620;VH=620}ox=(r.width-W*scale)/2;BG.key=''}
+new ResizeObserver(resize).observe(cv.parentElement);
+
+/* sound */
+let ac=null;
+function au(){if(!ac){try{ac=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(ac&&ac.state==='suspended')ac.resume().catch(()=>{})}
+function noise(dur,f,type,g0,att){if(!ac||muted)return;const n=ac.sampleRate*dur|0,buf=ac.createBuffer(1,n,ac.sampleRate),d=buf.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;const s=ac.createBufferSource();s.buffer=buf;const fl=ac.createBiquadFilter();fl.type=type;fl.frequency.value=f;const g=ac.createGain(),t=ac.currentTime;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(g0,t+att);g.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(fl).connect(g).connect(ac.destination);s.start()}
+function beep(f,dur,g0,f2){if(!ac||muted)return;const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.linearRampToValueAtTime(f2,t+dur);g.gain.setValueAtTime(g0,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g).connect(ac.destination);o.start();o.stop(t+dur)}
+const ping=q=>{beep(q>.8?1900:1400,.12,.25,q>.8?1500:1100);noise(.05,3000,'bandpass',.5,.002)};
+const pop=()=>{noise(.07,700,'lowpass',.8,.002);beep(160,.06,.2)};
+const whoosh=()=>noise(.2,2200,'bandpass',.18,.04);
+const cheer=()=>noise(1.9,1500,'lowpass',.42,.25);
+const groan=()=>noise(1,420,'lowpass',.3,.15);
+const organ=()=>{[523,659,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,.18,.08),i*150))};
+
+/* helpers */
+function circ(x,y,r){ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill()}
+function ring(x,y,r){ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.stroke()}
+function seg(a,b,c,d){ctx.beginPath();ctx.moveTo(a,b);ctx.lineTo(c,d);ctx.stroke()}
+function rr(x,y,w,h,r){ctx.beginPath();ctx.roundRect?ctx.roundRect(x,y,w,h,r):ctx.rect(x,y,w,h)}
+function font(size,f){ctx.font=f==='A'?size+"px 'Alfa Slab One',Georgia,serif":'700 '+size+'px Barlow,system-ui,sans-serif'}
+function fit(t,size,max,f){font(size,f);const w=ctx.measureText(t).width;if(w>max){size=size*max/w;font(size,f)}}
+function txt(t,x,y,size,c,f='A',al='center',max=1e4){fit(t,size,max,f);ctx.textAlign=al;ctx.fillStyle=c;ctx.fillText(t,x,y)}
+function otxt(t,x,y,size,c,ol='#13213b',lw=6,f='A',max=340){fit(t,size,max,f);ctx.textAlign='center';ctx.lineJoin='round';ctx.strokeStyle=ol;ctx.lineWidth=lw;ctx.strokeText(t,x,y);ctx.fillStyle=c;ctx.fillText(t,x,y)}
+const OL='#13213b';
+/* projection: x across (1 unit ~ 2.15 ft), z from plate to pitcher (1 = 43 ft), h height (1 ~ 4.5 ft) */
+let HOR=150,PY=470;
+function P(x,z,h=0){const s=1/(1+1.5*Math.max(-.3,z));return{X:W/2+x*110*s,Y:HOR+(PY-HOR)*s-h*210*s,s}}
+const FT=z=>z*43;
+
+/* effects */
+const FX={parts:[],conf:[],shake:0,shakeT:0,flash:0};
+function burst(x,y,n,cs,sp=2.6){for(let i=0;i<n;i++)FX.parts.push({x,y,vx:(Math.random()*2-1)*sp,vy:-Math.random()*sp*1.6,life:1,c:cs[i%cs.length],s:2+Math.random()*2})}
+function confetti(){const c=COLS[col];for(let i=0;i<80;i++)FX.conf.push({x:Math.random()*W,y:-20-Math.random()*50,vx:(Math.random()-.5)*1.2,vy:1+Math.random()*1.6,life:1.7,c:[c[0],c[1],'#e8ff3a','#ffffff'][i%4],s:3+Math.random()*2,slow:1})}
+function drawParts(L,key){for(const p of L){p.x+=p.vx;p.y+=p.vy;p.vy+=p.slow?.01:.13;p.life-=p.slow?.011:.026;ctx.globalAlpha=cl(p.life);ctx.fillStyle=p.c;ctx.fillRect(p.x,p.y,p.s,p.s*(p.slow?.6:1))}ctx.globalAlpha=1;FX[key]=L.filter(p=>p.life>0&&p.y<VH+20)}
+function shake(a){FX.shake=a;FX.shakeT=performance.now()}
+
+/* field (cached) */
+const BG={c:document.createElement('canvas'),key:''};
+function fieldDraw(){const key=cv.width+'x'+cv.height+'-'+VH;if(BG.key===key)return BG.c;BG.key=key;BG.c.width=cv.width;BG.c.height=cv.height;const keep=ctx;ctx=BG.c.getContext('2d');ctx.setTransform(dpr*scale,0,0,dpr*scale,dpr*ox,0);
+ const fz=4.77,F=P(0,fz),fy=F.Y;
+ let g=ctx.createLinearGradient(0,0,0,fy);g.addColorStop(0,'#1b2d5c');g.addColorStop(.55,'#ff8a5b');g.addColorStop(1,'#ffd28a');ctx.fillStyle=g;ctx.fillRect(-300,-50,W+600,fy+50);
+ // lights
+ for(const lx of [30,W-30]){ctx.strokeStyle='#2a3550';ctx.lineWidth=3;seg(lx,fy-6,lx,fy-118);ctx.fillStyle='#2a3550';rr(lx-18,fy-132,36,16,3);ctx.fill();ctx.fillStyle='#fffbd6';for(let i=0;i<4;i++)circ(lx-12+i*8,fy-124,2.6);
+  const lg=ctx.createRadialGradient(lx,fy-124,2,lx,fy-124,70);lg.addColorStop(0,'rgba(255,250,200,.55)');lg.addColorStop(1,'rgba(255,250,200,0)');ctx.fillStyle=lg;circ(lx,fy-124,70)}
+ // stands
+ ctx.fillStyle='#3a4766';ctx.fillRect(-300,fy-46,W+600,40);for(let r=0;r<5;r++)for(let i=0;i<70;i++){const x=-60+i*7+(r%2)*3.5,y=fy-42+r*7;ctx.fillStyle=['#e0313a','#ffffff','#1d3f91','#e8ff3a','#ff8a5b','#9aa5b1','#0a7d4f'][(i*7+r*3)%7];ctx.fillRect(x,y,4.5,4);ctx.fillStyle='#f0c7a1';ctx.fillRect(x+1,y-2,2.5,2)}
+ // fence + scoreboard band
+ ctx.fillStyle='#0d4a2e';ctx.fillRect(-300,fy-7,W+600,8);ctx.fillStyle='#e8ff3a';ctx.fillRect(-300,fy-8,W+600,1.8);
+ txt('205',W/2,fy-1,6,'#e8ff3a','B');
+ // grass
+ g=ctx.createLinearGradient(0,fy,0,VH);g.addColorStop(0,'#3d8f3f');g.addColorStop(1,'#4fae4a');ctx.fillStyle=g;ctx.fillRect(-300,fy,W+600,VH-fy+50);
+ for(let i=1;i<14;i++){const a=P(-60,fz*i/14),b=P(60,fz*(i-.5)/14);if(i%2){ctx.fillStyle='rgba(255,255,255,.05)';ctx.fillRect(-300,a.Y,W+600,b.Y-a.Y)}}
+ // dirt infield (60 ft arc)
+ ctx.fillStyle='#c8743c';ctx.beginPath();for(let i=0;i<=40;i++){const t=-Math.PI/4-.05+(Math.PI/2+.1)*i/40,r=60,x=r*Math.sin(t)/2.15,z=r*Math.cos(t)/43,p=P(x,z);i?ctx.lineTo(p.X,p.Y):ctx.moveTo(p.X,p.Y)}const h0=P(0,-.25);ctx.lineTo(h0.X+400,h0.Y);ctx.lineTo(h0.X-400,h0.Y);ctx.closePath();ctx.fill();
+ ctx.fillStyle='rgba(0,0,0,.06)';for(let i=0;i<160;i++){const x=Math.random()*W,y=lerp(P(0,1.4).Y,VH,Math.random());ctx.fillRect(x,y,2,1)}
+ // foul lines
+ ctx.strokeStyle='#fff';ctx.lineWidth=2;for(const sd of [-1,1]){ctx.beginPath();for(let i=0;i<=20;i++){const d=i/20*220,p=P(sd*d*.7071/2.15,d*.7071/43);i?ctx.lineTo(p.X,p.Y):ctx.moveTo(p.X,p.Y)}ctx.stroke()}
+ // pitcher's circle
+ ctx.strokeStyle='rgba(255,255,255,.55)';ctx.lineWidth=1.4;ctx.beginPath();for(let i=0;i<=36;i++){const t=i/36*6.283,p=P(8*Math.cos(t)/2.15,1+8*Math.sin(t)/43);i?ctx.lineTo(p.X,p.Y):ctx.moveTo(p.X,p.Y)}ctx.stroke();
+ {const a=P(-.55,1),b=P(.55,1);ctx.fillStyle='#fff';ctx.fillRect(a.X,a.Y-1.5,b.X-a.X,3)}
+ // second base
+ {const p=P(0,84.85/43);ctx.fillStyle='#fff';ctx.fillRect(p.X-4,p.Y-2,8,4)}
+ // home plate + boxes
+ const hp=[[-.33,0],[.33,0],[.33,-.045],[0,-.085],[-.33,-.045]].map(([x,z])=>P(x,z));ctx.fillStyle='#fff';ctx.strokeStyle='#13213b';ctx.lineWidth=1.5;ctx.beginPath();hp.forEach((p,i)=>i?ctx.lineTo(p.X,p.Y):ctx.moveTo(p.X,p.Y));ctx.closePath();ctx.fill();ctx.stroke();
+ ctx.strokeStyle='rgba(255,255,255,.8)';ctx.lineWidth=2;for(const sd of [-1,1]){const a=P(sd*.55,.16),b=P(sd*1.35,.16),c2=P(sd*1.35,-.11),d=P(sd*.55,-.11);ctx.beginPath();ctx.moveTo(a.X,a.Y);ctx.lineTo(b.X,b.Y);ctx.lineTo(c2.X,c2.Y);ctx.lineTo(d.X,d.Y);ctx.closePath();ctx.stroke()}
+ ctx=keep;return BG.c}
+
+/* figures */
+const SKIN=['#f1c7a0','#c98b5e','#8d5524','#e0ac69','#5c3a21','#f5d5b8'],HAIR=['#2b1a10','#5a3a1e','#c97a3a','#e0b25a','#1a1a1a','#7a4a22'];
+function limb(x1,y1,x2,y2,w,c){ctx.lineCap='round';ctx.strokeStyle=OL;ctx.lineWidth=w+3;seg(x1,y1,x2,y2);ctx.strokeStyle=c;ctx.lineWidth=w;seg(x1,y1,x2,y2)}
+// pitcher, front view, windmill. u: 0..1 through the motion, type changes posture
+function pitcher(now){const pp=P(0,1),s=pp.s*2.7,X=pp.X,Y=pp.Y,k=S.pk;let u=0,ty=S.p?S.p.type:'fast';
+ if(S.phase==='windup'){u=cl((now-S.wu0)/S.wuD)}else if(S.phase==='flight'||S.phase==='swing'||S.phase==='hit')u=1+cl((now-S.p.t0)/400)*.25;
+ const lean=ty==='drop'?.38*ease(cl(u)):ty==='rise'?-.06:ty==='curve'?.12:.18*ease(cl(u)),tall=ty==='rise'?6:0,stride=ty==='drop'?1.35:ty==='change'?.75:1,hip=ty==='curve'?.55:0;
+ ctx.save();ctx.translate(X,Y);ctx.scale(s,s);ctx.fillStyle='rgba(30,40,20,.3)';ctx.beginPath();ctx.ellipse(0,1,20,4,0,0,7);ctx.fill();
+ const st=cl(u*1.3-.25)*stride;const hy=-44-tall+st*4;
+ limb(-6,hy,-8-st*7,-1,8,'#e9e9ef');limb(6,hy,7+st*3,-1,8,'#e9e9ef');ctx.fillStyle=OL;ctx.beginPath();ctx.ellipse(-9-st*7,0,6,3,0,0,7);ctx.fill();ctx.beginPath();ctx.ellipse(8+st*3,0,6,3,0,0,7);ctx.fill();
+ ctx.save();ctx.translate(0,hy);ctx.rotate(lean*.5);ctx.scale(1-hip*.35,1);
+ ctx.fillStyle=k[0];ctx.strokeStyle=OL;ctx.lineWidth=1.8;rr(-11,-30,22,32,7);ctx.fill();ctx.stroke();ctx.fillStyle=k[1];ctx.fillRect(-11,-8,22,3);
+ // glove arm
+ limb(-10,-25,-20,-14+st*2,6,k[0]);ctx.fillStyle='#8a5a2b';ctx.beginPath();ctx.ellipse(-22,-12+st*2,6,7,0,0,7);ctx.fill();ctx.stroke();
+ // pitching arm: windmill
+ const a=-Math.PI/2+cl(u)*Math.PI*2+Math.PI;const ax=10+Math.cos(a)*24,ay=-25+Math.sin(a)*24;limb(10,-25,ax,ay,6,k[0]);ctx.fillStyle=SKIN[1];circ(ax,ay,3.8);
+ if(S.phase==='windup'){ctx.fillStyle='#e8ff3a';ctx.strokeStyle=OL;ctx.lineWidth=1;circ(ax,ay,3.2);ring(ax,ay,3.2)}
+ // arm blur for speed (slow on change-up)
+ if(S.phase==='windup'&&u>.3&&u<1){ctx.strokeStyle=ty==='change'?'rgba(255,255,255,.18)':'rgba(255,255,255,.5)';ctx.lineWidth=ty==='change'?3:8;ctx.beginPath();ctx.arc(10,-25,24,a-(ty==='change'?.5:1.4),a);ctx.stroke()}
+ // head
+ ctx.fillStyle=HAIR[2];ctx.beginPath();ctx.ellipse(6,-36,4,8,.3,0,7);ctx.fill();ctx.fillStyle=SKIN[0];ctx.strokeStyle=OL;ctx.lineWidth=1.6;circ(0,-40,8);ring(0,-40,8);ctx.fillStyle=k[0];ctx.beginPath();ctx.arc(0,-41,8.5,Math.PI,0);ctx.fill();ctx.stroke();ctx.fillRect(-10,-42,6,3);
+ ctx.fillStyle=OL;ctx.fillRect(-3,-39,1.8,1.8);ctx.fillRect(1.5,-39,1.8,1.8);
+ ctx.restore();ctx.restore()}
+// batter: back-side view at the left of the plate, right-handed
+function batter(now){const B=P(-.95,-.05),X=B.X,Y=B.Y+8,k=COLS[col],s=1.15;let a=-2.55,hx=10,hy=-74,hi=S.sw?S.sw.hi:1;
+ if(S.sw){const q=cl((now-S.sw.t0)/170),q2=cl((now-S.sw.t0-170)/260);a=lerp(-2.55,hi?.25:.7,ease(q));a=lerp(a,hi?2.6:2.9,ease(q2));hx=lerp(10,34,ease(q));hy=lerp(-74,hi?-66:-52,ease(q))}
+ else if(S.phase==='windup'){const wig=Math.sin(now*.012)*.08;a+=wig}
+ ctx.save();ctx.translate(X,Y);ctx.scale(s,s);ctx.fillStyle='rgba(30,40,20,.3)';ctx.beginPath();ctx.ellipse(8,2,30,7,0,0,7);ctx.fill();
+ const tw=S.sw?cl((now-S.sw.t0)/170)*.5:0;
+ limb(-6,-42,-14,-1,10,'#f2f2f6');limb(10,-42,22,-1,10,'#f2f2f6');ctx.fillStyle=k[0];ctx.fillRect(-17,-22,8,4);ctx.fillRect(18,-22,8,4);
+ ctx.fillStyle=OL;ctx.beginPath();ctx.ellipse(-15,1,9,4,0,0,7);ctx.fill();ctx.beginPath();ctx.ellipse(24,1,9,4,0,0,7);ctx.fill();
+ ctx.save();ctx.translate(2,-44);ctx.rotate(tw*.25);
+ ctx.fillStyle=k[0];ctx.strokeStyle=OL;ctx.lineWidth=2;rr(-17,-38,34,40,10);ctx.fill();ctx.stroke();
+ txt(String(S.num||12),0,-12,15,k[1],'A');ctx.fillStyle=k[1];ctx.fillRect(-17,-3,34,3);
+ ctx.restore();
+ // bat
+ const bx=hx,by=hy,bl=62,ex=bx+Math.cos(a)*bl,ey=by+Math.sin(a)*bl*.85;
+ if(S.sw&&now-S.sw.t0<300){ctx.strokeStyle='rgba(255,255,255,.55)';ctx.lineWidth=14;ctx.lineCap='round';ctx.beginPath();ctx.arc(bx,by,bl*.8,-2.3,a,false);ctx.stroke()}
+ ctx.lineCap='round';ctx.strokeStyle=OL;ctx.lineWidth=9;seg(bx,by,ex,ey);ctx.strokeStyle='#c9ced6';ctx.lineWidth=6;seg(bx+(ex-bx)*.35,by+(ey-by)*.35,ex,ey);ctx.strokeStyle='#13213b';ctx.lineWidth=4.5;seg(bx,by,bx+(ex-bx)*.35,by+(ey-by)*.35);
+ // arms to hands
+ limb(-10,-74,bx-2,by+4,7,k[0]);limb(14,-74,bx+2,by+2,7,k[0]);ctx.fillStyle='#fff';ctx.strokeStyle=OL;ctx.lineWidth=1.5;circ(bx,by+3,5);ring(bx,by+3,5);
+ // head from behind: helmet + ponytail
+ ctx.fillStyle=HAIR[(S.num||0)%HAIR.length];ctx.strokeStyle=OL;ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(-5,-88);ctx.quadraticCurveTo(-8+Math.sin(now*.01)*2,-62,-1,-60);ctx.quadraticCurveTo(6,-66,5,-88);ctx.closePath();ctx.fill();ctx.stroke();
+ ctx.fillStyle=k[0];circ(2,-96,13);ring(2,-96,13);ctx.fillStyle='rgba(255,255,255,.35)';ctx.beginPath();ctx.arc(-2,-100,7,Math.PI*1.1,Math.PI*1.6);ctx.lineWidth=2;ctx.strokeStyle='rgba(255,255,255,.4)';ctx.stroke();
+ ctx.strokeStyle='#c9ced6';ctx.lineWidth=2;ctx.beginPath();ctx.arc(14,-92,8,-1.2,1.2);ctx.stroke();seg(14,-100,20,-92);seg(14,-84,20,-92);
+ ctx.restore()}
+function fielder(x,z,k){const p=P(x,z),s=p.s*2.3;ctx.save();ctx.translate(p.X,p.Y);ctx.scale(s,s);ctx.fillStyle='rgba(30,40,20,.3)';ctx.beginPath();ctx.ellipse(0,1,12,3,0,0,7);ctx.fill();limb(-5,-24,-8,0,6,'#e9e9ef');limb(5,-24,8,0,6,'#e9e9ef');ctx.fillStyle=k[0];ctx.strokeStyle=OL;ctx.lineWidth=1.6;rr(-9,-44,18,22,6);ctx.fill();ctx.stroke();ctx.fillStyle=SKIN[2];circ(0,-50,6);ctx.fillStyle=k[0];ctx.beginPath();ctx.arc(0,-51,6.5,Math.PI,0);ctx.fill();ctx.restore()}
+function softball(X,Y,r){ctx.fillStyle='#e8ff3a';ctx.strokeStyle=OL;ctx.lineWidth=Math.max(1,r*.2);circ(X,Y,r);ring(X,Y,r);if(r>3){const rot=performance.now()*.03;ctx.strokeStyle='#e0313a';ctx.lineWidth=Math.max(.8,r*.16);ctx.beginPath();ctx.arc(X-r*.5,Y,r*.6,-1+rot%1,1+rot%1);ctx.stroke();ctx.beginPath();ctx.arc(X+r*.5,Y,r*.6,Math.PI-1,Math.PI+1);ctx.stroke()}}
+
+/* ---------- GAME STATE ---------- */
+const S={};
+const PT={fast:{n:'FASTBALL',D:1,brk:0,lat:0},rise:{n:'RISE BALL',D:.97,brk:.2,lat:0},drop:{n:'DROP BALL',D:1.02,brk:-.24,lat:0},change:{n:'CHANGE-UP',D:1.38,brk:-.06,lat:0},curve:{n:'CURVE',D:1.06,brk:0,lat:.3}};
+function genPitch(derby){const r=RNG(),type=derby?(r<.55?'fast':r<.75?'change':r<.88?'rise':'drop'):(r<.28?'fast':r<.48?'rise':r<.68?'drop':r<.84?'change':'curve');
+ const zone=RNG()<(derby?.9:.6);let x1=rnd(-.27,.27),h1;
+ if(type==='rise')h1=rnd(.8,.97);else if(type==='drop')h1=rnd(.38,.5);else h1=rnd(.5,.88);
+ if(!zone){const w=RNG();if(w<.36){h1=type==='drop'?rnd(.16,.27):rnd(1.1,1.22)}else if(w<.62)h1=rnd(.16,.27);else x1=(RNG()<.5?-1:1)*rnd(.45,.58)}
+ const sd=type==='curve'?(RNG()<.5?-1:1):0;return{type,x1,h1,zone,sd}}
+const inZone=p=>Math.abs(p.x1)<=.36&&p.h1>=.33&&p.h1<=1.02;
+function newGame(kind){Object.assign(S,{kind,balls:0,strikes:0,outs:0,bases:[0,0,0],us:0,them:0,pitches:0,grid:[],paGrid:'',msg:null,next:0,nextFn:null,hrs:0,longest:0,swings:0,num:[7,12,21,3,99,24,5][Math.random()*7|0],hits:0,rbi:0,sw:null,hit:null,p:null,phase:'idle'});
+ opp=OPP[(dayNo()*3+kind.length)%OPP.length];S.pk=COLS[(col+3)%8];if(S.pk[0]===COLS[col][0])S.pk=COLS[(col+4)%8]}
+function startWalkoff(){ev('sb-walkoff-start');last='walkoff';const d=dayNo();RNG=seeded(d*104729+7);newGame('walkoff');
+ const scen=[{def:1,outs:2,bases:[0,1,0]},{def:2,outs:2,bases:[1,1,0]},{def:1,outs:1,bases:[0,0,0]},{def:3,outs:2,bases:[1,1,1]},{def:2,outs:1,bases:[1,0,0]},{def:1,outs:2,bases:[1,0,1]},{def:2,outs:2,bases:[0,1,1]}][d%7];
+ S.them=3+(d%4);S.us=S.them-scen.def;S.outs=scen.outs;S.bases=scen.bases.slice();S.inn=7;S.balls=d%3===0?1:0;S.strikes=d%5===0?1:0;S.seq=[];for(let i=0;i<40;i++)S.seq.push(genPitch(false));S.si=0;
+ S.intro='Bottom of the 7th · '+S.outs+(S.outs===1?' out':' outs')+' · down '+scen.def+(S.bases.some(Boolean)?' · '+runnersTxt():'');mode='game';hide();S.msg={t:'WALK-OFF DAILY #'+d,sub:S.intro,good:true,t0:performance.now()};sched(1900,nextPitch)}
+function startDerby(){ev('sb-derby-start');last='derby';RNG=Math.random;newGame('derby');S.end=0;mode='game';hide();S.msg={t:'HOME RUN DERBY',sub:'60 seconds · fence at 205 ft',good:true,t0:performance.now()};sched(1500,()=>{S.end=performance.now()+60000;nextPitch()})}
+function startChase(){ev('sb-chase-start');last='chase';RNG=Math.random;newGame('chase');S.them=3+(Math.random()*4|0);S.inn=6;mode='game';hide();S.msg={t:'CHASE '+S.them,sub:opp+' scored '+S.them+'. Two innings to catch them.',good:true,t0:performance.now()};sched(1800,nextPitch)}
+const runnersTxt=()=>{const b=S.bases,n=['1st','2nd','3rd'].filter((x,i)=>b[i]);return b.every(Boolean)?'bases loaded':n.length?'runner'+(n.length>1?'s':'')+' on '+n.join(' and '):'bases empty'};
+function sched(ms,fn){S.next=performance.now()+ms;S.nextFn=fn}
+function flash(t,sub,good){S.msg={t,sub,good,t0:performance.now()}}
+function nextPitch(){const now=performance.now();if(S.kind==='derby'&&now>S.end)return derbyEnd();
+ S.p=S.kind==='walkoff'?S.seq[S.si++%S.seq.length]:genPitch(S.kind==='derby');S.sw=null;S.hit=null;S.phase='windup';S.wu0=now;S.wuD=(S.kind==='derby'?760:1050)*(S.p.type==='change'?1.25:1);setButtons([{l:'High',sub:'swing high',fn:()=>swing(1)},{l:'Low',sub:'swing low',fn:()=>swing(0)}])}
+function release(now){const p=S.p,pt=PT[p.type];p.t0=now;p.D=560*DIFS[dif].sp*pt.D*(S.kind==='derby'?1.06:1);p.T=now+p.D;p.x0=.12;p.z0=.95;p.h0=.42;S.phase='flight';whoosh()}
+function ballAt(p,q){const pt=PT[p.type];const x=lerp(p.x0,p.x1-pt.lat*p.sd,q)+pt.lat*p.sd*q*q*q,h=lerp(p.h0,p.h1-pt.brk,q)+pt.brk*q*q*q+.08*Math.sin(Math.PI*cl(q));return{x,z:lerp(p.z0,0,q),h}}
+function swing(hi){const now=performance.now();if(mode!=='game'||S.sw)return;if(S.phase!=='flight'&&!(S.phase==='windup'&&now>S.wu0+S.wuD*.75))return;
+ S.sw={t0:now,hi};S.swings++;whoosh();const p=S.p;
+ if(S.phase==='windup'){return sched(380,()=>{})}
+ const e=now-p.T,w=DIFS[dif].w,end=ballAt(p,1),sh=hi?.86:.5,hd=Math.abs(end.h-sh),xd=Math.max(0,Math.abs(end.x)-.33);
+ const tq=Math.max(0,1-Math.abs(e)/(150*w)),hq=Math.max(0,1-hd/.42)*Math.max(0,1-xd/.3),q=tq*hq;S.sw.e=e;S.sw.q=q}
+function resolveSwing(now){const p=S.p,q=S.sw.q||0,e=S.sw.e||0;
+ if(q<.2){addGrid('s');strike(true,Math.abs(e)>150*DIFS[dif].w?(e<0?'Way out in front':'Too late'):S.sw.hi?'Over the top of it':'Under it');return}
+ ping(q);shake(q>.8?6:3);const bp=P(ballAt(p,1).x,0,ballAt(p,1).h);burst(bp.X,bp.Y,12,['#e8ff3a','#fff','#c8743c']);
+ const r=RNG(),pull=cl(-e/(140*DIFS[dif].w),-1,1);let out;
+ if(S.kind==='derby'){const dist=Math.round(95+q*125+(q>.9?18:0)+rnd(-8,8)-Math.abs(pull)*10);out=dist>=205&&Math.abs(pull)<.9?'hr':Math.abs(pull)>.92?'foul':'derbyshort';return launch(out,q,pull,dist)}
+ if(Math.abs(pull)>.88&&q<.75)out='foul';
+ else if(q>=.85)out=r<.55?'hr':r<.82?'double':r<.88?'triple':'single';
+ else if(q>=.62)out=r<.45?'single':r<.68?'double':r<.88?'fly':r<.93?'hr':'line';
+ else if(q>=.4)out=r<.3?'single':r<.65?'ground':r<.8?'fly':'foul';
+ else out=r<.55?'foul':r<.8?'ground':'pop';
+ launch(out,q,pull)}
+function launch(out,q,pull,dist){const now=performance.now(),ang=pull*.75+rnd(-.12,.12);
+ const D_={hr:dist||Math.round(208+q*45+rnd(0,20)),double:rnd(150,190),triple:rnd(175,200),single:rnd(95,140),fly:rnd(150,195),line:rnd(80,120),ground:rnd(40,90),pop:rnd(30,60),foul:rnd(40,140),derbyshort:dist||150}[out];
+ const z=D_/43,hp=out==='hr'?2.2:out==='fly'||out==='pop'||out==='derbyshort'?1.6:out==='ground'?.05:out==='foul'?.9:.6;
+ const st=ballAt(S.p,1);S.hit={out,q,t0:now,D:out==='ground'?900:out==='pop'?1400:1300,from:{x:st.x,z:0,h:st.h},to:{x:Math.sin(out==='foul'?(pull<0?-1.1:1.1):ang)*z*43/2.15,z:Math.cos(out==='foul'?1.1:ang)*z,h:out==='hr'?1.2:0},peak:hp,dist:Math.round(D_)};S.phase='hit';setButtons([{note:' '}])}
+function hitPos(now){const h=S.hit,k=cl((now-h.t0)/h.D);return{x:lerp(h.from.x,h.to.x,k),z:lerp(h.from.z,h.to.z,k),h:lerp(h.from.h,h.to.h,k)+h.peak*4*k*(1-k)*(1+h.to.z*.35)+(h.out==='ground'?Math.abs(Math.sin(k*9))*.15*(1-k):0)}}
+function hitLanded(now){const h=S.hit,o=h.out;
+ if(S.kind==='derby'){if(o==='hr'){S.hrs++;S.longest=Math.max(S.longest,h.dist);cheer();confetti();flash('GONE!',h.dist+' ft',true);addGrid('h')}else{flash(o==='foul'?'FOUL':'SHORT',o==='foul'?'Straighten it out':h.dist+' ft · fence is 205',false);addGrid(o==='foul'?'f':'o')}S.sw=null;return sched(650,nextPitch)}
+ if(o==='foul'){addGrid('f');if(S.strikes<2)S.strikes++;flash('FOUL BALL',S.strikes<2?'Strike '+S.strikes:'Still alive',false);S.sw=null;return sched(1000,nextPitch)}
+ const nb={single:1,double:2,triple:3,hr:4}[o];
+ if(nb){addGrid(o==='hr'?'h':'g');S.hits++;const r=advance(nb);S.us+=r;S.rbi+=r;
+  if(o==='hr'){cheer();confetti();organ();shake(8)}else cheer();
+  flash({single:'SINGLE!',double:'DOUBLE!',triple:'TRIPLE!',hr:'HOME RUN!'}[o],(o==='hr'?h.dist+' ft · ':'')+(r?r+(r===1?' run scores':' runs score'):runnersTxt()),true);endPA();return}
+ // outs in play
+ addGrid('o');S.outs++;let sub={fly:'Caught at the track',line:'Lined out',ground:'Thrown out at first',pop:'Popped up'}[o];
+ if(o==='fly'&&S.outs<3&&S.bases[2]&&RNG()<.6){S.bases[2]=0;S.us++;sub='Sacrifice fly · run scores'}
+ groan();flash(o==='fly'?'FLY OUT':o==='ground'?'GROUND OUT':o==='pop'?'POP OUT':'LINE OUT',sub,false);endPA()}
+function advance(nb){let runs=0;const b=[0,0,0];for(let i=2;i>=0;i--)if(S.bases[i]){const to=i+nb+(nb===1&&i===1?1:0);if(to>=3)runs++;else b[to]=1}if(nb>=4)runs++;else b[nb-1]=1;S.bases=b;return runs}
+function walk(){let r=0;const b=S.bases;if(b[0]){if(b[1]){if(b[2])r++;b[2]=1}b[1]=1}b[0]=1;S.us+=r;S.rbi+=r;return r}
+function strike(sw,sub){if(sw){S.strikes++}else S.strikes++;
+ if(S.strikes>=3){S.outs++;groan();flash('STRIKE THREE',sw?'Struck out swinging':'Caught looking',false);endPA();return}
+ flash(sw?'SWING AND A MISS':'STRIKE',sub||('Strike '+S.strikes),false);S.sw=null;sched(1000,nextPitch)}
+function called(){const p=S.p;if(inZone(p)){addGrid('s');pop();strike(false,'In the zone · strike '+(S.strikes+1))}
+ else{addGrid('b');pop();S.balls++;if(S.balls>=4){const r=walk();flash('BALL FOUR',r?'Walked in a run':'Take your base',true);endPA();return}flash('BALL '+S.balls,['','Good eye','Way off','Low and away'][S.balls]||'',true);sched(1000,nextPitch)}}
+function addGrid(c){S.grid.push(c)}
+function endPA(){S.balls=0;S.strikes=0;S.sw=null;S.phase='result';S.num=(S.num%30)+1;
+ if(S.kind==='walkoff'){if(S.us>S.them)return sched(1600,()=>gameOver(true));if(S.outs>=3)return sched(1600,()=>gameOver(false))}
+ if(S.kind==='chase'){if(S.us>S.them)return sched(1600,()=>gameOver(true));if(S.outs>=6)return sched(1600,()=>gameOver(false));if(S.outs===3&&!S.inn2){S.inn2=1;S.bases=[0,0,0];sched(1500,()=>{flash('LAST INNING','Need '+(S.them-S.us+1)+' to win',true);sched(1500,nextPitch)});return}}
+ sched(1700,nextPitch)}
+const GE={b:'⬜',s:'🟥',f:'🟨',g:'🟩',h:'💥',o:'❌'};
+function gameOver(win){const tie=!win&&S.us===S.them;if(win){cheer();confetti();organ()}
+ const grid=S.grid.map(c=>GE[c]).join('');const n=S.grid.length;
+ if(club&&(S.us||S.hrs)){try{window.SBScores&&SBScores.post('clash-softball',club,S.kind==='derby'?S.hrs:S.rbi)}catch(e){}}
+ if(S.kind==='walkoff'){const k='sb-walkoff-'+dayNo(),done=jget(k,null);let note;if(!done){jset(k,{win,tie,n});ev('sb-walkoff-'+(win?'won':'lost'));note=win?'Walk-off! Counted for today. Same situation for everyone, new one tomorrow.':'That’s your go for today. Practise it again or share it.'}else note='Practice go. Your counted result today: '+(done.win?'walk-off in '+done.n+' pitches':done.tie?'tied it up':'no walk-off')+'.';
+  const st=jget('sb-stats',{wo:0,wl:0});win?st.wo++:st.wl++;jset('sb-stats',st);
+  return showOver(win?'WALK-OFF!':tie?'TIED IT UP':'BALLGAME',TS()+' '+S.us+' · '+opp.slice(0,3).toUpperCase()+' '+S.them,note,{l:'Practise again',fn:startWalkoff},'Clash Softball Walk-Off #'+dayNo()+' '+(win?'🏆 Walk-off in '+n+' pitches':tie?'Tied it, no walk-off':'Came up short')+'\n'+grid,grid)}
+ const st=jget('sb-stats',{});st.cw=(st.cw||0)+(win?1:0);st.cp=(st.cp||0)+1;jset('sb-stats',st);
+ showOver(win?'WALK-OFF WIN!':'BALLGAME',TS()+' '+S.us+' · '+opp.slice(0,3).toUpperCase()+' '+S.them,(win?'Chased down '+S.them+' with '+(6-S.outs)+(6-S.outs===1?' out':' outs')+' to spare.':'Fell short of '+S.them+'.')+' Hits: '+S.hits+' · RBIs: '+S.rbi,null,(win?'Chased down ':'Couldn’t chase ')+S.them+' on Clash Softball for '+TN()+'. '+S.hits+' hits, '+S.rbi+' RBIs. Your turn.',grid)}
+function derbyEnd(){const b=store.get('sb-derby-best');if(S.hrs>b)store.set('sb-derby-best',S.hrs);const lg=Math.max(store.get('sb-derby-long'),S.longest);store.set('sb-derby-long',lg);ev('sb-derby-end');if(S.hrs)confetti();
+ if(club&&S.hrs){try{window.SBScores&&SBScores.post('clash-softball',club,S.hrs)}catch(e){}}
+ showOver('TIME!',S.hrs+(S.hrs===1?' home run':' home runs'),'Longest '+(S.longest||0)+' ft · Best ever '+Math.max(b,S.hrs)+' · Longest ever '+lg+' ft',null,'I hit '+S.hrs+' home runs in 60 seconds on Clash Softball'+(S.longest?' (longest '+S.longest+' ft)':'')+'. Beat that.',S.grid.filter(c=>c==='h').map(()=>GE.h).join(''))}
+
+/* ---------- loop ---------- */
+function upd(now){if(S.nextFn&&now>=S.next){const f=S.nextFn;S.nextFn=null;f()}
+ if(S.phase==='windup'&&now>=S.wu0+S.wuD){release(now);if(S.sw){S.sw.e=-999;S.sw.q=0}}
+ if(S.phase==='flight'){const p=S.p;if(S.sw&&now>=Math.max(S.sw.t0,p.T-40)&&S.sw.q!==undefined&&!S.sw.done){S.sw.done=1;S.phase='result';if(S.kind==='derby'&&S.sw.q<.2){S.sw=null;flash('MISS','Time ticking',false);addGrid('s');return sched(550,nextPitch)}resolveSwing(now)}
+  else if(!S.sw&&now>p.T+160){S.phase='result';if(S.kind==='derby'){flash('TAKE','Swing! The clock is running',false);return sched(450,nextPitch)}called()}
+  else if(S.sw&&S.sw.q===undefined&&now>p.T+160){S.phase='result';addGrid('s');strike(true,'Too early')}}
+ if(S.phase==='hit'&&now>=S.hit.t0+S.hit.D){S.phase='result';hitLanded(now)}}
+function scorebug(now){ctx.fillStyle='rgba(19,33,59,.94)';rr(8,8,W-16,56,12);ctx.fill();
+ if(S.kind==='derby'){txt('HR DERBY',20,44,20,'#e8ff3a','A','left');const left=S.end?Math.max(0,Math.ceil((S.end-now)/1000)):60;txt(left+'s',W/2,44,24,left<=10?'#ff6b5e':'#fff','A');txt('HR '+S.hrs,W-20,44,22,'#fff','A','right');return}
+ const c=COLS[col];ctx.fillStyle=S.pk[0];ctx.fillRect(18,16,6,16);txt(opp.slice(0,3).toUpperCase(),30,30,15,'#fff','A','left');txt(String(S.them),100,31,17,'#e8ff3a','A','right');
+ ctx.fillStyle=c[0];ctx.fillRect(18,38,6,16);txt(TS(),30,52,15,'#fff','A','left');txt(String(S.us),100,53,17,'#e8ff3a','A','right');
+ txt(S.kind==='chase'?(S.outs>=3?'▼ 2':'▼ 1'):'▼ 7',128,43,15,'#fff','A','left');
+ // diamond
+ const dx=200,dy=36;[[1,0],[0,-1],[-1,0]].forEach(([a,b],i)=>{ctx.save();ctx.translate(dx+a*13,dy+b*13);ctx.rotate(Math.PI/4);ctx.fillStyle=S.bases[i]?'#e8ff3a':'rgba(255,255,255,.18)';ctx.fillRect(-6,-6,12,12);ctx.strokeStyle='#fff';ctx.lineWidth=1.2;ctx.strokeRect(-6,-6,12,12);ctx.restore()});
+ txt('B',240,30,12,'#b7c0d6','B','left');txt('S',240,46,12,'#b7c0d6','B','left');txt('O',240,60,12,'#b7c0d6','B','left');
+ const dots=(n,m,y,c2)=>{for(let i=0;i<m;i++){ctx.fillStyle=i<n?c2:'rgba(255,255,255,.18)';circ(258+i*14,y-4,5)}};dots(S.balls,3,30,'#3fd16a');dots(S.strikes,2,46,'#ffc93c');dots(S.kind==='chase'?S.outs%3:S.outs,2,60,'#ff5a5f')}
+function msgDraw(m,now,y){if(!m)return;const e=now-m.t0;if(e>1500)return;const a=e<1200?1:1-(e-1200)/300,s=e<180?.4+.6*ease(e/180)+.12*Math.sin(e/180*Math.PI):1;ctx.save();ctx.globalAlpha=a;ctx.translate(W/2,y);ctx.scale(s,s);otxt(m.t,0,0,36,m.good?'#e8ff3a':'#ff6b5e','#13213b',8,'A');if(m.sub)otxt(m.sub,0,28,16,'#fff','#13213b',5,'B');ctx.restore()}
+function setButtons(a){BTN=a}
+function drawPads(now){const bs=BTN.filter(b=>b.fn);if(!bs.length){const nt=BTN.find(b=>b.note&&b.note.trim());if(nt)otxt(nt.note,W/2,VH-40,17,'#fff','#13213b',5,'B');return}
+ const n=bs.length,g=10,w=(W-20-g*(n-1))/n,h=70,y=VH-h-12;bs.forEach((b,i)=>{const x=10+i*(w+g),pr=PRESS.i===i&&now-PRESS.t<140,dy=pr?4:0;ctx.fillStyle='rgba(19,33,59,.45)';rr(x,y+5,w,h,18);ctx.fill();
+  ctx.fillStyle=pr?'#fff':i===0?'rgba(232,255,58,.96)':'rgba(255,201,60,.96)';rr(x,y+dy,w,h,18);ctx.fill();ctx.strokeStyle='#13213b';ctx.lineWidth=2.5;ctx.stroke();
+  txt((i===0?'▲ ':'▼ ')+b.l,x+w/2,y+dy+38,24,'#13213b','A','center',w-14);if(b.sub)txt(b.sub,x+w/2,y+dy+58,13,'#13213b','B','center',w-10)})}
+function zoneBox(){const a=P(-.36,0,1.02),b=P(.36,0,.33);ctx.strokeStyle='rgba(255,255,255,.55)';ctx.lineWidth=2;ctx.setLineDash([6,5]);ctx.strokeRect(a.X,a.Y,b.X-a.X,b.Y-a.Y);ctx.setLineDash([]);const m=P(0,0,.68);ctx.strokeStyle='rgba(255,255,255,.18)';seg(a.X,m.Y,b.X,m.Y);
+ txt('HIGH',a.X-6,lerp(a.Y,m.Y,.5)+4,11,'rgba(255,255,255,.6)','B','right');txt('LOW',a.X-6,lerp(m.Y,b.Y,.5)+4,11,'rgba(255,255,255,.6)','B','right')}
+function draw(now){HOR=Math.max(130,VH*.22);PY=VH-165;
+ const k=dpr*scale;ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#3d8f3f';ctx.fillRect(0,0,cv.width,cv.height);
+ let sx=0,sy=0;const se=now-FX.shakeT;if(se<260&&FX.shake){const q=FX.shake*(1-se/260);sx=(Math.random()*2-1)*q;sy=(Math.random()*2-1)*q}
+ ctx.drawImage(fieldDraw(),sx*k,sy*k);ctx.setTransform(k,0,0,k,dpr*ox+sx*k,sy*k);
+ const g=S.pk||COLS[3];fielder(0,4.1,g);fielder(-3.6,2.2,g);fielder(3.4,2.3,g);
+ if(mode==='game'){pitcher(now);
+  if(S.phase==='flight'||(S.phase==='result'&&S.p&&S.p.t0&&now<S.p.T+400&&!S.hit)){const p=S.p,q=cl((now-p.t0)/p.D,0,1.25),b=ballAt(p,q),pp=P(b.x,b.z,b.h),r=Math.max(2,7*pp.s*1.25);const sh=P(b.x,b.z,0);ctx.fillStyle='rgba(20,30,10,.3)';ctx.beginPath();ctx.ellipse(sh.X,sh.Y,r*1.1,r*.35,0,0,7);ctx.fill();softball(pp.X,pp.Y,r);
+   if(DIFS[dif].lab&&q>.12&&q<1)otxt(PT[p.type].n,pp.X,pp.Y-r-10,13,'#e8ff3a','#13213b',4,'B')}
+  if(S.phase==='hit'||S.phase==='result'&&S.hit&&now<S.hit.t0+S.hit.D+900){const hp=hitPos(Math.min(now,S.hit.t0+S.hit.D)),pp=P(hp.x,hp.z,hp.h),r=Math.max(1.6,7*pp.s*1.25);const sh=P(hp.x,hp.z,0);ctx.fillStyle='rgba(20,30,10,.3)';ctx.beginPath();ctx.ellipse(sh.X,sh.Y,r,r*.35,0,0,7);ctx.fill();softball(pp.X,pp.Y,r);
+   if(S.hit.out==='hr'&&now>S.hit.t0+S.hit.D*.7)otxt(S.hit.dist+' FT',pp.X,pp.Y-14,14,'#e8ff3a','#13213b',4,'A')}
+  zoneBox();batter(now)}
+ else{const mp={phase:'windup'};const old=S.phase;S.phase=S.phase||'idle';pitcher(now);batter(now)}
+ drawParts(FX.parts,'parts');drawParts(FX.conf,'conf');
+ if(mode==='game'){scorebug(now);if(S.phase==='windup'&&S.kind==='walkoff'&&S.pitches<1&&S.grid.length<2)otxt('READ THE WINDMILL · HIGH OR LOW',W/2,VH-100,15,'#e8ff3a','#13213b',5,'B');msgDraw(S.msg,now,VH*.34)}
+ drawPads(now)}
+cv.addEventListener('pointerdown',e=>{e.preventDefault();au();if(mode!=='game')return;const r=cv.getBoundingClientRect(),x=(e.clientX-r.left-ox)/scale,now=performance.now();const bs=BTN.filter(b=>b.fn);if(!bs.length)return;const i=x<W/2?0:1;PRESS={i,t:now};bs[i]&&bs[i].fn()});
+addEventListener('keydown',e=>{if(mode!=='game')return;const bs=BTN.filter(b=>b.fn);if(!bs.length)return;let i=-1;if(e.key==='ArrowUp'||e.key==='1'||e.key==='w')i=0;if(e.key==='ArrowDown'||e.key==='2'||e.key==='s')i=1;if(i>=0&&bs[i]){e.preventDefault();au();PRESS={i,t:performance.now()};bs[i].fn()}});
+function frame(now){try{if(mode==='game')upd(now);draw(now)}catch(err){console.error(err)}requestAnimationFrame(frame)}
+
+/* ---------- menu + shell ---------- */
+function hide(){$('#menu').hidden=true;$('#over').hidden=true;$('#sheet').hidden=true}
+let ovPrimary=null,lastRes='';
+function showOver(t,r,s,primary,share,grid){mode='menu';$('#ovT').textContent=t;$('#ovR').textContent=r;$('#ovS').textContent=s;$('#ovG').hidden=!grid;$('#ovG').textContent=grid||'';lastRes=share||'';
+ ovPrimary=primary||{l:'Play again',fn:()=>last==='derby'?startDerby():last==='chase'?startChase():startWalkoff()};$('#again').textContent=ovPrimary.l;$('#menu').hidden=true;$('#over').hidden=false;setButtons([])}
+function showMenu(){mode='menu';RNG=Math.random;$('#over').hidden=true;$('#menu').hidden=false;paintMenu();setButtons([])}
+function paintMenu(){$('#sw').innerHTML=COLS.map((c,i)=>'<button style="--a:'+c[0]+';--b:'+c[1]+'" data-c="'+i+'" aria-label="Colours '+(i+1)+'" aria-pressed="'+(i===col)+'"></button>').join('');
+ document.querySelectorAll('#diff button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.d===dif));$('#tname').value=tname;$('#club').value=club;
+ const dd=jget('sb-walkoff-'+dayNo(),null);$('#dailySub').textContent='#'+dayNo()+(dd?' · today: '+(dd.win?'walk-off in '+dd.n+' pitches':dd.tie?'tied it':'no walk-off')+'. Practise it again any time.':' · One game situation a day, the same pitches for everyone. Win it in the bottom of the 7th.');
+ const st=jget('sb-stats',{}),hb=store.get('sb-derby-best'),lg=store.get('sb-derby-long');$('#best').textContent=[st.wo!=null?'Walk-offs '+(st.wo||0)+' of '+((st.wo||0)+(st.wl||0)):'',hb?'Derby best '+hb+' HR':'',lg?'longest '+lg+' ft':'',st.cp?'Chases won '+(st.cw||0)+' of '+st.cp:''].filter(Boolean).join(' · ')||'No games yet. Name your team and step in.';
+ try{if(club&&window.SBScores&&SBScores.live())SBScores.table('clash-softball').then(rows=>{if(!rows||!rows.length)return;const ol=$('#clubT');ol.innerHTML=rows.slice(0,10).map((r,i)=>'<li'+(r.g===SBScores.clean(club)?' class="me"':'')+'><span>'+(i+1)+'. '+r.g+'</span><b>'+r.v+'</b></li>').join('');ol.hidden=false})}catch(e){}}
+$('#sw').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;col=+b.dataset.c;jset('sb-col',col);paintMenu()});
+$('#diff').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;dif=+b.dataset.d;jset('sb-diff',dif);paintMenu()});
+$('#tname').addEventListener('change',e=>{tname=e.target.value.replace(/[<>]/g,'').trim().slice(0,18);jset('sb-tname',tname);if(tname)ev('sb-team-named')});
+$('#club').addEventListener('change',e=>{club=(window.SBScores?SBScores.clean(e.target.value):e.target.value.trim().slice(0,20));jset('sb-club',club);if(club)ev('sb-club-set');paintMenu()});
+document.querySelectorAll('[data-m]').forEach(b=>b.addEventListener('click',()=>{au();const m=b.dataset.m;m==='derby'?startDerby():m==='chase'?startChase():startWalkoff()}));
+$('#again').addEventListener('click',()=>{au();ovPrimary.fn()});$('#toMenu').addEventListener('click',showMenu);$('#menuBtn').addEventListener('click',showMenu);
+$('#snd').addEventListener('click',e=>{muted=!muted;e.currentTarget.textContent=muted?'Muted':'Sound';e.currentTarget.setAttribute('aria-label',muted?'Sound off':'Sound on')});
+const URL_='https://sportingbrain.com/clash-softball.html',INVITE='Clash Softball: the free fastpitch batting game. Read the rise ball and the drop ball and hit the walk-off. Your turn.';
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;$('.stage').appendChild(d);setTimeout(()=>d.remove(),2200)}
+function sheet(title,para,html){$('#shT').textContent=title;$('#shP').textContent=para;$('#shL').innerHTML=html;$('#sheet').hidden=false}
+$('#shClose').addEventListener('click',()=>$('#sheet').hidden=true);
+async function doShare(text,tag){ev('sb-share-'+tag);const u=URL_+'?utm_source=share&utm_medium='+tag,full=text+'\n'+u;
+ if(navigator.share){try{await navigator.share({title:'Clash Softball',text,url:u});return}catch(e){if(e&&e.name==='AbortError')return}}
+ const q=encodeURIComponent(full);sheet('Share',text,'<a class="wa" href="https://wa.me/?text='+q+'" target="_blank" rel="noopener">WhatsApp</a><a href="sms:?&body='+q+'">Text message</a><a href="https://twitter.com/intent/tweet?text='+q+'" target="_blank" rel="noopener">X</a><button id="cpy">Copy</button>');
+ $('#cpy').onclick=async()=>{try{await navigator.clipboard.writeText(full);toast('Copied')}catch(e){toast(URL_)}}}
+$('#shareTop').addEventListener('click',()=>doShare(INVITE,'top'));$('#shareGame').addEventListener('click',()=>doShare(INVITE,'menu'));$('#shareRes').addEventListener('click',()=>doShare(lastRes||INVITE,'result'));
+let deferred=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e});
+if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)$('#install').hidden=true;
+addEventListener('appinstalled',()=>{$('#install').hidden=true;toast('Added to your home screen');ev('sb-installed')});
+$('#install').addEventListener('click',async()=>{ev('sb-install-tap');if(deferred){deferred.prompt();try{await deferred.userChoice}catch(e){}deferred=null;return}
+ const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ if(ios)sheet('Add to your home screen','On iPhone or iPad, in Safari:','<ol class="steps"><li>Tap the <b>Share</b> button at the bottom of Safari (the square with an arrow).</li><li>Scroll down and tap <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>. Clash Softball now opens like an app.</li></ol>');
+ else sheet('Add to your home screen','On Android, in Chrome:','<ol class="steps"><li>Tap the <b>three dots</b> at the top right of Chrome.</li><li>Tap <b>Add to Home screen</b> or <b>Install app</b>.</li><li>Tap <b>Install</b>. Clash Softball now opens like an app.</li></ol>')});
+if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
+newGame('idle');S.pk=COLS[3];
+window.__sb={S,get mode(){return mode},swing};
+resize();showMenu();requestAnimationFrame(frame);
+}
+</script>
+<script>(function(){var U="https://fd11700d.sibforms.com/serve/MUIFAJgc5cpazbaWaJl9ZiHpHSD-40XnqFF738oUI36WSx8rYGXYaeD9z6J4v_hluWowR4_0EjsO3rVU3FJuniGjsoSow49NsUtDmeLWB6imCGPl6PCBIjMG77DvLdc_taLVpH1CkquGbgmqOnbyojSMcv7szn-aQK3GYDiDFLkkvPr5cblu-FuTcBGcPr9wQRxj1Q8E0Y_imJZ4eg==";
+var f=document.getElementById('nlc');if(!f)return;var gc=function(n){try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:'event/'+n,title:n,event:true})}catch(e){}};
+try{if(localStorage.getItem('sb_nl')==='1')f.classList.add('in')}catch(e){}
+document.querySelectorAll('.more a[data-ev]').forEach(function(a){a.addEventListener('click',function(){gc(a.dataset.ev)})});
+f.addEventListener('submit',function(e){e.preventDefault();var m=f.querySelector('.msg'),i=f.querySelector('input[type=email]'),b=f.querySelector('button'),v=(i.value||'').trim();
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){m.textContent='Please enter a full email address, like name@example.com.';i.focus();return;}
+var hp=f.querySelector('[name=email_address_check]');if(hp&&hp.value)return;b.disabled=true;b.textContent='Joining';
+var d=new URLSearchParams();d.append('EMAIL',v);d.append('email_address_check','');d.append('locale','en');
+fetch(U+'&isAjax=1',{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:d.toString()}).then(function(){m.textContent='Nearly there. Check your inbox and click the link to confirm. It may land in junk.';b.textContent='Done';try{localStorage.setItem('sb_nl','1')}catch(e){}gc('sbb-newsletter');}).catch(function(){b.disabled=false;b.textContent='Send it to me';m.innerHTML='That didn\'t go through. <a href="'+U+'" target="_blank" rel="noopener" style="color:#e8ff3a">Sign up here instead</a>.';});});})();</script>
+</body></html>

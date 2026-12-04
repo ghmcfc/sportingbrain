@@ -43,6 +43,9 @@ const others = GUIDES.filter(x => x.id !== g.id).sort(() => 0).slice(0, 4);
         <div class="sg-score card"><b>Scoring</b><p>{g.scoring}</p></div>
         <h3>Formats</h3><ul class="sg-list">{g.formats.map(f => <li>{f}</li>)}</ul>
         {g.id === 'cricket' && <div class="sg-score card"><b>Play: daily cricket games</b><p><a href={`${base}call-it-india.html`}>Call It: India</a>: one real India over a day, men's and women's. Call every ball before it's bowled. Or try <a href={`${base}call-it.html`}>Call It: Cricket</a>, frozen moments from great finals.</p></div>}
+        {g.id === 'netball' && <div class="sg-score card"><b>Play: Clash Netball</b><p><a href={`${base}clash-netball.html`}>Clash Netball</a> is our free netball game. Three seconds on the ball, find the open player, keep to your zones and shoot from the circle. A new Daily Play every day.</p></div>}
+        {g.id === 'hurling' && <div class="sg-score card"><b>Play: Clash Hurling</b><p><a href={`${base}ireland/clash-hurling.html`}>Clash Hurling</a> is our free hurling and camogie game. Catch, strike, hook and block, then win the All-Ireland with your county.</p></div>}
+        {g.id === 'gaelic-football' && <div class="sg-score card"><b>Play: Clash Football</b><p><a href={`${base}ireland/clash-football.html`}>Clash Football</a> is our free Gaelic football game, men's and ladies'. Catch, solo, kick a two from outside the arc, and add to your county's score in County Clash.</p></div>}
         <AdSlot name="article_mid" />
         <h2 id="watch">What the experts watch for</h2>
         <ol class="sg-watch">{g.watch.map(w => <li>{w}</li>)}</ol>

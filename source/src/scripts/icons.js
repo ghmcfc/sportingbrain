@@ -1,6 +1,8 @@
 // SportingBrain game icons. Drawn in house on a 48 x 48 grid, 3px round strokes, one per game.
 // icon(slug) returns an <svg>; it inherits colour from the tile it sits on.
 const P = {
+  'clash-netball': '<path d="M18 44V16"/><ellipse cx="18" cy="12" rx="9" ry="3.5"/><path d="M10 13l3 8M26 13l-3 8M18 15.5v6"/><circle cx="36" cy="32" r="7"/><path d="M29.5 30q6.5 2 13 0"/>',
+  'clash-softball': '<path d="M6 40L30 16"/><path d="M27 12l8 8"/><circle cx="36" cy="36" r="7"/><path d="M31.5 32q4 4 0 8M40.5 32q-4 4 0 8"/>',
   'cartelaroo-court': '<path d="M8 42h24"/><path d="M12 36h16"/><path d="M22 30L8 16"/><rect x="18" y="6" width="22" height="12" rx="3" transform="rotate(45 29 12)"/><path d="M38 30l4 4"/>',
   'call-it': '<path d="M14 40V14M24 40V14M34 40V14M12 13h24"/><path d="M30 24l8 5-8 5z" fill="currentColor"/>',
   'call-it-india': '<path d="M10 38L34 10"/><path d="M30 8l8 8-4 4-8-8z"/><circle cx="36" cy="36" r="5" fill="currentColor"/>',
