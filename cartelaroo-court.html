@@ -308,7 +308,7 @@ background:conic-gradient(var(--gold) 0 30deg,var(--red) 30deg 60deg,#fff 60deg 
   <p id="eText"></p>
     <div class="sumbox" id="sumbox"><h3>Verdict summary</h3><ol id="sumList"></ol></div>
   <p id="eScore"></p>
-  <div class="row"><button class="btn" id="appeal">APPEAL (one question)</button><a class="btn alt" href="/" data-goatcounter-click="kc-end-home">SportingBrain home</a></div>
+  <div class="row"><button class="btn" id="appeal">APPEAL · 1 in 10 chance</button><a class="btn alt" href="/" data-goatcounter-click="kc-end-home">SportingBrain home</a></div>
   <p class="shl">Challenge your mates:</p><div class="row share sh"><a class="btn alt" data-sh="x" target="_blank" rel="noopener">Share on X</a><a class="btn alt" data-sh="wa" target="_blank" rel="noopener">WhatsApp</a><a class="btn alt" data-sh="fb" target="_blank" rel="noopener">Facebook</a><button class="btn alt" type="button" data-sh="copy">Copy link</button></div><div class="car"><div class="carh"><b>More free games on SportingBrain</b><span><button type="button" class="carb" data-dir="-1" aria-label="Previous games">‹</button><button type="button" class="carb" data-dir="1" aria-label="More games">›</button></span></div><div class="cars"><a class="gc" href="/call-it-football.html" style="--c:#C8102E" data-goatcounter-click="kc-car-call-it-football"><b>Call It: Football</b><span>Who scores next?</span></a><a class="gc" href="/daily.html" style="--c:#0B6E4F" data-goatcounter-click="kc-car-daily"><b>Beat the Brain</b><span>Five hard questions a day</span></a><a class="gc" href="/riddlink.html" style="--c:#0B6E4F" data-goatcounter-click="kc-car-riddlink"><b>Riddlink</b><span>Linked cryptic football clues</span></a><a class="gc" href="/connections.html" style="--c:#5B7DB8" data-goatcounter-click="kc-car-connections"><b>Connections: Sport</b><span>Four hidden groups</span></a><a class="gc" href="/who-am-i.html" style="--c:#C8102E" data-goatcounter-click="kc-car-who-am-i"><b>Who Am I?</b><span>Name the sporting great</span></a><a class="gc" href="/stat-attack.html" style="--c:#0F1E36" data-goatcounter-click="kc-car-stat-attack"><b>Stat Attack</b><span>Top trumps vs the Brain</span></a><a class="gc" href="/is-it-a-foul.html" style="--c:#C8102E" data-goatcounter-click="kc-car-is-it-a-foul"><b>Is It a Foul?</b><span>Fair or foul?</span></a><a class="gc" href="/pub-quiz.html" style="--c:#0F1E36" data-goatcounter-click="kc-car-pub-quiz"><b>Pub and Club Quiz</b><span>Four rounds of ten</span></a><a class="gc" href="/pick-your-xi.html" style="--c:#0B6E4F" data-goatcounter-click="kc-car-pick-your-xi"><b>Pick Your XI</b><span>Build it, get it rated</span></a><a class="gc all" href="/play.html" data-goatcounter-click="kc-car-all"><b>All games ›</b><span>Free, no sign-up</span></a></div></div>
   <h3 style="margin:12px 0 0;font-size:15px">Picked for City fans</h3>
   <ul class="amz">
@@ -337,6 +337,7 @@ background:conic-gradient(var(--gold) 0 30deg,var(--red) 30deg 60deg,#fff 60deg 
 <div class="overlay" id="fin"><div class="modal wide">
   <div class="lab">The High Court · the ending that hasn't happened (yet)</div>
   <h2 style="color:#1f9d55">HIGH COURT: CITY WIN. COMPENSATION AWARDED.</h2>
+  <p style="margin:4px 0 8px;font-weight:700">Ruling: the League admitted bias and unfair business practices. It relied on the tyranny of the majority and blamed City for its own ineptitude.</p>
   <div class="fscene">
   <svg viewBox="0 0 800 340" role="img" aria-label="A plane and a phone mast over Manchester, City figures laughing beside a giant stack of cash, rival figures eating humble pie">
   <defs>
@@ -720,7 +721,7 @@ function loadVoices(){const all=synth?synth.getVoices():[];const score=v=>(/natu
 if(synth){loadVoices();synth.onvoiceschanged=loadVoices;}
 function say(text){if(!voiceOn||!synth)return;try{const u=new SpeechSynthesisUtterance(spk(text));if(!VLIST.length)loadVoices();if(VLIST.length)u.voice=VLIST[0];u.lang='en-GB';u.pitch=1;u.rate=1;u.volume=1;synth.speak(u);}catch(e){}}
 function sayRulings(rs,verdictWord){if(!voiceOn||!synth)return;synth.cancel();rs.forEach((r,i)=>say(r[0].charAt(0)+r[0].slice(1).toLowerCase()+'!',i));say(verdictWord,3);}
-const ends=[25,50,75,100,114,115];
+const ends=[29,57,86,114,115];
 let names=['Judge Hoppy','Judge Pouch','Judge Skippy'],trialN=0;
 const PANELS=[['HOPPY','POUCH','SKIPPY'],['BOUNCER','KANGA','JOEY SR'],['ROO','BUSHY','TAILS'],['DUNDEE','BOING','MARSUPIO'],['SPRINGY','BIG RED','LITTLE RED'],['HOPKINS','POUCHLEY','SKIPWORTH']];
 const SIGNS=['INDEPENDENT* COMMISSION','VERY NEUTRAL PANEL*','FAIR PLAY TRIBUNAL*','UNBIASED* HEARING','IMPARTIAL* COMMISSION'];
@@ -757,7 +758,7 @@ function hearing(){if(synth)synth.cancel();
   if(deck.length<3)deck=shuffle(objections.slice());
   pb.innerHTML='';pf.innerHTML='';pb.scrollTop=0;
   const c=el('div','charge');
-  c.append(el('div','lab',(last?'Charge 115 of 115':`Charges ${from} to ${to} · hearing ${h+1} of 6`)+` · Trial #${trialN}`),
+  c.append(el('div','lab',(last?'Charge 115 of 115':`Charges ${from} to ${to} · hearing ${h+1} of ${ends.length-1}`)+` · Trial #${trialN}`),
     el('h2','tapread',curCharge=(last?'Rule Z.1: Having terrible owners who have done nothing for the club and community, taking money from the club behind His Highness\'s back':cdeck.pop())),
     el('p','hint',last?'The final charge. The kangaroos look nervous.':'Present your irrefutable evidence, counsel. It is all true. None of it will matter.'));
   pb.appendChild(c);c.querySelector('.tapread').onclick=readCharge;c.querySelector('.tapread').title='Tap to hear the charge';
@@ -773,16 +774,17 @@ function object(btn,o,ap){
   st.style.setProperty('--t',(0.45*speed)+'s');
   st.classList.remove('hopping');void st.offsetWidth;st.classList.add('hopping');
   const last=!ap&&ends[h]===115;
+  const apWin=ap&&Math.random()<.1;
   setTimeout(()=>{
-    document.querySelectorAll('#cards text').forEach((t,i)=>{t.textContent=ap?'DISMISSED':last?['NOT','GUILTY','(SHOCK)'][i]:o[2][i][0];});
+    document.querySelectorAll('#cards text').forEach((t,i)=>{t.textContent=apWin?['BIAS','ADMITTED','ALLOWED'][i]:ap?'DISMISSED':last?['NOT','GUILTY','(SHOCK)'][i]:o[2][i][0];});
     st.classList.add('show');facts++;
     if(synth)synth.cancel();
     setTimeout(()=>{
-      $('stampT').textContent=ap?'DISMISSED':last?'NOT GUILTY':'GUILTY';
-      $('stampT').setAttribute('fill',last?'#1f9d55':'#d7263d');$('stampT').setAttribute('font-size',ap?'48':last?'46':'62');
-      document.querySelector('#stamp rect').setAttribute('stroke',last?'#1f9d55':'#d7263d');
+      $('stampT').textContent=apWin?'ALLOWED':ap?'DISMISSED':last?'NOT GUILTY':'GUILTY';
+      $('stampT').setAttribute('fill',last||apWin?'#1f9d55':'#d7263d');$('stampT').setAttribute('font-size',ap?'48':last?'46':'62');
+      document.querySelector('#stamp rect').setAttribute('stroke',last||apWin?'#1f9d55':'#d7263d');
       st.classList.add('stamped','bang');
-      ap?appealVerdict(o):verdict(last,o);
+      apWin?appealWon(o):ap?appealVerdict(o):verdict(last,o);
     },650*speed);
   },900*speed);
 }
@@ -808,14 +810,14 @@ function verdict(last,o){
     const duo=el('div','duo');duo.appendChild(el('div','rival','Rival reaction: '+exc));wrap.appendChild(duo);
     say(`Guilty. ${t}`);
     duo.appendChild(postEl(pick(media),false));duo.appendChild(postEl(pick(posts),false));
-    next.textContent=h===2?'Next charge (VAR Lottery bonus first) ›':'Next charge ›';
+    next.textContent=h===1?'Next charge (VAR Lottery bonus first) ›':'Next charge ›';
   }
   pb.appendChild(wrap);pf.appendChild(next);hud();next.focus({preventScroll:true});
 }
 function onNext(){if(synth)synth.cancel();
   if(phase==='appeal'){showSanctions();return;}
   if(ends[h]===115){finish();return;}
-  if(h===2){gc('kc-halfway','Cartelaroo: reached VAR bonus (halfway)');h++;openVar();return;}
+  if(h===1){gc('kc-halfway','Cartelaroo: reached VAR bonus (halfway)');h++;openVar();return;}
   h++;hearing();
 }
 const VARS=[
@@ -905,13 +907,22 @@ function appealHearing(){
   chargeLine='The appeal. One question: can you prove the Etihad deal was not a sham? Present your defence.';readCharge();
   pb.innerHTML='';pf.innerHTML='';pb.scrollTop=0;
   const c=el('div','charge');
-  c.append(el('div','lab','The appeal · a different kangaroo court · one question, one chance'),
+  c.append(el('div','lab','The appeal · a different kangaroo court · one question · 1 in 10 chance'),
     el('h2',null,'"One question. Can you prove the Etihad deal was not a sham?"'),
-    el('p','hint','You can. Etihad submitted true accounts that show it. Choose how to prove it. It will not matter.'));
+    el('p','hint','You can. Etihad submitted true accounts that show it. Choose how to prove it. You have a 1 in 10 chance the kangaroos listen. Win or lose, it goes to the High Court.'));
   pb.appendChild(c);
   const hand=el('div','hand');
   apCards.forEach(o=>{const b=el('button','obj',o[0]);b.appendChild(el('em',null,o[1]));b.onclick=()=>object(b,o,true);hand.appendChild(b);});
   pb.appendChild(hand);
+}
+function appealWon(o){apWon=true;gc('kc-appeal-won','Cartelaroo: won the appeal (1 in 10)');say('Appeal allowed. The League admitted bias and unfair business practices.');
+  pb.innerHTML='';pf.innerHTML='';pb.scrollTop=0;
+  const wrap=el('div');const vh=el('div','vhead');const big=el('div','big','APPEAL ALLOWED');big.style.color='#1f9d55';vh.appendChild(big);
+  vh.appendChild(el('span','lab','the 1 in 10 came in · evidence accepted: '+o[0].replace(/^Exhibit \d+: /,'')));wrap.appendChild(vh);
+  wrap.appendChild(el('p','vt','Under cross-examination '+'the League admitted bias and unfair business practices. It relied on the tyranny of the majority and blamed City for its own ineptitude.'+' Charges quashed.'));
+  wrap.appendChild(el('div','rival','Rival reaction: the cartel says the ruling is "not in the spirit of the game" and announces it is going to the High Court. So are City, for compensation.'));
+  const next=el('button','btn','Take it to the High Court');next.onclick=()=>{if(synth)synth.cancel();openFin();};
+  pb.appendChild(wrap);pf.appendChild(next);next.focus({preventScroll:true});
 }
 function appealVerdict(o){say('Appeal dismissed. Etihad\'s true accounts were refuted anyway.');
   pb.innerHTML='';pf.innerHTML='';pb.scrollTop=0;
@@ -1004,7 +1015,8 @@ function gc(p,t){try{window.goatcounter&&goatcounter.count&&goatcounter.count({p
 const KCURL='https://sportingbrain.com/cartelaroo-court.html';
 const KCU=r=>KCURL+'?ref='+r;
 function sancLine(){return (lastSanction||'').replace(/\.$/,'');}
-function personalMsg(){const sc=sancLine();return sc?`The kangaroos found City guilty of 114 and handed down: "${sc}". Then the High Court. What do City get in your trial? Man City Cartelaroo Court, free:`:SHMSG;}
+let apWon=false;
+function personalMsg(){if(apWon)return 'I won the appeal in Man City Cartelaroo Court. The 1 in 10 came in: the League admitted bias. Can you? Free:';const sc=sancLine();return sc?`The kangaroos found City guilty of 114 and handed down: "${sc}". Then the High Court. What do City get in your trial? Man City Cartelaroo Court, free:`:SHMSG;}
 const SHMSG='Present irrefutable evidence to three kangaroo judges. Lose 114 charges. Take it to the High Court. Man City Cartelaroo Court, free:';
 function setShare(a){const k=a.dataset.sh,u=encodeURIComponent(KCU(k)),t=encodeURIComponent(window.__finDone?personalMsg():SHMSG);
   if(k==='x')a.href='https://x.com/intent/post?text='+t+'&url='+u;
@@ -1039,7 +1051,7 @@ function openFin(){window.__finDone=1;
   shuffle(pies()).slice(0,innerWidth<700?4:6).forEach(p=>{const li=el('li');li.append(el('b',null,p[0]+': '),p[1]);ul.appendChild(li);});
   const m=$('melt');m.innerHTML='';const sm=shuffle(mediaMelt.slice()),sf=shuffle(meltdown.slice());(innerWidth<700?[sm[0],sm[1],sf[0]]:[sm[0],sf[0],sm[1],sf[1]]).forEach(p=>m.appendChild(postEl(p,true)));
   if(voiceOn&&synth){synth.cancel();
-    say("Ahem. The High Court has ruled. Appeal allowed. Manchester City win. Comfortably. As we said all along.");
+    say("Ahem. The High Court has ruled. Appeal allowed. Manchester City win. The League admitted bias and unfair business practices. It relied on the tyranny of the majority and blamed City for its own ineptitude.");
     say("Compensation: one point one five billion pounds. Payable today. Not in instalments. Not for the good of the game.");
     say("Etihad: an airline. Etisalat: a phone company. The evidence: irrefutable. Who knew? We did.");
     say("The League, the cartel and the media will now each eat one slice of humble pie. Do enjoy it. Ha. Ha. Ha.");}
@@ -1053,10 +1065,10 @@ $('again').onclick=()=>{gc('kc-again','Cartelaroo: played again');
   reset();
 };
 $('copy').onclick=()=>{
-  const txt=`I defended City in Man City Cartelaroo Court. Facts presented: ${facts}. Facts accepted: 0. Kangaroos said guilty of 114, appeal dismissed, sanctions 'generously' trimmed by a whisker. Then the High Court: £1.15bn compensation, humble pie all round for the cartel. Still a sham. ${KCU('copy-result')}`;gc('share-copy-result','Cartelaroo: copied result');
+  const txt=`I defended City in Man City Cartelaroo Court. Facts presented: ${facts}. Facts accepted: 0. Kangaroos said guilty of 114, ${apWon?'then I won the appeal, the 1 in 10: the League admitted bias.':'appeal dismissed, sanctions \'generously\' trimmed by a whisker.'} Then the High Court: £1.15bn compensation, humble pie all round for the cartel. Still a sham. ${KCU('copy-result')}`;gc('share-copy-result','Cartelaroo: copied result');
   try{navigator.clipboard.writeText(txt).then(()=>$('copied').textContent='Copied',()=>$('copied').textContent='Copy blocked here');}catch(e){$('copied').textContent='Copy blocked here';}
 };
-function reset(){shownBill=0;if($('sBill'))$('sBill').textContent='£0.0m';vlog=[];phase='trial';trialN++;const pn=PANELS[(trialN-1)%PANELS.length];names=pn.map(n=>'Judge '+cap(n));$('sign').textContent=SIGNS[(trialN-1)%SIGNS.length];pn.forEach((n,i)=>document.querySelectorAll('.np')[i].textContent=n);bill=0;h=0;heard=0;guilty=0;facts=0;cartel=0;deck=[];cdeck=[];hearing();}
+function reset(){apWon=false;shownBill=0;if($('sBill'))$('sBill').textContent='£0.0m';vlog=[];phase='trial';trialN++;const pn=PANELS[(trialN-1)%PANELS.length];names=pn.map(n=>'Judge '+cap(n));$('sign').textContent=SIGNS[(trialN-1)%SIGNS.length];pn.forEach((n,i)=>document.querySelectorAll('.np')[i].textContent=n);bill=0;h=0;heard=0;guilty=0;facts=0;cartel=0;deck=[];cdeck=[];hearing();}
 $('go').onclick=()=>{gc('kc-start','Cartelaroo: entered the court (started)');$('intro').classList.remove('on');readCharge();};
 reset();
 }
