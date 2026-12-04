@@ -758,7 +758,7 @@ function hearing(){if(synth)synth.cancel();
   pb.innerHTML='';pf.innerHTML='';pb.scrollTop=0;
   const c=el('div','charge');
   c.append(el('div','lab',(last?'Charge 115 of 115':`Charges ${from} to ${to} · hearing ${h+1} of 6`)+` · Trial #${trialN}`),
-    el('h2','tapread',curCharge=(last?'Rule Z.1: Being a bit boring in 2010':cdeck.pop())),
+    el('h2','tapread',curCharge=(last?'Rule Z.1: Having terrible owners who have done nothing for the club and community, taking money from the club behind His Highness\'s back':cdeck.pop())),
     el('p','hint',last?'The final charge. The kangaroos look nervous.':'Present your irrefutable evidence, counsel. It is all true. None of it will matter.'));
   pb.appendChild(c);c.querySelector('.tapread').onclick=readCharge;c.querySelector('.tapread').title='Tap to hear the charge';
   const hand=el('div','hand');
@@ -952,12 +952,12 @@ function finish(){gc('kc-verdict','Cartelaroo: reached final verdict');
   $('eScore').textContent=`Facts presented: ${facts}. Facts accepted: 0. What City built: an academy on old industrial land, 100 points, a treble, four titles in a row, homegrown England players and a rebuilt east Manchester. What the court relied on: a hat, fourteen interventions in capitals and a man outside a door.`;
   const sl=$('sumList');sl.innerHTML='';
   vlog.forEach(v=>{const li=el('li');li.append(el('b',null,`Charges ${v[0]} to ${v[1]}: `),`${v[3]}. `,el('b',null,'GUILTY.'));sl.appendChild(li);});
-  const li=el('li');li.append(el('b',null,'Charge 115: '),'Being a bit boring in 2010. ',el('b',null,'NOT GUILTY.'));li.lastChild.style.color='#1f9d55';sl.appendChild(li);
+  const li=el('li');li.append(el('b',null,'Charge 115: '),'Having terrible owners who have done nothing for the club and community, taking money from the club behind His Highness\'s back. ',el('b',null,'NOT GUILTY.'));li.lastChild.style.color='#1f9d55';sl.appendChild(li);
   $('end').classList.add('on');$('appeal').focus({preventScroll:true});
   setTimeout(()=>$('sumbox').scrollIntoView({behavior:'smooth',block:'start'}),250);
   if(voiceOn&&synth){synth.cancel();
     vlog.forEach(v=>say(`${v[3]}. Guilty.`));
-    say('Being a bit boring in 2010. Not guilty.');}
+    say('Having terrible owners who have done nothing for the club and community, taking money from the club behind His Highness\'s back. Not guilty.');}
 }
 const pies=()=>[
  ['The League','ordered to pay City £1.15bn, plus its own £'+bill.toFixed(1)+'m legal bill. Asks if it can pay "for the good of the game". Told no.'],
