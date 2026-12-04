@@ -3,14 +3,17 @@ import Base from '../../layouts/Base.astro';
 import ShopCard from '../../components/ShopCard.astro';
 import AdSlot from '../../components/AdSlot.astro';
 import { D } from '../../data/content.js';
+import { LONG, CHECKED, CHECKED_ISO, EDITOR } from '../../data/story_long.js';
 export function getStaticPaths() { return D.SB_STORIES.map((s) => ({ params: { id: s.id }, props: { s } })); }
 const { s } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const col = D.SB_SPORT_COLOURS[s.sport] || '#1F3864';
 const credit = D.SB_CREDIT(s.sport);
 const img = D.SB_PHOTO(s.sport, 1200);
+const L = LONG[s.id];
+const words = L ? L.sections.flatMap(x => x[1]).join(' ').split(/\s+/).length : 0;
 const others = D.SB_STORIES.filter((x) => x.id !== s.id).slice(0, 3);
-const ld = { '@context': 'https://schema.org', '@type': 'Article', headline: s.title, description: s.teaser, publisher: { '@type': 'Organization', name: 'SportingBrain' } };
+const ld = { '@context': 'https://schema.org', '@type': 'Article', headline: s.title, description: s.teaser, author: { '@type': 'Person', name: EDITOR, url: new URL(base + 'about.html', Astro.site).href }, dateModified: CHECKED_ISO, publisher: { '@type': 'Organization', name: 'SportingBrain' } };
 ---
 <Base title={`${s.title} | SportingBrain`} description={s.teaser} image={credit && img ? new URL(img, Astro.site).href : undefined} type="article">
   <article class="article">
@@ -19,7 +22,9 @@ const ld = { '@context': 'https://schema.org', '@type': 'Article', headline: s.t
     <span class="tag" style={`background:${col};margin-top:14px`}>{s.sport}</span>
     <h1>{s.title}</h1>
     <p class="teaser" style="font-size:1.15rem">{s.teaser}</p>
-    {s.body.map((p) => <p>{p}</p>)}
+    <p class="art-meta">Edited by {EDITOR} · Facts checked {CHECKED}{words ? ` · ${Math.max(1, Math.round(words / 220))} min read` : ''}</p>
+    {L ? L.sections.map(([h, ps]) => <><h2>{h}</h2>{ps.map((p) => <p>{p}</p>)}</>) : s.body.map((p) => <p>{p}</p>)}
+    {L && <aside class="art-sources"><h2>Sources</h2><ul>{L.sources.map(([t, u]) => <li><a href={u} target="_blank" rel="noopener">{t}</a></li>)}</ul><p>Spotted a mistake? <a href={`${base}contact.html`}>Tell us</a> and we'll correct it.</p></aside>}
     <ShopCard path={`/stories/${s.id}`} />
     <button class="btn ghost" data-share-text={`${s.title}: ${s.teaser}`}>Share this story</button>
     <div class="sec"><h2>Read next</h2></div>

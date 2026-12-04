@@ -5,6 +5,7 @@ import AdSlot from '../../components/AdSlot.astro';
 import { D } from '../../data/content.js';
 import { FLASHBACKS } from '../../data/flashbacks.js';
 import { photoFor } from '../../scripts/photos.js';
+import { CHECKED, CHECKED_ISO, EDITOR } from '../../data/story_long.js';
 export function getStaticPaths() { return FLASHBACKS.map(f => ({ params: { id: f.id }, props: { f } })); }
 const { f } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
@@ -14,7 +15,7 @@ const col = D.SB_SPORT_COLOURS[f.sport] || '#1F3864';
 const year = (f.date || '').slice(0, 4) || (f.when.match(/\d{4}/) || [''])[0];
 const others = FLASHBACKS.filter(x => x.id !== f.id).slice(0, 3).map(o => ({ o, ph: photoFor(o.title + ' ' + (o.body || []).join(' '), o.sport, 0, o.venue) }));
 const ph = photoFor(f.title + ' ' + f.standfirst + ' ' + (f.body || []).join(' '), f.sport, 0, f.venue);
-const ld = { '@context': 'https://schema.org', '@type': 'Article', headline: f.title, description: f.standfirst, about: f.sport, publisher: { '@type': 'Organization', name: 'SportingBrain' } };
+const ld = { '@context': 'https://schema.org', '@type': 'Article', headline: f.title, description: f.standfirst, about: f.sport, author: { '@type': 'Person', name: EDITOR, url: new URL(base + 'about.html', Astro.site).href }, dateModified: CHECKED_ISO, publisher: { '@type': 'Organization', name: 'SportingBrain' } };
 ---
 <Base title={`${f.title} | Flashback | SportingBrain`} description={f.standfirst} image={ph && !/\.svg$/.test(ph.src) ? new URL(ph.src, Astro.site).href : undefined} type="article" wide>
   <article class="fb">
@@ -23,6 +24,7 @@ const ld = { '@context': 'https://schema.org', '@type': 'Article', headline: f.t
       <h1>{f.title}</h1>
       <p class="art-stand">{f.standfirst}</p>
       <p class="art-meta">{f.when} · <span data-yearsago={year}></span></p>
+      <p class="art-meta">Edited by {EDITOR} · Facts checked {CHECKED}</p>
     </header>
     {ph && <figure class="art-fig"><img src={ph.src} alt={ph.alt} width="1600" height="900"><figcaption>{ph.credit}</figcaption></figure>}
     <section class="fb-nums" aria-label="The numbers">

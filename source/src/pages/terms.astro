@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+<Base title="Terms of use | SportingBrain" description="The terms for using SportingBrain's free games, quizzes and stories.">
+  <div class="article">
+  <section class="card" style="margin-top:14px"><h1 class="title">Terms of use</h1>
+    <p>Last updated 4 December 2026.</p>
+    <p>These terms cover your use of sportingbrain.com, run by Continuity Project Management Ltd, 5 Frances Avenue, Gatley, SK8 4BJ, United Kingdom (company number 05983308). By using the site you agree to them.</p></section>
+  <section class="card"><h2 class="title">Using SportingBrain</h2>
+    <p>SportingBrain is free for personal, non-commercial use. You're welcome to play our games with friends, family, a class or a club, and to share links to any page.</p>
+    <p>Please don't copy our questions, stories or games in bulk, republish them on another site or app, or use automated tools to scrape the site. If you'd like to use our content for something else, <a href={`${base}contact.html`}>ask us</a> first.</p></section>
+  <section class="card"><h2 class="title">Our content</h2>
+    <p>The questions, games, stories and design on SportingBrain are our own work and are protected by copyright. Photos are used under free licences from Wikimedia Commons and belong to their photographers, credited on each page. Cricket data comes from Cricsheet under the Open Data Commons Attribution Licence. Club, county and competition names are used only to identify them; SportingBrain isn't connected to or endorsed by any club, league or governing body.</p>
+    <p>Some games, such as Man City Cartelaroo Court, are satire. They are comment and fun, not statements of fact.</p></section>
+  <section class="card"><h2 class="title">Accuracy</h2>
+    <p>We check every question and story against published sources, but records change and mistakes happen. The site is provided as it is, for entertainment. If you spot an error, tell us and we'll correct it.</p></section>
+  <section class="card"><h2 class="title">Links, adverts and affiliates</h2>
+    <p>We link to other websites, show adverts from Google AdSense, and include marked Amazon affiliate links. We aren't responsible for other sites' content or for products bought from them. We never carry betting or gambling advertising.</p></section>
+  <section class="card"><h2 class="title">The legal bit</h2>
+    <p>Nothing in these terms limits any rights you have under UK consumer law. These terms are governed by the law of England and Wales. We may update them from time to time; the date at the top shows when they last changed.</p></section>
+  </div>
+</Base>

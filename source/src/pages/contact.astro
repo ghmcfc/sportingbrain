@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+<Base title="Contact SportingBrain" description="How to contact SportingBrain about a mistake, an idea, a partnership or your privacy.">
+  <div class="article">
+  <section class="card" style="margin-top:14px"><h1 class="title">Contact us</h1>
+    <p>SportingBrain is run by Gavin Hodge. We read every message and reply to most within two working days.</p>
+    <p><b>Email:</b> <a href="mailto:gavin@continuityprojects.com">gavin@continuityprojects.com</a></p>
+    <p><b>Post:</b> SportingBrain, Continuity Project Management Ltd, 5 Frances Avenue, Gatley, SK8 4BJ, United Kingdom.</p>
+    <p><b>Social:</b> @_sportingbrain on <a href="https://x.com/_sportingbrain" rel="noopener">X</a>, <a href="https://www.instagram.com/_sportingbrain/" rel="noopener">Instagram</a> and <a href="https://www.tiktok.com/@_sportingbrain" rel="noopener">TikTok</a>.</p></section>
+  <section class="card"><h2 class="title">What to contact us about</h2>
+    <p><b>A wrong answer or fact.</b> Tell us the page and what you think is wrong. The quickest way is the "Spotted a mistake?" link at the foot of every page, which tells us which page you were on. We check every report against the record and correct anything we got wrong.</p>
+    <p><b>Ideas for games or questions.</b> Many of our best questions started as a reader's suggestion. Send them in.</p>
+    <p><b>Schools, clubs and quiz nights.</b> You're welcome to use our quizzes with a class, a team or a quiz night. If you'd like a custom quiz or want to run a challenge for your club, get in touch.</p>
+    <p><b>Your privacy.</b> To have your email address removed from The Weekly Brain, use the unsubscribe link in any email or email us and we'll delete it. See our <a href={`${base}privacy.html`}>privacy policy</a>.</p>
+    <p><b>Advertising and partnerships.</b> We don't take betting or gambling advertising of any kind.</p></section>
+  </div>
+</Base>

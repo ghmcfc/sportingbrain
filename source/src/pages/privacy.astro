@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+<Base title="Privacy and cookies | SportingBrain" description="What SportingBrain collects, how adverts and cookies work, and your rights, in plain English.">
+  <div class="article">
+  <section class="card" style="margin-top:14px"><h1 class="title">Privacy and cookies</h1>
+    <p>Last updated 4 December 2026.</p>
+    <p>SportingBrain (sportingbrain.com) is run by Continuity Project Management Ltd, 5 Frances Avenue, Gatley, SK8 4BJ, United Kingdom (company number 05983308). We are the data controller for any personal information you give us. Questions about your data: <a href="mailto:gavin@continuityprojects.com">gavin@continuityprojects.com</a>.</p></section>
+  <section class="card"><h2 class="title">What we collect</h2>
+    <p><b>Nothing, unless you sign up to The Weekly Brain newsletter.</b> That is the only time we ask for any details, and it's just your email address. You don't need an account to play anything.</p>
+    <p><b>The newsletter.</b> We use your email address only to send you the newsletter, on the basis of your consent. We never sell it or share it for marketing. The sign-up form and the emails are run for us by Brevo, a European email service that follows UK and EU GDPR. You confirm your address by clicking a link before you're added. You can unsubscribe at any time with one click, and you can ask us to delete your email address whenever you like. You must be 13 or over to sign up.</p>
+    <p><b>What stays on your device.</b> Your scores, streaks, badges, team colours and settings are saved in your own browser's local storage so they're there next time. They never leave your device and we can't see them. Clearing your browser data removes them.</p>
+    <p><b>Visitor counting.</b> We count visits with GoatCounter, which uses no cookies and collects no personal information.</p>
+    <p><b>Error reports.</b> If you use the "Spotted a mistake?" form, it is run by Tally and we receive only what you type plus the page you were on.</p></section>
+  <section class="card"><h2 class="title">Cookies and adverts</h2>
+    <p>SportingBrain shows adverts from Google AdSense to keep the site free. Google and its partners may use cookies to show and measure adverts, and to show adverts based on your visits to this and other sites, but only after you agree in the consent message that appears on your first visit. If you don't agree, you may still see adverts, but they won't be personalised. You can change your choice at any time on the <a href={`${base}settings.html`}>settings page</a>, opt out of personalised advertising at <a href="https://adssettings.google.com" rel="noopener">Google's Ads Settings</a>, and read <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">how Google uses information from sites that use its services</a>.</p>
+    <p>There are no adverts, no cookies and no tracking of any kind in the Kids Zone, and never any betting adverts anywhere on the site.</p></section>
+  <section class="card"><h2 class="title">Affiliate links</h2>
+    <p>As an Amazon Associate SportingBrain earns from qualifying purchases. Links to Amazon are marked as affiliate links. If you click one, Amazon may set its own cookies under its own privacy notice. If you buy something, Amazon pays us a small commission at no extra cost to you.</p></section>
+  <section class="card"><h2 class="title">Your rights</h2>
+    <p>You can ask to see, correct or delete any personal information we hold about you, or object to how we use it. Email us and we'll respond within one month. If you're unhappy with how we've handled your data, you can complain to the Information Commissioner's Office at <a href="https://ico.org.uk" rel="noopener">ico.org.uk</a>.</p>
+    <p>We keep newsletter email addresses until you unsubscribe or ask us to delete them.</p></section>
+  </div>
+</Base>
