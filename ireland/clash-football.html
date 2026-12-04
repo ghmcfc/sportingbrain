@@ -112,7 +112,7 @@ details ul{padding-left:18px;margin:6px 0}
 <meta name="twitter:description" content="Catch, solo, kick a two from outside the arc. Pick your county and win the All-Ireland. Free, no download.">
 <meta name="twitter:image" content="https://sportingbrain.com/ireland/og-clash-football.png">
 <script data-goatcounter="https://sportingbrain.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","name":"Clash Football","alternateName":"Cluiche Peile","url":"https://sportingbrain.com/ireland/clash-football.html","description":"A free Gaelic football game for your phone. Catch, solo, hand pass and kick points and two-pointers in attack, tackle, block and intercept in defence, then win the All-Ireland with any of the 32 counties. Men's and ladies football.","genre":["Sports","Gaelic football"],"gamePlatform":["Web browser","Android","iOS"],"applicationCategory":"Game","operatingSystem":"Any","inLanguage":["en-IE","ga"],"image":"https://sportingbrain.com/ireland/og-clash-football.png","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"publisher":{"@type":"Organization","name":"SportingBrain","url":"https://sportingbrain.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SportingBrain","item":"https://sportingbrain.com/"},{"@type":"ListItem","position":2,"name":"SportingBrain Ireland","item":"https://sportingbrain.com/ireland.html"},{"@type":"ListItem","position":3,"name":"Clash Football","item":"https://sportingbrain.com/ireland/clash-football.html"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","name":"Clash Football","alternateName":"Cluiche Peile","url":"https://sportingbrain.com/ireland/clash-football.html","description":"A free Gaelic football game for your phone. Catch, hand pass to your forward and kick points and goals in attack, tackle, block and intercept in defence, then win the All-Ireland with any of the 32 counties. Men's and ladies football.","genre":["Sports","Gaelic football"],"gamePlatform":["Web browser","Android","iOS"],"applicationCategory":"Game","operatingSystem":"Any","inLanguage":["en-IE","ga"],"image":"https://sportingbrain.com/ireland/og-clash-football.png","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"publisher":{"@type":"Organization","name":"SportingBrain","url":"https://sportingbrain.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SportingBrain","item":"https://sportingbrain.com/"},{"@type":"ListItem","position":2,"name":"SportingBrain Ireland","item":"https://sportingbrain.com/ireland.html"},{"@type":"ListItem","position":3,"name":"Clash Football","item":"https://sportingbrain.com/ireland/clash-football.html"}]}]}</script>
 <link rel="manifest" href="/ireland/clash-football.webmanifest">
 <link rel="apple-touch-icon" href="/ireland/clashf-180.png">
 <meta name="theme-color" content="#0b3d2a">
@@ -143,9 +143,9 @@ details ul{padding-left:18px;margin:6px 0}
         <p><b>Your ball.</b> A teammate kicks it in and a ring closes on the ball. Act as it meets the inner circle.</p>
         <ul>
           <li><b>One rule for everything:</b> tap as the ring closes. Perfect timing is the yellow flash.</li>
-          <li><b>Catch it,</b> then choose. <b>Point</b> is the safe kick from distance. <b>Kick for 2</b> is from outside the arc: perfect timing only, but it's worth two.</li>
-          <li><b>Solo in:</b> toe-tap the ball back to your hands on each beat, three times, to run at the defence. Miss a beat and you've overcarried. Get all three and you offload to your full-forward in close.</li>
-          <li><b>In close</b> choose: <b>Point</b> is the safe one. <b>Cúl</b> only goes in with perfect timing, and the keeper still gets some.</li>
+          <li><b>Catch it.</b> Your full-forward makes a run and a ring closes on him.</li>
+          <li><b>Hand pass</b> as the ring closes and he's in on goal. Too early or too late and the back reads it. Or try a <b>point from range</b> yourself.</li>
+          <li><b>In close</b> choose: <b>Point</b> is the safe one. <b>Cúl</b> is worth three. Time it well and it's in; a sloppy one gets saved.</li>
           <li><b>Loose ball:</b> no picking it off the ground. One tap to toe-lift it and kick.</li>
           <li><b>Free from the 45:</b> toss it up off the hands and kick it at the top. Usually a point.</li>
         </ul>
@@ -195,7 +195,7 @@ const ccMine=()=>ccGet().t[C[me].n]||0;
 function ccPaint(){const box=$('#ccBox');if(!box)return;const mine=ccMine();box.innerHTML='<b>County Clash · <span lang="ga">Comórtas na gContaetha</span></b><p>Every score you get today counts for '+C[me].n+'. Your total for '+C[me].n+' today: <strong>'+mine+'</strong></p><ol id="ccT" hidden></ol>';
  try{window.SBScores&&SBScores.table('clash-football').then(rows=>{if(!rows||!rows.length)return;const ol=$('#ccT');ol.innerHTML=rows.slice(0,10).map((r,i)=>'<li'+(r.g===C[me].n?' class="me"':'')+'><span>'+(i+1)+'. '+r.g+'</span><em>'+r.v+'</em></li>').join('');ol.hidden=false}).catch(()=>{})}catch(e){}}
 const startCounty=()=>{let n=jget('clash-county-name',null);if(!n){try{n=JSON.parse(localStorage.getItem('sb_ie_county')||'""')}catch(e){}}const i=C.findIndex(c=>c.n===n);return i<0?C.findIndex(c=>c.n==='Kilkenny'):i};
-const DIFS=[{n:'Club',w:1.3,s:1.15},{n:'County',w:1,s:1},{n:'All-Star',w:.75,s:.85}];let dif=Math.min(2,jget('clashf-diff',1)),CH=null;
+const DIFS=[{n:'Club',w:1.75,s:1.25},{n:'County',w:1.35,s:1.1},{n:'All-Star',w:1,s:.95}];let dif=Math.min(2,jget('clashf-diff',1)),CH=null;
 const ROUNDS=['Round 1','Quarter-final','Semi-final','All-Ireland Final'],RGA=['Babhta 1','Ceathrú ceannais','Leathcheannais','Cluiche Ceannais'];
 const RK=()=>CH?CH.r:0;
 const DK=()=>{const d=DIFS[dif],r=RK();return{w:d.w*(1-.13*r),s:d.s*(1-.08*r)}};
@@ -458,14 +458,14 @@ function nextBall(fromPass){
  const ds=Math.random()<.5?-1:1;M.def=fromPass?{x0:dst.x+ds*1.3,z0:.6,x1:dst.x+ds*.35,z1:.16}:{x0:dst.x+ds*.9,z0:.42,x1:dst.x+ds*.3,z1:.13};
  M.closer=false;M.solo=null;M.penOn=false;M.fk=null;M.mx=rnd(-.55,.55);M.laneP=rnd(850,1250);M.laneO=Math.random()*1000;M.pass=null;M.phase='incoming';M.fl=null;seq(E.me,[['ready',200]]);E.def.run=1;seq(E.def,[['ready',200]]);E.mate.run=0;seq(E.mate,[['idle',200]]);FX.trail=[];atkButtons()}
 function atkButtons(){
- if(M.phase==='shot'&&M.closer)setButtons([{l:'Point',sub:'Cúilín · the safe one',pri:1,fn:()=>act('point')},{l:'Cúl',sub:'perfect timing only',fn:()=>act('goal')}]);
- else if(M.phase==='shot')setButtons([{l:'Point',sub:'Cúilín · the safe kick',pri:1,fn:()=>act('shoot')},{l:'Kick for 2',sub:'perfect only',fn:()=>act('two')},{l:'Solo in',sub:'tap on the beat',fn:()=>act('solo')}]);
+ if(M.phase==='shot'&&M.closer)setButtons([{l:'Point',sub:'Cúilín · safe · 1',pri:1,fn:()=>act('point')},{l:'Cúl',sub:'goal · 3 · keeper might save',fn:()=>act('goal')}]);
+ else if(M.phase==='shot')setButtons([{l:'Hand pass',sub:'to your forward · as the ring closes',pri:1,fn:()=>act('pass')},{l:'Point from range',sub:'your own kick · harder',fn:()=>act('shoot')}]);
  else{const g=M.ball&&M.ball.ground;setButtons(g?[{l:'Toe-lift & kick',sub:'one touch · as the ring closes',pri:1,fn:()=>act('flick')}]:[{l:'Catch it',sub:'Gabh · first, always',pri:1,fn:()=>act('catch')}])}}
 function ballPos(b,now){const q=cl((now-b.t0)/b.D,0,1.3);return{x:lerp(b.src.x,b.dst.x,q),z:lerp(b.src.z,b.dst.z,q),h:Math.max(.03,lerp(b.src.h,b.dst.h,q)+b.peak*4*q*(1-q))}}
 const zones=()=>{const pw=M.closer?.58:.28,gw=M.closer?.11:0;return{p0:.5-pw/2,p1:.5+pw/2,g0:.5-gw/2,g1:.5+gw/2}};
 function needle(now){return .5-.5*Math.cos((M.nph||0)+(now-M.shotT0)*(.0042+M.n/(POSS*2)*.0015)*(M.closer?1:1.2)*(M.nsp||1)/DK().s)}
 function newNeedle(){}
-function startShot(now,close){const k=M.n/(POSS*2),D=(close?lerp(900,720,k):lerp(1050,820,k))*DK().s*(M.tut?1.3:1);M.phase='shot';M.shotT0=now;M.ringD=D;M.ringT=now+D;M.shotD=D+280}
+function startShot(now,close){const k=M.n/(POSS*2),D=(close?lerp(1150,950,k):lerp(1250,1000,k))*DK().s*(M.tut?1.3:1);M.phase='shot';M.shotT0=now;M.ringD=D;M.ringT=now+D;M.shotD=D+280}
 function lost(t,sub){flash(t,sub,false);groan();seq(E.me,[['slump',250]]);endPoss(false)}
 const swing=a=>seq(a,[['back',110],['strike',80],['follow',260],['idle',520]]);
 function act(k){
@@ -488,9 +488,9 @@ function act(k){
   if(k==='hit'||k==='pass'||k==='pull'||k==='flick')return;
   if(k==='lift'||k==='catch'){seq(E.me,k==='lift'?[['hook',90],['catch',90],['hold',240]]:[['catch',110],['hold',260]]);
    if(!gr)return lost(k==='lift'?'FUMBLED':'DROPPED IT',dt<0?'Too early':'Too late');
-   if(gr===1&&Math.random()<.3)return lost('KNOCKED AWAY','Scrappy catch');
+   if(gr===1&&Math.random()<.12)return lost('KNOCKED AWAY','Scrappy catch');
    if(gr>=2&&M.turn==='att'&&!M.bonusN&&M.n>=2&&Math.random()<.09)return foulPenalty();
-   thud();startShot(now,false);M.press0=b.fromPass?.35:0;flash(gr===3?(k==='lift'?'CLEAN LIFT!':'CLEAN!'):'CAUGHT','Now: shoot or hand pass',true);atkButtons();return}
+   thud();startShot(now,false);M.press0=b.fromPass?.35:0;flash(gr===3?(k==='lift'?'CLEAN LIFT!':'CLEAN!'):'CAUGHT','Your forward is making a run',true);atkButtons();return}
   if(k==='pass'){seq(E.me,[['pass',120],['ready',400]]);
    if(!gr)return lost('MISSED IT','Pass never came off');
    if(Math.random()<(gr===3?0:gr===2?.1:.35)+M.chain*.05)return lost('INTERCEPTED','Read by the defender');
@@ -505,14 +505,14 @@ function act(k){
  if(M.phase==='shot'){
   const dt=now-M.ringT,ad=Math.abs(dt),w=DK().w,t=cl((now-M.shotT0)/M.shotD);
   if(k==='solo'){if(M.closer)return;return startSolo(now)}
-  if(k==='pass'){if(M.closer)return;seq(E.me,[['pass',120],['ready',400]]);if(Math.random()<.05+.04*RK()+.6*t*t)return lost('INTERCEPTED',t>.5?'Left it too late · pass early':'Read by the defender');return passFwd(now)}
+  if(k==='pass'){if(M.closer)return;seq(E.me,[['pass',120],['ready',400]]);if(ad>240*w||(ad>130*w&&Math.random()<.35))return lost('INTERCEPTED',dt<0?'Passed before the run · read by the back':'Passed too late · he was covered');M.passQ=ad<=60*w;return passFwd(now)}
   if(!M.closer)swing(E.me);setTimeout(()=>{tok();shake(3)},140);M.phase='flightwait';
   const from=M.closer?SPOT():HAND,sh=M.closer?E.tm:E.me;if(M.closer){E.me.q=[];seq(sh,[['back',90],['strike',80],['follow',260],['idle',500]])}
   const miss=dt<0?'Snatched at it':'Hurried it, he was on you';let out,sub;
   if(k==='two'){out=ad<=55*w?(Math.random()<.9?'two':'wide'):ad<=110*w?(Math.random()<.35?'two':'wide'):'wide';sub=out==='two'?(ad<=55*w?'Perfect from outside the arc · +2':'Just carried over · +2'):(dt<0?'Snatched at it · two needs perfect':'Dropped short · two needs perfect')}
   else if(!M.closer){out=ad<=70*w?'point':ad<=140*w?(Math.random()<.55?'point':'wide'):ad<=220*w?(Math.random()<.2?'point':'wide'):'wide';sub=out==='point'?(ad<=70*w?'Perfect strike from distance':'Off the hand from distance'):miss}
-  else if(k==='point'){out=ad<=110*w?'point':ad<=200*w?(Math.random()<.6?'point':'wide'):'wide';sub=out==='point'?'Tapped over in close':miss}
-  else{const pf=ad<=55*w,gd=ad<=130*w;out=pf?(Math.random()<.8-.06*RK()?'goal':'saved'):gd?(Math.random()<.7?'saved':'wide'):'wide';sub=out==='goal'?'Picked his spot':out==='saved'?(pf?'Great save':'Keeper read it'):miss;
+  else if(k==='point'){out=ad<=150*w?'point':ad<=260*w?(Math.random()<.65?'point':'wide'):'wide';sub=out==='point'?'Tapped over in close':miss}
+  else{const pf=ad<=75*w,gd=ad<=150*w;out=pf?(Math.random()<.88-.05*RK()?'goal':'saved'):gd?(Math.random()<.4?'goal':'saved'):ad<=240*w?(Math.random()<.5?'saved':'wide'):'wide';sub=out==='goal'?'Picked his spot':out==='saved'?(pf?'Great save':'Keeper read it'):miss;
    if(out!=='wide'){const sd=Math.random()<.5?-1:1;shoot(out,from,sub,'me',140,{x:sd*rnd(.24,.38),z:out==='saved'?.985:1.02,h:rnd(.12,.45)});M.fl.kx=(out==='goal'?-sd:sd)*.38;return}}
   return shoot(out,from,sub,'me',140)
  }
@@ -528,7 +528,7 @@ function soloTap(){if(M.phase!=='solo')return;const now=performance.now(),S_=M.s
 function laneOpen(now){return((now+M.laneO)/M.laneP)%1<.42}
 function pressure(now){if(M.closer)return cl(.42+.58*(now-M.shotT0)/M.shotD);return cl((now-M.shotT0)/M.shotD*(1-(M.press0||0))+(M.press0?0:0))}
 function passFwd(now){thud();M.phase='passing';M.pass={t0:now,D:330,from:M.solo?{x:HAND.x,z:meZ(now),h:.93}:{...HAND},to:SPOT()};setButtons([{note:'\u00a0'}]);
- setTimeout(()=>{M.closer=true;startShot(performance.now(),true);seq(E.tm,[['catch',90],['hold',200]]);flash('IN CLOSE','Quick: he\u2019s marked tight',true);atkButtons()},330)}
+ setTimeout(()=>{M.closer=true;startShot(performance.now(),true);seq(E.tm,[['catch',90],['hold',200]]);flash(M.passQ?'PERFECT PASS!':'IN CLOSE','Point is safe · Cúl for 3',true);atkButtons()},330)}
 function passOn(){thud();M.chain++;flash('PASS ON','Free man · more time, bigger targets',true);M.phase='passing';sched(380,()=>nextBall(true))}
 function target(out){const side=Math.random()<.5?-1:1;return out==='point'||out==='two'?{x:rnd(-.35,.35),z:1,h:rnd(1.3,2.1)}:out==='goal'?{x:rnd(-.42,.42),z:1.02,h:rnd(.12,.6)}:out==='saved'?{x:rnd(-.3,.3),z:.985,h:.45}:{x:side*rnd(.75,1.25),z:1,h:rnd(.6,1.9)}}
 function shoot(out,from,sub,who,delay=0,to){const now=performance.now();M.msg=null;M.fl={from:{...from},to:to||target(out),t0:now+delay,D:780,out,sub,who,peak:out==='goal'||out==='saved'?.3:.7};M.phase='flight';FX.trail=[];setButtons([{note:' '}])}
@@ -650,9 +650,9 @@ function drawMatch(now){
   ctx.lineWidth=5;ctx.strokeStyle=OL;ctx.beginPath();ctx.arc(t.X,t.Y,13,0,7);ctx.stroke();ctx.lineWidth=2.5;ctx.strokeStyle='#fff';ctx.beginPath();ctx.arc(t.X,t.Y,13,0,7);ctx.stroke();
   ctx.lineWidth=hot?8:6;ctx.strokeStyle=OL;ctx.beginPath();ctx.arc(t.X,t.Y,r,0,7);ctx.stroke();ctx.lineWidth=hot?5:3.5;ctx.strokeStyle=hot?'#e8b931':'#fff';ctx.beginPath();ctx.arc(t.X,t.Y,r,0,7);ctx.stroke()};
  let LAB=null;
- if(M.phase==='shot')ring(M.closer?SPOT():HAND,M.ringT,M.ringD);
+ if(M.phase==='shot')ring(SPOT(),M.ringT,M.ringD);
  if(M.phase==='counter'){ring({x:YOU.x*.6,z:.08,h:.9},M.cT,M.cD);LAB=['KICK AS THE RING CLOSES',20]}
- if(M.tut&&!LAB){const t=M.turn==='att'?(M.phase==='incoming'?'TAP AS THE RING CLOSES':M.phase==='shot'&&M.closer?'POINT IS SAFE · CÚL NEEDS PERFECT TIMING':M.phase==='shot'?'POINT · KICK FOR 2 · OR SOLO IN':''):M.phase==='defend'?'STEP IN FRONT · TACKLE AS THE RING CLOSES':'';if(t)LAB=[t,16]}
+ if(M.tut&&!LAB){const t=M.turn==='att'?(M.phase==='incoming'?'TAP AS THE RING CLOSES':M.phase==='shot'&&M.closer?'POINT IS SAFE · CÚL NEEDS PERFECT TIMING':M.phase==='shot'?'HAND PASS AS THE RING CLOSES ON YOUR FORWARD':''):M.phase==='defend'?'STEP IN FRONT · TACKLE AS THE RING CLOSES':'';if(t)LAB=[t,16]}
  if(M.phase==='fl'&&M.fk&&!M.fk.auto){const pk=M.fk.peak,k2=(pk-now)/M.fk.up,t=P3(M.fk.x,M.fk.z,M.fk.z===PZ?1.23:1.22),r=(11+55*Math.max(0,k2))*Math.max(.6,t.s),hot=Math.abs(now-pk)<=(M.penOn?100:55)*DK().w;ctx.lineWidth=hot?8:6;ctx.strokeStyle=OL;ctx.beginPath();ctx.arc(t.X,t.Y,r,0,7);ctx.stroke();ctx.lineWidth=hot?5:3.5;ctx.strokeStyle=hot?'#e8b931':'#fff';ctx.stroke();LAB=['KICK IT AT THE TOP!',20]}
  if(M.phase==='penaim')LAB=['PICK YOUR SIDE',22];
  if(M.phase==='solo'&&M.solo.i<3){ring({x:HAND.x+.02,z:meZ(now),h:.12},M.solo.beats[M.solo.i],M.solo.B);LAB=['TOE-TAP ON THE BEAT · '+(3-M.solo.i)+' TO GO',19]}
