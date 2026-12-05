@@ -520,7 +520,7 @@ body.dark .nt-grid li{background:#16263f}body.dark .nt-grid li.got{background:#1
    v2 design pass (23 Nov 2026): one header bar, editorial front page,
    game icons, photos on every story, firmer type. Later rules win.
    ===================================================================== */
-body{font-size:17px;color:#0F1E36}
+body{font-size:17px;color:var(--ink)}
 /* One header bar */
 header.top{border-bottom:4px solid var(--amber)}
 header.top .wrap{flex-wrap:wrap;gap:0 18px;padding:8px 16px 0;align-items:center}
