@@ -147,7 +147,7 @@ const rgb=h=>{const n=parseInt(h.slice(1),16);return[n>>16,n>>8&255,n&255]};
 const cdist=(a,b)=>{const x=rgb(a),y=rgb(b);return Math.hypot(x[0]-y[0],x[1]-y[1],x[2]-y[2])};
 function seeded(seed){let a=seed>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 const DAY0=Date.UTC(2026,11,1);const dayNo=()=>{const d=new Date();return Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-DAY0)/864e5)+1};
-const DIFS=[{n:'Club',w:1.5,s:1.25},{n:'County',w:1.1,s:1.08},{n:'International',w:.8,s:.92}];
+const DIFS=[{n:'Club',w:2.2,s:1.35},{n:'County',w:1.6,s:1.15},{n:'International',w:1.15,s:1}];
 let dif=Math.min(2,jget('nb-diff',0)),me=Math.max(0,TEAMS.findIndex(t=>t.n===jget('nb-team','England'))),opp=1,club=jget('nb-club',''),mode='menu',muted=false,BTN=[],last='attack';
 const cam=1,S=t=>t;
 const kit=c=>({a:c.a,b:c.b,h:'#1a1a1a'});const keeperKit=kit;
@@ -326,13 +326,14 @@ function startLead(now){const r=recv();if(!r){G.lead=null;return}const D=650*SPD
 function shooterOK(p){return(p.pos==='GA'||p.pos==='GS')&&Math.hypot(p.x/3.22,(1-p.z)/.48)<1}
 function attButtons(){const h=G.holder;if(G.phase==='aim')return setButtons([{l:'Release',sub:'as the ring closes on the hoop',pri:1,fn:release}]);
  if(G.phase!=='hold'||!h)return setButtons([{note:' '}]);
- const r=recv(),b=[];if(r)b.push({l:'Pass',sub:'to '+r.pos+' · as the ring closes',pri:1,fn:pass});
+ const r=recv(),b=[];if(r)b.push({l:'Pass',sub:'to '+r.pos+' · wait for the ring, tap as it closes',pri:1,fn:pass});
  if(shooterOK(h))b.push({l:'Shoot',sub:h.pos==='GS'?'as the ring closes':'long shot · harder',pri:!r,fn:startAim});
  setButtons(b)}
 function pass(){const now=performance.now(),L=G.lead,h=G.holder;if(G.phase!=='hold'||!L||!G.weAtt)return;
+ if(now<L.start){if(!G.waitT||now-G.waitT>700){G.waitT=now;flash('WAIT FOR HER RUN','Pass when the ring appears on her',true)}return}
  const dt=now-L.T,ad=Math.abs(dt),w=W8();let pi;
- if(now<L.start)pi=.85;else pi=ad<=70*w?0:ad<=150*w?.08:ad<=260*w?.45:.8;
- if(dif===0)pi*=.75;doPass(pi,now<L.start?'She was still marked':dt<0?'Too early: her marker was still there':'Too late: her marker got back',ad<=70*w)}
+ pi=ad<=110*w?0:ad<=220*w?.05:ad<=350*w?.25:.55;
+ if(dif===0)pi*=.6;doPass(pi,now<L.start?'She was still marked':dt<0?'Too early: her marker was still there':'Too late: her marker got back',ad<=110*w)}
 function doPass(pi,why,perfect){const now=performance.now(),h=G.holder,r=G.lead.r,mk=G.def.find(d=>d.mark===r),ic=RNG()<pi;
  G.lead.done=1;G.phase='pass';G.holder=null;seq(h.a,[['chest',90],['ready',300]]);slap();
  const to=ic?{x:lerp(h.x,r.x,.7),z:lerp(h.z,r.z,.7),h:1.05}:{x:r.x,z:r.z,h:.92};if(ic){mk.tx=to.x;mk.tz=to.z;mk.sp=.08}else{r.tx=r.x;r.tz=r.z}
@@ -341,8 +342,8 @@ function startAim(){if(G.phase!=='hold'||!G.holder||!shooterOK(G.holder))return;
  G.phase='aim';G.aim={T:now+700*SPD()*(long?.9:1),D:700*SPD()*(long?.9:1),long};seq(h.a,[['shoot',250]]);G.lead=null;
  const gk=G.def.find(d=>d.mark===h);if(gk)seq(gk.a,[['block',200]]);attButtons()}
 function release(){if(G.phase!=='aim')return;const now=performance.now(),h=G.holder,ad=Math.abs(now-G.aim.T),w=W8()*(G.aim.long?.8:1),r=RNG();
- let out=ad<=60*w?(G.aim.long&&r>.9?'rim':'swish'):ad<=130*w?(r<(G.aim.long?.55:.8)?'goal':'rim'):ad<=230*w?(r<(G.aim.long?.2:.35)?'goal':'rim'):'miss';
- shoot(h,out,ad<=60*w?(out==='rim'?'Rattled out from range':'Perfect release'):now<G.aim.T?'Released too early':'Released too late')}
+ let out=ad<=90*w?(G.aim.long&&r>.9?'rim':'swish'):ad<=180*w?(r<(G.aim.long?.7:.92)?'goal':'rim'):ad<=300*w?(r<(G.aim.long?.35:.6)?'goal':'rim'):'miss';
+ shoot(h,out,ad<=90*w?(out==='rim'?'Rattled out from range':'Perfect release'):now<G.aim.T?'Released too early':'Released too late')}
 function shoot(h,out,why){const now=performance.now();G.phase='flight';G.holder=null;seq(h.a,[['shoot',60],['ready',500]]);swish();
  const to=out==='miss'?{x:RING.x+(RNG()<.5?-1:1)*rnd(.35,.5),z:RING.z,h:RING.h+rnd(-.2,.1)}:out==='rim'?{x:RING.x+(RNG()<.5?-.12:.12),z:RING.z,h:RING.h+.02}:{x:RING.x,z:RING.z,h:RING.h+.05};
  G.ball={from:{x:h.x,z:h.z,h:1.3},to,t0:now,D:620+Math.hypot(h.x,1-h.z)*120,peak:.9,shot:out,why,sh:h};attButtons()}
@@ -352,7 +353,7 @@ function landBall(now){const b=G.ball;
    flash(us?'GOAL!':'THEY SCORE',us?(b.shot==='swish'?'Clean through the net':'In off the ring'):'Their shooter was on it',us);if(us){cheer();confetti();shake(5)}else groan();
    G.ball={...b,from:b.to,to:{x:RING.x,z:RING.z,h:.15},t0:now,D:420,peak:0,shot:null,dead:1};return endPlay(us?'goal':'their-goal')}
   if(G.kind==='star'){G.rim=now;clang();flash('MISSED',b.why,false);G.ball={from:b.to,to:{x:0,z:.9,h:.9},t0:now,D:420,peak:.2,dead:1};return endPlay('miss')}
-  G.rim=now;clang();const reb=RNG()<(us?(dif===0?.5:.38):(dif===0?.35:.45));
+  G.rim=now;clang();const reb=RNG()<(us?(dif===0?.65:.5):(dif===0?.25:.35));
   if(us&&reb){const gs=G.att.find(p=>p.pos==='GS');flash(b.shot==='miss'?'MISSED':'OFF THE RING','Rebound is yours · go again',true);G.ball={from:b.to,to:{x:gs.x,z:gs.z,h:.95},t0:now,D:380,peak:.3,reb:gs};return}
   if(!us&&!reb){flash(b.shot==='miss'?'MISSED':'OFF THE RING','Rebound to your keeper',true);cheer();G.ball={from:b.to,to:{x:0,z:.88,h:.9},t0:now,D:420,peak:.2,dead:1};return endPlay('stop')}
   if(!us){flash('OFF THE RING','Their rebound · they go again',false);const gs=G.att.find(p=>p.pos==='GS');G.ball={from:b.to,to:{x:gs.x,z:gs.z,h:.95},t0:now,D:380,peak:.3,reb:gs};return}
@@ -371,7 +372,7 @@ function scoreFor(us){if(G.kind==='attack'||G.kind==='daily'||G.kind==='star'){i
 function theirLead(now){startLead(now);const L=G.lead;if(!L)return;const r=L.r,mk=G.def.find(d=>d.mark===r);
  L.pass=L.T+rnd(-40,40);const D=360*SPD(),f=.6;L.ic={d:mk,T:L.pass+D*f,D:D*f+ (L.pass-now),pt:null,f,D2:D,tried:0};setButtons([{l:'Intercept',sub:'as the ring closes on the ball',pri:1,fn:intercept}])}
 function intercept(){const now=performance.now(),L=G.lead;if(!L||!L.ic||L.ic.tried||G.weAtt)return;L.ic.tried=1;const ad=Math.abs(now-L.ic.T),w=W8();
- L.ic.res=ad<=60*w?'perfect':ad<=150*w?'good':now<L.ic.T?'early':'late';seq(L.ic.d.a,[['catch',90],['block',300]]);
+ L.ic.res=ad<=90*w?'perfect':ad<=200*w?'good':now<L.ic.T?'early':'late';seq(L.ic.d.a,[['catch',90],['block',300]]);
  const b=G.ball;if(b&&!b.shot&&(L.ic.res==='perfect'||L.ic.res==='good')&&b.stolen===false){b.stolen=true;b.perfect=L.ic.res==='perfect';const f=L.ic.f;b.to={x:lerp(b.from.x,b.to.x,f),z:lerp(b.from.z,b.to.z,f),h:.95};b.D=Math.max(now-b.t0+40,L.ic.T-b.t0);L.ic.d.tx=b.to.x;L.ic.d.tz=b.to.z;L.ic.d.sp=.09}
  if(L.ic.res==='early'||L.ic.res==='late')flash(L.ic.res==='early'?'TOO EARLY':'TOO LATE','',false)}
 function theirPassNow(now){const L=G.lead,h=G.holder,r=L.r;L.done=1;G.phase='pass';G.holder=null;seq(h.a,[['chest',90],['ready',300]]);slap();
@@ -379,7 +380,7 @@ function theirPassNow(now){const L=G.lead,h=G.holder,r=L.r;L.done=1;G.phase='pas
  G.ball={from:{x:h.x,z:h.z,h:.92},to,t0:now,D:L.ic.D2,peak:.12,stolen:ic,perfect:L.ic.res==='perfect',r,why:L.ic.res}}
 function theirShot(now){const h=G.holder,gk=G.def.find(d=>d.mark===h)||G.def[G.def.length-1];G.phase='dshot';seq(h.a,[['shoot',250]]);G.ds={T:now+650*SPD(),D:650*SPD(),gk,h,tried:0};
  setButtons([{l:'Block',sub:'arms up as the ring closes',pri:1,fn:block}])}
-function block(){const now=performance.now(),s=G.ds;if(G.phase!=='dshot'||s.tried)return;s.tried=1;s.res=Math.abs(now-s.T)<=60*W8()?'perfect':Math.abs(now-s.T)<=140*W8()?'good':'bad';seq(s.gk.a,[['block',80]]);s.gk.j=1}
+function block(){const now=performance.now(),s=G.ds;if(G.phase!=='dshot'||s.tried)return;s.tried=1;s.res=Math.abs(now-s.T)<=90*W8()?'perfect':Math.abs(now-s.T)<=200*W8()?'good':'bad';seq(s.gk.a,[['block',80]]);s.gk.j=1}
 
 function endPlay(res){if(G.kind==='star'){G.phase='result';setButtons([{note:'\u00a0'}]);return sched(res==='goal'?800:1300,res==='goal'?starNext:starEnd)}
 const good=G.weAtt?res==='goal':res!=='their-goal';G.phase='result';setButtons([{note:' '}]);
@@ -417,7 +418,7 @@ function upd(now){if(G.nextFn&&now>=G.next){const f=G.nextFn;G.nextFn=null;f()}
   if(G.phase==='aim'&&now>G.aim.T+260*W8()){shoot(G.holder,'miss','Held it too long')}
  }else{
   if(G.phase==='hold'&&L&&!L.done&&now>=L.pass)theirPassNow(now);
-  if(G.phase==='dshot'&&now>=G.ds.T+(G.ds.tried?0:180)){const s=G.ds,r=RNG(),base=.74+.04*dif;const pIn=s.res==='perfect'?.06:s.res==='good'?base*.45:base;if(s.res==='perfect'){flash('TIPPED IT!','Fingertips on the ball',true);slap()}
+  if(G.phase==='dshot'&&now>=G.ds.T+(G.ds.tried?0:180)){const s=G.ds,r=RNG(),base=.55+.07*dif;const pIn=s.res==='perfect'?.05:s.res==='good'?base*.35:base;if(s.res==='perfect'){flash('TIPPED IT!','Fingertips on the ball',true);slap()}
    G.phase='x';shoot(s.h,r<pIn?(r<pIn*.6?'swish':'goal'):r<pIn+.15?'rim':'miss','')}}
  const b=G.ball;if(b&&now>=b.t0+b.D&&!b.landed){if(b.dead){b.landed=1;if(b.stolen===undefined)G.ball=null;return}
   if(b.stolen!==undefined&&b.stolen){b.landed=1;cheer();shake(b.perfect?6:3);flash('INTERCEPTED!',b.perfect?'Perfect read':'Ball won back',true);seq(G.lead.ic.d.a,[['catch',90],['hold',300]]);G.ball={...b,dead:1};return endPlay('stop')}
