@@ -144,7 +144,7 @@ details ul{padding-left:18px;margin:6px 0}
         <ul>
           <li><b>One rule for everything:</b> tap as the ring closes. Perfect timing is the yellow flash.</li>
           <li><b>Catch it.</b> Your full-forward makes a run and a ring closes on him.</li>
-          <li><b>Hand pass</b> as the ring closes and he's in on goal. Too early or too late and the back reads it. Or try a <b>point from range</b> yourself.</li>
+          <li><b>Hand pass</b> to your forward once he makes his run. Any time while the ring is closing works; hit it as it closes for a perfect pass. Or try a <b>point from range</b> yourself.</li>
           <li><b>In close</b> choose: <b>Point</b> is the safe one. <b>Cúl</b> is worth three. Time it well and it's in; a sloppy one gets saved.</li>
           <li><b>Loose ball:</b> no picking it off the ground. One tap to toe-lift it and kick.</li>
           <li><b>Free from the 45:</b> toss it up off the hands and kick it at the top. Usually a point.</li>
@@ -459,13 +459,13 @@ function nextBall(fromPass){
  M.closer=false;M.solo=null;M.penOn=false;M.fk=null;M.mx=rnd(-.55,.55);M.laneP=rnd(850,1250);M.laneO=Math.random()*1000;M.pass=null;M.phase='incoming';M.fl=null;seq(E.me,[['ready',200]]);E.def.run=1;seq(E.def,[['ready',200]]);E.mate.run=0;seq(E.mate,[['idle',200]]);FX.trail=[];atkButtons()}
 function atkButtons(){
  if(M.phase==='shot'&&M.closer)setButtons([{l:'Point',sub:'Cúilín · safe · 1',pri:1,fn:()=>act('point')},{l:'Cúl',sub:'goal · 3 · keeper might save',fn:()=>act('goal')}]);
- else if(M.phase==='shot')setButtons([{l:'Hand pass',sub:'to your forward · as the ring closes',pri:1,fn:()=>act('pass')},{l:'Point from range',sub:'your own kick · harder',fn:()=>act('shoot')}]);
+ else if(M.phase==='shot')setButtons([{l:'Hand pass',sub:'to your forward · the safe option',pri:1,fn:()=>act('pass')},{l:'Point from range',sub:'your own kick · harder',fn:()=>act('shoot')}]);
  else{const g=M.ball&&M.ball.ground;setButtons(g?[{l:'Toe-lift & kick',sub:'one touch · as the ring closes',pri:1,fn:()=>act('flick')}]:[{l:'Catch it',sub:'Gabh · first, always',pri:1,fn:()=>act('catch')}])}}
 function ballPos(b,now){const q=cl((now-b.t0)/b.D,0,1.3);return{x:lerp(b.src.x,b.dst.x,q),z:lerp(b.src.z,b.dst.z,q),h:Math.max(.03,lerp(b.src.h,b.dst.h,q)+b.peak*4*q*(1-q))}}
 const zones=()=>{const pw=M.closer?.58:.28,gw=M.closer?.11:0;return{p0:.5-pw/2,p1:.5+pw/2,g0:.5-gw/2,g1:.5+gw/2}};
 function needle(now){return .5-.5*Math.cos((M.nph||0)+(now-M.shotT0)*(.0042+M.n/(POSS*2)*.0015)*(M.closer?1:1.2)*(M.nsp||1)/DK().s)}
 function newNeedle(){}
-function startShot(now,close){const k=M.n/(POSS*2),D=(close?lerp(1150,950,k):lerp(1250,1000,k))*DK().s*(M.tut?1.3:1);M.phase='shot';M.shotT0=now;M.ringD=D;M.ringT=now+D;M.shotD=D+280}
+function startShot(now,close){const k=M.n/(POSS*2),D=(close?lerp(1150,950,k):lerp(1250,1000,k))*DK().s*(M.tut?1.3:1);M.phase='shot';M.shotT0=now;M.ringD=D;M.ringT=now+D;M.shotD=D+(close?280:500)}
 function lost(t,sub){flash(t,sub,false);groan();seq(E.me,[['slump',250]]);endPoss(false)}
 const swing=a=>seq(a,[['back',110],['strike',80],['follow',260],['idle',520]]);
 function act(k){
@@ -505,7 +505,7 @@ function act(k){
  if(M.phase==='shot'){
   const dt=now-M.ringT,ad=Math.abs(dt),w=DK().w,t=cl((now-M.shotT0)/M.shotD);
   if(k==='solo'){if(M.closer)return;return startSolo(now)}
-  if(k==='pass'){if(M.closer)return;seq(E.me,[['pass',120],['ready',400]]);if(ad>240*w||(ad>130*w&&Math.random()<.35))return lost('INTERCEPTED',dt<0?'Passed before the run · read by the back':'Passed too late · he was covered');M.passQ=ad<=60*w;return passFwd(now)}
+  if(k==='pass'){if(M.closer)return;seq(E.me,[['pass',120],['ready',400]]);if(dt<-M.ringD*.7)return lost('INTERCEPTED','Passed before he made the run · wait for the ring');M.passQ=ad<=120*w;return passFwd(now)}
   if(!M.closer)swing(E.me);setTimeout(()=>{tok();shake(3)},140);M.phase='flightwait';
   const from=M.closer?SPOT():HAND,sh=M.closer?E.tm:E.me;if(M.closer){E.me.q=[];seq(sh,[['back',90],['strike',80],['follow',260],['idle',500]])}
   const miss=dt<0?'Snatched at it':'Hurried it, he was on you';let out,sub;
